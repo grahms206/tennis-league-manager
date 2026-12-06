@@ -80,7 +80,7 @@ export function ResultForm(props: {
         ))}
         <div className="card sticky bottom-2 flex flex-wrap items-center gap-3 border-court">
           <div className="text-lg font-extrabold tabular-nums">{props.homeName} {fmt(total[0])} · {props.awayName} {fmt(total[1])}</div>
-          <div className="muted">{mismatches ? `${mismatches} line(s) differ from the points written on the card` : "Points match the card where written"}</div>
+          <div className="muted">{mismatches ? `${mismatches} court(s) differ from the points written on the card` : "Points match the card where written"}</div>
           <div className="ml-auto flex gap-2">
             {!props.published && <button type="button" className="btn-outline" disabled={pending} onClick={() => onSave(false)}>Save draft</button>}
             <button type="button" className="btn" disabled={pending} onClick={() => onSave(true)}>
@@ -163,7 +163,7 @@ function LineEditor({ line, pts, players, onChange, homeName, awayName, lineWord
     <div className={`card space-y-2 ${flags.length ? "border-ball" : ""}`}>
       <div className="flex flex-wrap items-center gap-3">
         <h3>{lineWord} {line.lineNo}</h3>
-        <label className="flex items-center gap-1 text-sm"><span className="label">Court</span>
+        <label className="flex items-center gap-1 text-sm"><span className="label">Ct #</span>
           <input inputMode="numeric" className="input w-14" value={line.court ?? ""} onChange={(e) => onChange((l) => ({ ...l, court: num(e.target.value) }))} />
         </label>
         <label className="flex items-center gap-1 text-sm"><span className="label">Forfeit</span>

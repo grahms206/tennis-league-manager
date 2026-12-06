@@ -51,7 +51,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
         photoUrl={d.match.photoPath ? `/api/photos/${id}?v=${encodeURIComponent(d.match.photoPath)}` : null}
         readerOn={readerEnabled()}
         published={d.match.status === "confirmed"}
-        lineWord={d.league.lineWord === "set" ? "Set" : "Line"}
+        lineWord="Court"
       />
     </div>
   );

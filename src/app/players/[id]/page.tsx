@@ -30,19 +30,19 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
           {current && <> · <Link href={`/teams/${current.team.id}`}>{current.team.name}</Link> ({current.season.name})</>}
         </p>
       </div>
-      {played.length === 0 ? <p className="card-panel muted">No confirmed lines yet.</p> : (
+      {played.length === 0 ? <p className="card-panel muted">No confirmed results yet.</p> : (
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Stat value={`${sum.wins}–${sum.losses}${sum.ties ? `–${sum.ties}` : ""}`} label="lines won–lost" />
-            <Stat value={`${Math.round(sum.winPct * 100)}%`} label="lines won" />
-            <Stat value={fmtPts(Math.round(sum.ptsPerLine * 100) / 100)} label="points per line" />
+            <Stat value={`${sum.wins}–${sum.losses}${sum.ties ? `–${sum.ties}` : ""}`} label="courts won–lost" />
+            <Stat value={`${Math.round(sum.winPct * 100)}%`} label="courts won" />
+            <Stat value={fmtPts(Math.round(sum.ptsPerLine * 100) / 100)} label="points per court" />
             <Stat value={signed(sum.gamesWon - sum.gamesLost)} label={`games (${sum.gamesWon}–${sum.gamesLost})`} />
           </div>
           <div className="grid gap-4 lg:grid-cols-2">
             <section className="card overflow-x-auto">
               <h2>Partners</h2>
               <table className="tbl mt-2">
-                <thead><tr><th>With</th><th className="n">Lines</th><th className="n">W–L</th><th className="n">Pts/line</th><th className="n">Games ±</th></tr></thead>
+                <thead><tr><th>With</th><th className="n">Courts</th><th className="n">W–L</th><th className="n">Pts/court</th><th className="n">Games ±</th></tr></thead>
                 <tbody>
                   {partners.map((p) => (
                     <tr key={p.key}>
@@ -56,12 +56,12 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
             </section>
             <section className="card space-y-4">
               <div>
-                <h2>By court</h2>
+                <h2>By court number</h2>
                 <CourtBars data={courtOrder.map((c) => { const g = courts.find((x) => x.key === c); return { label: String(c), lines: g?.lines ?? 0, winPct: g?.winPct ?? 0, pts: g?.ptsPerLine ?? 0 }; })} />
               </div>
               <div>
-                <h3>By line</h3>
-                <p className="text-sm">{lines.map((l) => `Line ${l.key}: ${l.wins}–${l.losses}`).join(" · ")}</p>
+                <h3>By court</h3>
+                <p className="text-sm">{lines.map((l) => `Court ${l.key}: ${l.wins}–${l.losses}`).join(" · ")}</p>
               </div>
             </section>
           </div>
@@ -74,7 +74,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
             <Link className="btn-outline" href={`/stats?player=${id}`}>Open in stats explorer</Link>
           </div>
           <table className="tbl mt-2">
-            <thead><tr><th>Date</th><th>Team</th><th>Line</th><th>Court</th><th>Partner</th><th>Opponents</th><th>Result</th><th className="n">Pts</th><th className="n">Games</th></tr></thead>
+            <thead><tr><th>Date</th><th>Team</th><th>Court</th><th>Ct #</th><th>Partner</th><th>Opponents</th><th>Result</th><th className="n">Pts</th><th className="n">Games</th></tr></thead>
             <tbody>
               {facts.map((f) => (
                 <tr key={f.line_id}>

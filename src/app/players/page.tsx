@@ -17,7 +17,7 @@ export default async function PlayersPage({ searchParams }: { searchParams: Prom
       </form>
       <div className="card overflow-x-auto">
         <table className="tbl">
-          <thead><tr><th>Player</th><th className="n">NTRP</th><th className="n">Lines played</th></tr></thead>
+          <thead><tr><th>Player</th><th className="n">NTRP</th><th className="n">Courts played</th></tr></thead>
           <tbody>
             {rows.map((p) => (
               <tr key={p.id}>

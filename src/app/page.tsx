@@ -65,7 +65,7 @@ export default async function ThisWeek() {
       {mine && (
         <div className="rounded-xl border border-ball bg-ball-light p-4">
           <h3>You play {fmtTime(mine.match.startTime)}</h3>
-          <p className="text-sm">Line {mine.line}, court {ctx.league.lineCourts[mine.line - 1]}{mine.partner && <> · with {mine.partner}</>} · {mine.match.homeName} v {mine.match.awayName}</p>
+          <p className="text-sm">Court {mine.line} (#{ctx.league.lineCourts[mine.line - 1]}){mine.partner && <> · with {mine.partner}</>} · {mine.match.homeName} v {mine.match.awayName}</p>
         </div>
       )}
 

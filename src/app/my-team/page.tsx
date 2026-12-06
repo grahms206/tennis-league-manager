@@ -41,7 +41,7 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
   const slot = (line: number, pos: number) => slots.find((x) => x.lineNo === line && x.position === pos)?.playerId ?? "";
   const published = slots.some((x) => x.publishedAt);
   const pending = ours.filter((m) => ["draft", "submitted", "disputed"].includes(m.status));
-  const word = ctx.league.lineWord === "set" ? "Set" : "Line";
+  const word = "Court";
 
   const sortedForLineup = next
     ? [...roster].sort((a, b) => {
@@ -85,7 +85,7 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
           <form action={saveLineup.bind(null, team.id, next.id)} className="space-y-2">
             {[1, 2, 3, 4, 5, 6].map((line) => (
               <div key={line} className="flex flex-wrap items-center gap-2">
-                <span className="w-28 text-sm font-semibold">{word} {line} · court {ctx.league.lineCourts[line - 1]}</span>
+                <span className="w-28 text-sm font-semibold">{word} {line} · #{ctx.league.lineCourts[line - 1]}</span>
                 {[1, 2].map((pos) => (
                   <select key={pos} name={`l${line}p${pos}`} defaultValue={slot(line, pos)} className="input min-w-52">
                     <option value="">–</option>

@@ -13,8 +13,8 @@ const GROUPS: Record<string, { label: string; key: (r: FactRow) => string | numb
   player: { label: "Player", key: (r) => r.player_id, name: (r) => r.player_name },
   partner: { label: "Partner", key: (r) => r.partner_id, name: (r) => r.partner_name ?? "?" },
   pair: { label: "Pair", key: (r) => [r.player_id, r.partner_id].sort().join("+"), name: (r) => [r.player_name, r.partner_name].sort().join(" / ") },
-  court: { label: "Court", key: (r) => r.court, name: (r) => `Court ${r.court}` },
-  line: { label: "Line", key: (r) => r.line_no, name: (r) => `Line ${r.line_no}` },
+  court: { label: "Court #", key: (r) => r.court, name: (r) => `#${r.court}` },
+  line: { label: "Court", key: (r) => r.line_no, name: (r) => `Court ${r.line_no}` },
   team: { label: "Team", key: (r) => r.team_name, name: (r) => r.team_name },
   opponent_team: { label: "Opponent team", key: (r) => r.opponent_team_name, name: (r) => r.opponent_team_name },
   week: { label: "Week", key: (r) => `${r.season_name} ${r.week}`, name: (r) => `${r.season_name}, week ${r.week}` },
@@ -59,7 +59,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
     <div className="space-y-5">
       <div>
         <h1>Stats explorer</h1>
-        <p className="muted">Every confirmed line, one row per player. Filter, group, and download what you see as a spreadsheet.</p>
+        <p className="muted">Every confirmed court result, one row per player. Filter, group, and download what you see as a spreadsheet.</p>
       </div>
       <form className="card grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <label className="flex flex-col gap-1">
@@ -73,8 +73,8 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
         {sel("player", "Player", playerOpts)}
         {sel("partner", "Partner", playerOpts)}
         {sel("opponent", "Opponent", playerOpts)}
-        {sel("court", "Court", courts.map((c) => ({ v: String(c), l: String(c) })))}
-        {sel("line", "Line", [1, 2, 3, 4, 5, 6].map((c) => ({ v: String(c), l: String(c) })))}
+        {sel("court", "Court #", courts.map((c) => ({ v: String(c), l: String(c) })))}
+        {sel("line", "Court", [1, 2, 3, 4, 5, 6].map((c) => ({ v: String(c), l: String(c) })))}
         {sel("result", "Result", [{ v: "W", l: "Won" }, { v: "L", l: "Lost" }, { v: "T", l: "Split" }])}
         <label className="flex flex-col gap-1">
           <span className="label">Group by</span>
@@ -91,7 +91,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <Stat value={sum.lines} label="player-lines" />
         <Stat value={`${sum.wins}–${sum.losses}${sum.ties ? `–${sum.ties}` : ""}`} label="won–lost" />
-        <Stat value={fmtPts(Math.round(sum.ptsPerLine * 100) / 100)} label="points per line" />
+        <Stat value={fmtPts(Math.round(sum.ptsPerLine * 100) / 100)} label="points per court" />
         <Stat value={`${sum.setsWon}–${sum.setsLost}`} label="tennis sets" />
         <Stat value={`${sum.gamesWon}–${sum.gamesLost}`} label="games" />
       </div>
@@ -102,7 +102,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
           <a className="btn-outline" href={`/api/export/lines?${qs.toString()}`}>Download CSV</a>
         </div>
         <table className="tbl mt-2">
-          <thead><tr><th>{by.label}</th><th className="n">Lines</th><th className="n">W–L–T</th><th className="n">Win %</th><th className="n">Pts/line</th><th className="n">Sets</th><th className="n">Games ±</th></tr></thead>
+          <thead><tr><th>{by.label}</th><th className="n">Courts</th><th className="n">W–L–T</th><th className="n">Win %</th><th className="n">Pts/court</th><th className="n">Sets</th><th className="n">Games ±</th></tr></thead>
           <tbody>
             {grouped.map((g) => (
               <tr key={String(g.key)}>
@@ -113,14 +113,14 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
             ))}
           </tbody>
         </table>
-        {!grouped.length && <p className="muted mt-2">No confirmed lines match these filters.</p>}
+        {!grouped.length && <p className="muted mt-2">No confirmed court results match these filters.</p>}
       </section>
 
       {rows.length > 0 && (
         <details className="card overflow-x-auto">
           <summary className="cursor-pointer font-semibold">Every row ({rows.length})</summary>
           <table className="tbl mt-2">
-            <thead><tr><th>Date</th><th>Player</th><th>Partner</th><th>Team</th><th>Line</th><th>Court</th><th>Opponents</th><th>Result</th><th className="n">Pts</th><th className="n">Games</th></tr></thead>
+            <thead><tr><th>Date</th><th>Player</th><th>Partner</th><th>Team</th><th>Court</th><th>Ct #</th><th>Opponents</th><th>Result</th><th className="n">Pts</th><th className="n">Games</th></tr></thead>
             <tbody>
               {rows.slice(0, 500).map((r) => (
                 <tr key={r.line_id + r.player_id}>

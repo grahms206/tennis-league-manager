@@ -61,8 +61,8 @@ export async function loadDraft(match: MatchRow, lineCourts: number[]): Promise<
   return draft;
 }
 
-/** Problems that block sending the result to the other captain, one message per line */
-export function validateDraft(d: DraftResult, word = "Line"): string[] {
+/** Problems that block sending the result to the other captain, one message per court */
+export function validateDraft(d: DraftResult, word = "Court"): string[] {
   const errs: string[] = [];
   for (const l of d.lines) {
     if (l.forfeitBy) continue;
@@ -127,7 +127,7 @@ export async function saveResult(u: CurrentUser, matchId: string, d: DraftResult
   const perm = permissions(u, ctx.match, ctx.league.id);
   if (!perm.canEdit) throw new Error("You can't change this result");
   if (submit) {
-    const errs = validateDraft(d, ctx.league.lineWord === "set" ? "Set" : "Line");
+    const errs = validateDraft(d);
     if (errs.length) return { ok: false as const, errors: errs };
   }
   await writeLines(ctx.match, d);

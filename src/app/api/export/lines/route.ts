@@ -13,7 +13,7 @@ function csvCell(v: unknown): string {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-/** Every line matching the stats-explorer filters, one row per player, as CSV */
+/** Every court result matching the stats-explorer filters, one row per player, as CSV */
 export async function GET(req: NextRequest) {
   const u = await getCurrentUser();
   if (!u || (!u.isSuperAdmin && !u.roles.length)) return new NextResponse("Sign in first", { status: 401 });
@@ -26,11 +26,13 @@ export async function GET(req: NextRequest) {
     includeForfeits: q.get("forfeits") === "1",
   };
   const rows = await getFacts(f, 100000);
-  const body = [COLUMNS.join(","), ...rows.map((r) => COLUMNS.map((c) => csvCell((r as Record<string, unknown>)[c])).join(","))].join("\n");
+  /** Spreadsheet headings in the league's words: a "court" is one of the six results, "court_number" is where it was played */
+  const HEAD: Record<string, string> = { line_no: "court", court: "court_number", sets_won: "tennis_sets_won", sets_lost: "tennis_sets_lost" };
+  const body = [COLUMNS.map((c) => HEAD[c] ?? c).join(","), ...rows.map((r) => COLUMNS.map((c) => csvCell((r as Record<string, unknown>)[c])).join(","))].join("\n");
   return new NextResponse(body, {
     headers: {
       "content-type": "text/csv; charset=utf-8",
-      "content-disposition": `attachment; filename="league-lines-${new Date().toISOString().slice(0, 10)}.csv"`,
+      "content-disposition": `attachment; filename="league-results-${new Date().toISOString().slice(0, 10)}.csv"`,
     },
   });
 }
