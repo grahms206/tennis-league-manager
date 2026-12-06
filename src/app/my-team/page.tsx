@@ -8,9 +8,9 @@ import { getSchedule } from "@/lib/queries";
 import { featuredWeek } from "@/lib/weeks";
 import { fmtDate, fmtTime } from "@/lib/format";
 import { StatusChip } from "@/components/bits";
-import { AvailabilityCell } from "@/components/availability-cell";
+import { TeamAvailabilityGrid } from "@/components/team-availability-grid";
 import { addRosterPlayer, inviteRosterPlayer, saveLineup, updateRosterEntry } from "@/app/actions";
-import { availabilityLabel, type AvailabilityStatus } from "@/lib/availability";
+import { availabilityLabel, gridMatches, type AvailabilityStatus } from "@/lib/availability";
 
 export const metadata = { title: "My team" };
 
@@ -33,6 +33,7 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
   const ours = all.filter((m) => m.homeTeamId === team.id || m.awayTeamId === team.id);
   const { current } = featuredWeek(all);
   const upcomingWeeks = [...new Set(all.map((m) => m.week))].filter((w) => current == null || w >= current);
+  const upcomingMatches = ours.filter((m) => m.status === "scheduled" && current != null && m.week >= current);
   const next = ours.find((m) => current != null && m.week >= current && m.status === "scheduled");
   const avail = roster.length
     ? await db.select().from(s.availability).where(and(inArray(s.availability.rosterEntryId, roster.map((r) => r.entry.id)), gte(s.availability.week, upcomingWeeks[0] ?? 0)))
@@ -123,35 +124,14 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
         </section>
       ) : <p className="card-panel muted">No upcoming match for {team.name}.</p>}
 
-      <section className="card overflow-x-auto">
+      <section className="card space-y-3">
         <h2>Availability</h2>
-        <p className="muted">Players answer for themselves on their Availability page once they&apos;re invited (see Roster below). You can also set an answer here for anyone.</p>
-        <table className="tbl mt-2">
-          <thead>
-            <tr><th>Player</th>{upcomingWeeks.map((w) => {
-              const m = ours.find((x) => x.week === w);
-              return <th key={w} className="text-center">Wk {w}<div className="text-xs font-normal">{m ? fmtDate(m.matchDate, { month: "numeric", day: "numeric" }) : "bye"}</div></th>;
-            })}</tr>
-          </thead>
-          <tbody>
-            {roster.map(({ entry, player }) => (
-              <tr key={entry.id}>
-                <td>{player.fullName}{entry.kind === "sub" && <span className="text-xs text-soft"> (sub)</span>}</td>
-                {upcomingWeeks.map((w) => (
-                  <td key={w} className="text-center">
-                    {ours.some((x) => x.week === w) ? <AvailabilityCell entryId={entry.id} teamId={team.id} week={w} value={availOf(entry.id, w)} /> : <span className="text-xs text-soft">bye</span>}
-                  </td>
-                ))}
-              </tr>
-            ))}
-            {([["yes", "Available"], ["maybe", "Maybe"], ["", "No reply"]] as const).map(([v, label]) => (
-              <tr key={v}>
-                <td className="font-semibold">{label}</td>
-                {upcomingWeeks.map((w) => <td key={w} className="text-center font-semibold tabular-nums">{ours.some((x) => x.week === w) ? roster.filter((r) => availOf(r.entry.id, w) === v).length : ""}</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <p className="muted">Players answer for themselves on their Availability page once they&apos;re invited (see Roster below).</p>
+        {upcomingMatches.length
+          ? <TeamAvailabilityGrid teamId={team.id} matches={gridMatches(upcomingMatches, team.id)}
+              players={roster.map((r) => ({ entryId: r.entry.id, name: r.player.fullName, sub: r.entry.kind === "sub" }))}
+              answer={availOf} editable />
+          : <p className="muted">No upcoming matches.</p>}
       </section>
 
       <section className="card space-y-3">
