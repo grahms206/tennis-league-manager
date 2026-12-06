@@ -16,7 +16,7 @@ export default async function AvailabilityPage() {
     return (
       <div className="space-y-3">
         <h1>My availability</h1>
-        <p className="card-panel">Your sign-in isn&apos;t linked to a player yet, so there&apos;s no schedule to show. Ask your captain to invite you from their team page, or a league admin to link you under People and roles.</p>
+        <p className="card-panel">Your sign-in isn&apos;t linked to a player yet, so there&apos;s no schedule to show. Ask your captain to invite you from their team page. A league admin can also link you under Admin, People and roles: enter your email, pick your name under "Is this player", and add.</p>
       </div>
     );
   }
