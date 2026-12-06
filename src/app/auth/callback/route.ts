@@ -1,0 +1,12 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+
+/** Magic-link landing: swap the one-time code for a session cookie */
+export async function GET(request: NextRequest) {
+  const code = request.nextUrl.searchParams.get("code");
+  if (code) {
+    const sb = await createSupabaseServerClient();
+    await sb.auth.exchangeCodeForSession(code);
+  }
+  return NextResponse.redirect(new URL("/", request.url));
+}

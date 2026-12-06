@@ -1,0 +1,140 @@
+import Link from "next/link";
+import { asc, desc, eq } from "drizzle-orm";
+import { db, schema as s } from "@/db";
+import { requireMember } from "@/lib/auth";
+import { getSeasonContext } from "@/lib/context";
+import { getFacts, groupBy, summarize, type FactFilters, type FactRow } from "@/lib/queries";
+import { fmtDate, fmtPts, signed } from "@/lib/format";
+import { Stat } from "@/components/bits";
+
+export const metadata = { title: "Stats explorer" };
+
+const GROUPS: Record<string, { label: string; key: (r: FactRow) => string | number | null; name: (r: FactRow) => string }> = {
+  player: { label: "Player", key: (r) => r.player_id, name: (r) => r.player_name },
+  partner: { label: "Partner", key: (r) => r.partner_id, name: (r) => r.partner_name ?? "?" },
+  pair: { label: "Pair", key: (r) => [r.player_id, r.partner_id].sort().join("+"), name: (r) => [r.player_name, r.partner_name].sort().join(" / ") },
+  court: { label: "Court", key: (r) => r.court, name: (r) => `Court ${r.court}` },
+  line: { label: "Line", key: (r) => r.line_no, name: (r) => `Line ${r.line_no}` },
+  team: { label: "Team", key: (r) => r.team_name, name: (r) => r.team_name },
+  opponent_team: { label: "Opponent team", key: (r) => r.opponent_team_name, name: (r) => r.opponent_team_name },
+  week: { label: "Week", key: (r) => `${r.season_name} ${r.week}`, name: (r) => `${r.season_name}, week ${r.week}` },
+  season: { label: "Season", key: (r) => r.season_name, name: (r) => r.season_name },
+};
+
+export default async function StatsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  await requireMember();
+  const sp = await searchParams;
+  const ctx = await getSeasonContext();
+  const seasons = await db.select({ id: s.seasons.id, name: s.seasons.name, league: s.leagues.name }).from(s.seasons)
+    .innerJoin(s.leagues, eq(s.leagues.id, s.seasons.leagueId)).orderBy(desc(s.seasons.startDate));
+  const seasonId = sp.season === "all" ? undefined : sp.season ?? ctx?.season.id;
+  const teams = seasonId ? await db.select().from(s.teams).where(eq(s.teams.seasonId, seasonId)).orderBy(asc(s.teams.name)) : [];
+  const players = await db.select({ id: s.players.id, name: s.players.fullName }).from(s.players).orderBy(asc(s.players.fullName));
+
+  const f: FactFilters = {
+    seasonId, teamId: sp.team || undefined, playerId: sp.player || undefined, partnerId: sp.partner || undefined,
+    opponentId: sp.opponent || undefined, court: sp.court ? Number(sp.court) : undefined,
+    line: sp.line ? Number(sp.line) : undefined, result: sp.result || undefined, includeForfeits: sp.forfeits === "1",
+  };
+  const rows = await getFacts(f);
+  // Each line appears once per player; whole-line counts use distinct lines
+  const sum = summarize(rows);
+  const by = GROUPS[sp.group ?? (f.playerId ? "partner" : "player")] ?? GROUPS.player;
+  const grouped = groupBy(rows, by.key, by.name).sort((a, b) => b.lines - a.lines || b.ptsPerLine - a.ptsPerLine);
+  const qs = new URLSearchParams(Object.entries({ ...sp, season: sp.season ?? seasonId ?? "all" }).filter(([, v]) => v) as [string, string][]);
+  const courts = ctx?.league.lineCourts ?? [17, 18, 19, 14, 15, 16];
+
+  const sel = (name: string, label: string, opts: { v: string; l: string }[], all = "Any") => (
+    <label className="flex flex-col gap-1">
+      <span className="label">{label}</span>
+      <select name={name} defaultValue={sp[name] ?? ""} className="input">
+        <option value="">{all}</option>
+        {opts.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
+      </select>
+    </label>
+  );
+  const playerOpts = players.map((p) => ({ v: p.id, l: p.name }));
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <h1>Stats explorer</h1>
+        <p className="muted">Every confirmed line, one row per player. Filter, group, and download what you see as a spreadsheet.</p>
+      </div>
+      <form className="card grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <label className="flex flex-col gap-1">
+          <span className="label">Season</span>
+          <select name="season" defaultValue={sp.season ?? seasonId ?? "all"} className="input">
+            <option value="all">All seasons</option>
+            {seasons.map((x) => <option key={x.id} value={x.id}>{x.league} · {x.name}</option>)}
+          </select>
+        </label>
+        {sel("team", "Team", teams.map((t) => ({ v: t.id, l: t.name })))}
+        {sel("player", "Player", playerOpts)}
+        {sel("partner", "Partner", playerOpts)}
+        {sel("opponent", "Opponent", playerOpts)}
+        {sel("court", "Court", courts.map((c) => ({ v: String(c), l: String(c) })))}
+        {sel("line", "Line", [1, 2, 3, 4, 5, 6].map((c) => ({ v: String(c), l: String(c) })))}
+        {sel("result", "Result", [{ v: "W", l: "Won" }, { v: "L", l: "Lost" }, { v: "T", l: "Split" }])}
+        <label className="flex flex-col gap-1">
+          <span className="label">Group by</span>
+          <select name="group" defaultValue={sp.group ?? (f.playerId ? "partner" : "player")} className="input">
+            {Object.entries(GROUPS).map(([k, g]) => <option key={k} value={k}>{g.label}</option>)}
+          </select>
+        </label>
+        <div className="flex flex-col justify-end gap-2">
+          <label className="flex items-center gap-1 text-sm"><input type="checkbox" name="forfeits" value="1" defaultChecked={sp.forfeits === "1"} /> include forfeits</label>
+          <div className="flex gap-2"><button className="btn">Apply</button><Link href="/stats" className="btn-outline">Reset</Link></div>
+        </div>
+      </form>
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <Stat value={sum.lines} label="player-lines" />
+        <Stat value={`${sum.wins}–${sum.losses}${sum.ties ? `–${sum.ties}` : ""}`} label="won–lost" />
+        <Stat value={fmtPts(Math.round(sum.ptsPerLine * 100) / 100)} label="points per line" />
+        <Stat value={`${sum.setsWon}–${sum.setsLost}`} label="tennis sets" />
+        <Stat value={`${sum.gamesWon}–${sum.gamesLost}`} label="games" />
+      </div>
+
+      <section className="card overflow-x-auto">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2>By {by.label.toLowerCase()}</h2>
+          <a className="btn-outline" href={`/api/export/lines?${qs.toString()}`}>Download CSV</a>
+        </div>
+        <table className="tbl mt-2">
+          <thead><tr><th>{by.label}</th><th className="n">Lines</th><th className="n">W–L–T</th><th className="n">Win %</th><th className="n">Pts/line</th><th className="n">Sets</th><th className="n">Games ±</th></tr></thead>
+          <tbody>
+            {grouped.map((g) => (
+              <tr key={String(g.key)}>
+                <td>{g.label}</td><td className="n">{g.lines}</td><td className="n">{g.wins}–{g.losses}–{g.ties}</td>
+                <td className="n">{Math.round(g.winPct * 100)}%</td><td className="n">{fmtPts(Math.round(g.ptsPerLine * 100) / 100)}</td>
+                <td className="n">{g.setsWon}–{g.setsLost}</td><td className="n">{signed(g.gamesWon - g.gamesLost)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {!grouped.length && <p className="muted mt-2">No confirmed lines match these filters.</p>}
+      </section>
+
+      {rows.length > 0 && (
+        <details className="card overflow-x-auto">
+          <summary className="cursor-pointer font-semibold">Every row ({rows.length})</summary>
+          <table className="tbl mt-2">
+            <thead><tr><th>Date</th><th>Player</th><th>Partner</th><th>Team</th><th>Line</th><th>Court</th><th>Opponents</th><th>Result</th><th className="n">Pts</th><th className="n">Games</th></tr></thead>
+            <tbody>
+              {rows.slice(0, 500).map((r) => (
+                <tr key={r.line_id + r.player_id}>
+                  <td className="whitespace-nowrap"><Link href={`/matches/${r.team_match_id}`}>{fmtDate(String(r.match_date).slice(0, 10), { month: "short", day: "numeric", year: "2-digit" })}</Link></td>
+                  <td>{r.player_name}</td><td>{r.partner_name}</td><td>{r.team_name}</td><td>{r.line_no}</td><td>{r.court}</td>
+                  <td className="text-soft">{r.opp1_name} / {r.opp2_name}</td><td>{r.result}</td>
+                  <td className="n">{fmtPts(Number(r.points_for))}</td><td className="n">{r.games_won}–{r.games_lost}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {rows.length > 500 && <p className="muted mt-2">Showing 500 of {rows.length}. Download the CSV for all of them.</p>}
+        </details>
+      )}
+    </div>
+  );
+}

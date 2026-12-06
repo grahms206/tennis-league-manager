@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tennis League Manager
 
-## Getting Started
+Schedules, standings, results and stats for intra-club doubles leagues (first up: STC Team Men's Night).
 
-First, run the development server:
+- **Members** see this week's matches, the schedule, standings with tiebreaks and a playoff picture, team pages, match pages, player profiles (partners, courts, history) and a stats explorer with CSV download.
+- **Captains** get *My team*: availability, a lineup builder, the roster, and the result flow: photograph the paper card, check the read-out beside the photo, send it to the away captain, who confirms or disputes. Nothing counts until both agree.
+- **League admins** get a results desk (edit anything, every change is logged), season setup, people and roles, and a season CSV export.
+
+## How it's built
+
+| Piece | Choice |
+|---|---|
+| App | Next.js 16 (App Router, server actions), Tailwind |
+| Database | Postgres (Supabase in production), Drizzle ORM, migrations in `drizzle/` |
+| Sign-in | Supabase Auth email links; only people an admin has added can get in |
+| Photos | Supabase Storage bucket `scorecards` (private); `.data/uploads` locally |
+| Card reading | Claude vision via the Anthropic API, structured output (`src/lib/scorecard-reader.ts`) |
+
+Key rules live in plain, tested code:
+
+- `src/lib/scoring.ts` line points (1 / .75 / .5 / .25, tiebreak bonus, forfeits)
+- `src/lib/standings.ts` total points, then head-to-head, then lines won
+- `src/lib/playoffs.ts` seeding, byes for 6 and 7 teams, three matches a night
+- `src/lib/names.ts` matching handwritten names to players
+- `drizzle/0001_views_and_rls.sql` the `line_facts` view every stat is built on (one row per player per line)
+
+## Run it locally
+
+Needs Node 22 and a Postgres database.
 
 ```bash
+npm install
+cp .env.example .env.local && cp .env.example .env   # .env is read by the db scripts
+createdb league                                        # or any Postgres you like
+npm run db:migrate
+npm run db:seed -- --dev                               # Spring 2024 data + local sign-in users
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 and sign in as `admin@example.test` (league admin), a captain such as `chris.andrews@example.test` (Overserved) or `matt.hipps@example.test` (Hipps Don't Lie), or `member@example.test`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`npm test` runs the rules tests; `npm run typecheck` and `npm run lint` check the code.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Seed data
 
-## Learn More
+`seed/spring-2024.json` comes from the league's Spring 2024 season spreadsheet via `scripts/extract_spring_2024.py`: 8 teams, rosters with NTRP ratings, the 16-week schedule, and line-by-line results for weeks 2 to 5. Contact details are left out on purpose. Week 1 in the sheet holds placeholder scores and is left unplayed. Some handwritten names were matched by guesswork (the script prints each guess); one line (week 2, 6:00, line 1: 7-6 0-0) is scored .75–.25 by the rules but .5–.5 in the sheet.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy (Vercel + Supabase)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Import the GitHub repo into Vercel (Hobby plan is fine) and deploy. Without a database the build still succeeds.
+2. In the Vercel project, open **Storage**, create a **Supabase** database and connect it to the project. This creates the Supabase project and adds its settings to Vercel (`POSTGRES_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, ...). No keys to copy.
+3. In **Settings → Environment Variables**, add `ADMIN_EMAILS` with your email, then redeploy. The build (`npm run vercel-build`) runs the migrations and loads the Spring 2024 seed the first time.
+4. In Supabase, **Authentication → URL Configuration**: set the Site URL to the Vercel address and add `https://YOUR-APP/auth/callback` under Redirect URLs.
+5. Sign in with your email, then add captains and members under **Admin → People and roles**. The private `scorecards` photo bucket is created on the first upload.
+6. Optional: add `ANTHROPIC_API_KEY` to switch on automatic card reading.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Row level security is on for every table with no policies, so Supabase's public data API can't read anything; the app reaches the database only from the server.
