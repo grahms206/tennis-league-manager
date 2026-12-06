@@ -9,7 +9,8 @@ import { featuredWeek } from "@/lib/weeks";
 import { fmtDate, fmtTime } from "@/lib/format";
 import { StatusChip } from "@/components/bits";
 import { AvailabilityCell } from "@/components/availability-cell";
-import { addRosterPlayer, saveLineup, updateRosterEntry } from "@/app/actions";
+import { addRosterPlayer, inviteRosterPlayer, saveLineup, updateRosterEntry } from "@/app/actions";
+import { availabilityLabel, type AvailabilityStatus } from "@/lib/availability";
 
 export const metadata = { title: "My team" };
 
@@ -31,24 +32,29 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
   const all = await getSchedule(ctx.season.id);
   const ours = all.filter((m) => m.homeTeamId === team.id || m.awayTeamId === team.id);
   const { current } = featuredWeek(all);
-  const upcomingWeeks = [...new Set(all.map((m) => m.week))].filter((w) => current == null || w >= current).slice(0, 6);
+  const upcomingWeeks = [...new Set(all.map((m) => m.week))].filter((w) => current == null || w >= current);
   const next = ours.find((m) => current != null && m.week >= current && m.status === "scheduled");
   const avail = roster.length
     ? await db.select().from(s.availability).where(and(inArray(s.availability.rosterEntryId, roster.map((r) => r.entry.id)), gte(s.availability.week, upcomingWeeks[0] ?? 0)))
     : [];
-  const availOf = (entryId: string, week: number) => avail.find((a) => a.rosterEntryId === entryId && a.week === week)?.status ?? "";
+  const availOf = (entryId: string, week: number): AvailabilityStatus | "" => avail.find((a) => a.rosterEntryId === entryId && a.week === week)?.status ?? "";
+  const accounts = roster.length
+    ? await db.select({ playerId: s.appUsers.playerId, email: s.appUsers.email }).from(s.appUsers).where(inArray(s.appUsers.playerId, roster.map((r) => r.player.id)))
+    : [];
   const slots = next ? await db.select().from(s.lineupSlots).where(and(eq(s.lineupSlots.teamMatchId, next.id), eq(s.lineupSlots.teamId, team.id))) : [];
   const slot = (line: number, pos: number) => slots.find((x) => x.lineNo === line && x.position === pos)?.playerId ?? "";
   const published = slots.some((x) => x.publishedAt);
   const pending = ours.filter((m) => ["draft", "submitted", "disputed"].includes(m.status));
   const word = "Court";
 
-  const sortedForLineup = next
-    ? [...roster].sort((a, b) => {
-        const rank = (v: string) => (v === "yes" ? 0 : v === "maybe" ? 1 : v === "" ? 2 : 3);
-        return rank(availOf(a.entry.id, next.week)) - rank(availOf(b.entry.id, next.week)) || (b.entry.rating ?? 0) - (a.entry.rating ?? 0);
-      })
-    : roster;
+  // Lineup dropdowns group players by their answer for the match week, strongest first within each group
+  const groups = next
+    ? (["yes", "maybe", "", "no"] as const).map((v) => ({
+        v, label: availabilityLabel[v],
+        players: roster.filter((r) => availOf(r.entry.id, next.week) === v).sort((a, b) => (b.entry.rating ?? 0) - (a.entry.rating ?? 0)),
+      })).filter((g) => g.players.length)
+    : [];
+  const nextCounts = next ? Object.fromEntries((["yes", "maybe", "", "no"] as const).map((v) => [v, roster.filter((r) => availOf(r.entry.id, next.week) === v).length])) : {};
 
   return (
     <div className="space-y-6">
@@ -82,6 +88,12 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
               {next.homeTeamId === team.id && <Link className="btn-ball" href={`/matches/${next.id}/result`}>Enter result</Link>}
             </div>
           </div>
+          <p className="text-sm">
+            <span className="chip-green">{nextCounts.yes} available</span>{" "}
+            <span className="chip-ball">{nextCounts.maybe} maybe</span>{" "}
+            <span className="chip">{nextCounts[""]} no reply</span>{" "}
+            <span className="chip">{nextCounts.no} not available</span>
+          </p>
           <form action={saveLineup.bind(null, team.id, next.id)} className="space-y-2">
             {[1, 2, 3, 4, 5, 6].map((line) => (
               <div key={line} className="flex flex-wrap items-center gap-2">
@@ -89,10 +101,15 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
                 {[1, 2].map((pos) => (
                   <select key={pos} name={`l${line}p${pos}`} defaultValue={slot(line, pos)} className="input min-w-52">
                     <option value="">–</option>
-                    {sortedForLineup.map(({ entry, player }) => {
-                      const a = availOf(entry.id, next.week);
-                      return <option key={player.id} value={player.id}>{player.fullName}{entry.rating ? ` ${entry.rating.toFixed(1)}` : ""}{a === "yes" ? " · in" : a === "maybe" ? " · maybe" : a === "no" ? " · out" : ""}{entry.kind === "sub" ? " · sub" : ""}</option>;
-                    })}
+                    {groups.map((g) => (
+                      <optgroup key={g.v} label={`${g.label} (${g.players.length})`}>
+                        {g.players.map(({ entry, player }) => (
+                          <option key={player.id} value={player.id}>
+                            {g.v === "yes" ? "✓ " : g.v === "maybe" ? "? " : g.v === "no" ? "✗ " : ""}{player.fullName}{entry.rating ? ` ${entry.rating.toFixed(1)}` : ""}{entry.kind === "sub" ? " · sub" : ""}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
                   </select>
                 ))}
               </div>
@@ -101,13 +118,14 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
               <button className="btn-outline" name="publish" value="0">Save</button>
               <button className="btn" name="publish" value="1">Publish lineup to team</button>
             </div>
-            <p className="muted">Players marked in for the week are listed first. Published lineups show on each player&apos;s This week page.</p>
+            <p className="muted">Each list is grouped by what players said for this week: available first, then maybe, no reply, and not available. Published lineups show on each player&apos;s This week page.</p>
           </form>
         </section>
       ) : <p className="card-panel muted">No upcoming match for {team.name}.</p>}
 
       <section className="card overflow-x-auto">
         <h2>Availability</h2>
+        <p className="muted">Players answer for themselves on their Availability page once they&apos;re invited (see Roster below). You can also set an answer here for anyone.</p>
         <table className="tbl mt-2">
           <thead>
             <tr><th>Player</th>{upcomingWeeks.map((w) => {
@@ -126,10 +144,12 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
                 ))}
               </tr>
             ))}
-            <tr>
-              <td className="font-semibold">In</td>
-              {upcomingWeeks.map((w) => <td key={w} className="text-center font-semibold tabular-nums">{roster.filter((r) => availOf(r.entry.id, w) === "yes").length}</td>)}
-            </tr>
+            {([["yes", "Available"], ["maybe", "Maybe"], ["", "No reply"]] as const).map(([v, label]) => (
+              <tr key={v}>
+                <td className="font-semibold">{label}</td>
+                {upcomingWeeks.map((w) => <td key={w} className="text-center font-semibold tabular-nums">{ours.some((x) => x.week === w) ? roster.filter((r) => availOf(r.entry.id, w) === v).length : ""}</td>)}
+              </tr>
+            ))}
           </tbody>
         </table>
       </section>
@@ -138,7 +158,7 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
         <h2>Roster</h2>
         <div className="overflow-x-auto">
           <table className="tbl">
-            <thead><tr><th>Player</th><th>NTRP this season</th><th>Type</th><th></th></tr></thead>
+            <thead><tr><th>Player</th><th>NTRP this season</th><th>Type</th><th></th><th>Sign-in</th></tr></thead>
             <tbody>
               {roster.map(({ entry, player }) => (
                 <tr key={entry.id}>
@@ -150,11 +170,22 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
                       <button className="text-sm text-court">Save</button>
                     </form>
                   </td>
+                  <td>
+                    {accounts.some((a) => a.playerId === player.id)
+                      ? <span className="chip-green">Invited</span>
+                      : (
+                        <form action={inviteRosterPlayer.bind(null, team.id, entry.id)} className="flex items-center gap-1">
+                          <input name="email" type="email" required placeholder="their email" className="input w-44" aria-label={`Email for ${player.fullName}`} />
+                          <button className="text-sm text-court">Invite</button>
+                        </form>
+                      )}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        <p className="muted">Invite a player with their email so they can sign in and mark their own availability. Nothing is emailed yet: tell them to go to this site and sign in with that address.</p>
         <form action={addRosterPlayer.bind(null, team.id)} className="card-panel flex flex-wrap items-end gap-2">
           <label className="flex flex-col gap-1"><span className="label">New player&apos;s name</span><input name="name" className="input" placeholder="First Last" required /></label>
           <label className="flex flex-col gap-1"><span className="label">NTRP</span><input name="rating" type="number" step="0.5" min="1" max="7" className="input w-20" /></label>

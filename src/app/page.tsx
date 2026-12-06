@@ -7,6 +7,8 @@ import { getSchedule, getStandings } from "@/lib/queries";
 import { featuredWeek } from "@/lib/weeks";
 import { fmtDate, fmtPts, fmtTime } from "@/lib/format";
 import { Empty, Score, StatusChip } from "@/components/bits";
+import { getMyAvailability } from "@/lib/availability";
+import { AvailabilityPicker } from "@/components/availability-picker";
 
 export default async function ThisWeek() {
   const user = await requireMember();
@@ -30,6 +32,11 @@ export default async function ThisWeek() {
       mine = { line: me.lineNo, partner: partner?.fullName ?? null, match: thisWeek.find((m) => m.id === me.teamMatchId)! };
     }
   }
+  // The player's next match still to answer (or already answered), for a quick Yes / Maybe / No
+  const nextAsk = user.playerId
+    ? (await getMyAvailability(user.playerId, ctx.season.id)).flatMap(({ entryId, team, upcoming, byWeek }) =>
+        upcoming.slice(0, 1).map((m) => ({ entryId, team, m, value: byWeek[m.week] ?? "", open: upcoming.filter((x) => !byWeek[x.week]).length })))
+    : [];
   const captainOf = captainTeamIds(user);
   const waiting = captainOf.length
     ? await db.select({ id: s.teamMatches.id, status: s.teamMatches.status, week: s.teamMatches.week, homeTeamId: s.teamMatches.homeTeamId, awayTeamId: s.teamMatches.awayTeamId })
@@ -46,6 +53,17 @@ export default async function ThisWeek() {
         <p className="muted">{ctx.league.name} · {ctx.season.name}</p>
         <h1>{current ? `Week ${current}` : "This week"}{thisWeek[0] && <span className="font-medium text-soft"> · {fmtDate(thisWeek[0].matchDate, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</span>}</h1>
       </div>
+
+      {nextAsk.map(({ entryId, team, m, value, open }) => (
+        <section key={entryId} className="card space-y-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3>Can you play {fmtDate(m.matchDate, { weekday: "long", month: "short", day: "numeric" })}?</h3>
+            <Link href="/availability" className="text-sm">{open > 0 ? `${open} match${open === 1 ? "" : "es"} to answer` : "All answered"} · whole season</Link>
+          </div>
+          <p className="text-sm text-soft">{team.name} {m.homeTeamId === team.id ? `v ${m.awayName}` : `@ ${m.homeName}`} · {fmtTime(m.startTime)}</p>
+          <div className="max-w-sm"><AvailabilityPicker entryId={entryId} week={m.week} value={value} label={`Can you play week ${m.week}?`} /></div>
+        </section>
+      ))}
 
       {todo.length > 0 && (
         <div className="rounded-xl border border-ball bg-ball-light p-4">
