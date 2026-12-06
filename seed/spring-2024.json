@@ -1,0 +1,4788 @@
+{
+ "source": "Spring 2024 Men's Night season spreadsheet (league-wide). Contact details removed.",
+ "club": "Seattle Tennis Club",
+ "league": {
+  "name": "Team Men's Night",
+  "slug": "mens-night",
+  "lineCourts": [
+   17,
+   18,
+   19,
+   14,
+   15,
+   16
+  ],
+  "lineWord": "set",
+  "startTimes": [
+   "18:00",
+   "19:15",
+   "20:30"
+  ]
+ },
+ "season": {
+  "name": "Spring 2024",
+  "startDate": "2024-01-08",
+  "regularWeeks": 16
+ },
+ "teams": [
+  {
+   "number": 1,
+   "name": "Fuzzbusters",
+   "captains": [
+    "Vince La Cava",
+    "Ron Mulberg"
+   ]
+  },
+  {
+   "number": 2,
+   "name": "Prestige Worldwide",
+   "captains": [
+    "John Foster",
+    "Tom Neubauer"
+   ]
+  },
+  {
+   "number": 3,
+   "name": "Overserved",
+   "captains": [
+    "Chris Andrews",
+    "Will Hall"
+   ]
+  },
+  {
+   "number": 4,
+   "name": "Battmen",
+   "captains": [
+    "Todd Battison",
+    "Mitch Battison"
+   ]
+  },
+  {
+   "number": 5,
+   "name": "Eric Hagen & Mark Symington",
+   "captains": [
+    "Eric Hagen",
+    "Mark Symington"
+   ]
+  },
+  {
+   "number": 6,
+   "name": "Morton's Bakehouse",
+   "captains": [
+    "Andy Baker",
+    "Trent Morton"
+   ]
+  },
+  {
+   "number": 7,
+   "name": "NetProphets",
+   "captains": [
+    "Kevin Young",
+    "Cameron Young"
+   ]
+  },
+  {
+   "number": 8,
+   "name": "Hipps Don't Lie",
+   "captains": [
+    "Matt Hipps",
+    "Taylor Hunt"
+   ]
+  }
+ ],
+ "players": [
+  {
+   "name": "Adam Larson",
+   "ntrp": 3.5,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Alan Robertson",
+   "ntrp": 3.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Alex Frink",
+   "ntrp": 4.0,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Alex Rosen",
+   "ntrp": 4.5,
+   "team": 2,
+   "sub": true
+  },
+  {
+   "name": "Allan Johnson",
+   "ntrp": 4.0,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Andrew Kenefick",
+   "ntrp": 3.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Andrew Osborne",
+   "ntrp": 4.0,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Andrew Runde",
+   "ntrp": 3.0,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Andrew Russin",
+   "ntrp": 4.0,
+   "team": 7,
+   "sub": true
+  },
+  {
+   "name": "Andrew Vincent",
+   "ntrp": 3.5,
+   "team": 6,
+   "sub": true
+  },
+  {
+   "name": "Andy Baker",
+   "ntrp": 3.5,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Anu Goel",
+   "ntrp": 3.0,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Baxter Black",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Ben Story",
+   "ntrp": 3.5,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "Ben Thacker",
+   "ntrp": 3.0,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Bill Heston",
+   "ntrp": 3.5,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Bill Leedom",
+   "ntrp": 2.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Bill Ruckelshaus",
+   "ntrp": 3.5,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "Bill Wagner",
+   "ntrp": 4.5,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Blake Lindsay",
+   "ntrp": 3.0,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Bob Davidson",
+   "ntrp": 3.0,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "Brad Augustine",
+   "ntrp": 3.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Brad Pratt",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Braden Nora",
+   "ntrp": 2.5,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Brendan Parker",
+   "ntrp": 3.5,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "Brett Frank-Looney",
+   "ntrp": 3.0,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Brian Hall",
+   "ntrp": 3.5,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Brooks Lindsay",
+   "ntrp": 4.5,
+   "team": 8,
+   "sub": true
+  },
+  {
+   "name": "Bryan Naden",
+   "ntrp": null,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Bryce Snyder",
+   "ntrp": 3.0,
+   "team": 7,
+   "sub": true
+  },
+  {
+   "name": "Cameron Young",
+   "ntrp": null,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "Carl Swanson",
+   "ntrp": null,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Charlie Butler",
+   "ntrp": 3.0,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "Charlie Mead",
+   "ntrp": 3.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Charlie Naden",
+   "ntrp": 3.5,
+   "team": 5,
+   "sub": true
+  },
+  {
+   "name": "Charlie Williams",
+   "ntrp": 4.5,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Chris Andrews",
+   "ntrp": 4.0,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Chris Jones",
+   "ntrp": 3.0,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Chris Lewis",
+   "ntrp": 5.0,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Chris McReynolds",
+   "ntrp": 3.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Chris Romney",
+   "ntrp": 4.0,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Chris Scalzo",
+   "ntrp": 4.0,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Clay Nielsen",
+   "ntrp": 3.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Cole Saxton",
+   "ntrp": 2.5,
+   "team": 1,
+   "sub": true
+  },
+  {
+   "name": "Connor Soares",
+   "ntrp": 3.5,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Connor Sommerville",
+   "ntrp": 3.5,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Cope Miller",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Craig Fiebig",
+   "ntrp": 4.0,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Craig Swanson",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Dan Holmes",
+   "ntrp": 4.0,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "David Clough",
+   "ntrp": 2.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "David Doud",
+   "ntrp": 5.0,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "David Ebel",
+   "ntrp": 5.0,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "David Gravenkemper",
+   "ntrp": 4.0,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "David Holm",
+   "ntrp": 2.5,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "David Kosloff",
+   "ntrp": 3.5,
+   "team": 8,
+   "sub": true
+  },
+  {
+   "name": "David Simpson",
+   "ntrp": 2.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "David Stroble",
+   "ntrp": 3.0,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "David Wright",
+   "ntrp": 2.5,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Dermot Noonan",
+   "ntrp": 3.0,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Donald Rosen",
+   "ntrp": 3.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Doug Skrobut",
+   "ntrp": 3.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Doyle Douglas",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Dylan Evans",
+   "ntrp": 3.5,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Eric Hagen",
+   "ntrp": 4.0,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Eric W Anderson",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Ernie Marquez",
+   "ntrp": 3.0,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Frank Buhler",
+   "ntrp": 2.5,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Frank Looney",
+   "ntrp": null,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Garrett Vincent",
+   "ntrp": 5.0,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Garth Fort",
+   "ntrp": 3.0,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Gary Schmidt",
+   "ntrp": 3.0,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Gavin Curtis",
+   "ntrp": 3.0,
+   "team": 5,
+   "sub": true
+  },
+  {
+   "name": "Gaylord Kellogg",
+   "ntrp": 3.5,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Grahm Satterwhite",
+   "ntrp": 3.0,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Grey Davidson",
+   "ntrp": 3.5,
+   "team": 8,
+   "sub": true
+  },
+  {
+   "name": "Henry Targett",
+   "ntrp": 3.5,
+   "team": 7,
+   "sub": true
+  },
+  {
+   "name": "Hunter Wessells",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Ian Brown",
+   "ntrp": null,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Ian Sander",
+   "ntrp": 2.5,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Isaac Nichols",
+   "ntrp": 2.5,
+   "team": 4,
+   "sub": true
+  },
+  {
+   "name": "Jack Story",
+   "ntrp": 3.5,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "James Romano",
+   "ntrp": 3.5,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Jamie Hunter",
+   "ntrp": 3.0,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Jay Helmick",
+   "ntrp": 2.5,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Jeff Feinstein",
+   "ntrp": 3.5,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Jeff Wise",
+   "ntrp": 3.5,
+   "team": 7,
+   "sub": true
+  },
+  {
+   "name": "Jerrod Stafford",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Jim Harkins",
+   "ntrp": 3.0,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Jim Laing",
+   "ntrp": 2.5,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Joe Baldwin",
+   "ntrp": 3.0,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Joe Cannon",
+   "ntrp": null,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Joe Cronin",
+   "ntrp": 4.0,
+   "team": 2,
+   "sub": true
+  },
+  {
+   "name": "Joe Hunt",
+   "ntrp": 4.5,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "John Barnes",
+   "ntrp": 3.0,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "John Dr Caner",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "John Foster",
+   "ntrp": 5.0,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "John Van Newkirk",
+   "ntrp": 3.5,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "John W Curran",
+   "ntrp": 3.5,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Jon Hongladarom",
+   "ntrp": 3.5,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "Jon Kirk",
+   "ntrp": 5.0,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Josh Stellick",
+   "ntrp": 3.5,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Karl Crabs",
+   "ntrp": 3.5,
+   "team": 4,
+   "sub": true
+  },
+  {
+   "name": "Kelly Pleas",
+   "ntrp": 3.0,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "Kelly Price",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Kevin Gleason",
+   "ntrp": 3.0,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "Kevin Young",
+   "ntrp": 4.5,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "Kyle Schraeder",
+   "ntrp": 5.0,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "Ladd Moore",
+   "ntrp": 2.5,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "Loomis Heston",
+   "ntrp": 3.0,
+   "team": 2,
+   "sub": true
+  },
+  {
+   "name": "Luke Bench",
+   "ntrp": 3.0,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Marco Reguera",
+   "ntrp": 4.0,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Marcus Rudd",
+   "ntrp": 3.0,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Mark Britton",
+   "ntrp": 3.0,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "Mark Cordova",
+   "ntrp": 2.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Mark Ludden",
+   "ntrp": 2.5,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "Mark Pavlovic",
+   "ntrp": 4.0,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Mark Revere",
+   "ntrp": 3.5,
+   "team": 3,
+   "sub": true
+  },
+  {
+   "name": "Mark Symington",
+   "ntrp": null,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Mark de Vere White",
+   "ntrp": 3.5,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Martin Wolfram Sr",
+   "ntrp": 2.5,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Matt Barnes",
+   "ntrp": 4.0,
+   "team": 2,
+   "sub": true
+  },
+  {
+   "name": "Matt Champagne",
+   "ntrp": 2.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Matt Hipps",
+   "ntrp": null,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Matt Kane",
+   "ntrp": 3.0,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Matt Osborne",
+   "ntrp": null,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Matt Rosauer",
+   "ntrp": 3.0,
+   "team": 6,
+   "sub": true
+  },
+  {
+   "name": "Matt Uyttendaele",
+   "ntrp": 3.0,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Matt Wood",
+   "ntrp": 3.0,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "Matthew Allen",
+   "ntrp": 4.5,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Matthew Armstrong",
+   "ntrp": 3.0,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Matthew T McCoy",
+   "ntrp": 3.0,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Michael Malone",
+   "ntrp": 3.0,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Michael Warsinske",
+   "ntrp": 3.5,
+   "team": 1,
+   "sub": true
+  },
+  {
+   "name": "Mike Slade",
+   "ntrp": 4.0,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Mike Steele",
+   "ntrp": 4.0,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Mike Wood",
+   "ntrp": 3.0,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Mitch Battison",
+   "ntrp": null,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Nate Coomer",
+   "ntrp": 2.5,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Nathan McLemore",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Nick Malshuk",
+   "ntrp": 3.5,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "Noah Neubauer",
+   "ntrp": 3.5,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "Oscar Harding",
+   "ntrp": 3.5,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "Patrick Brem",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Pete Montgomery",
+   "ntrp": 2.5,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Pete Wachter",
+   "ntrp": 4.0,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Peyton Menti",
+   "ntrp": 4.0,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Phil Shigo",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Philip Weatherill",
+   "ntrp": 3.5,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Porter Stroble",
+   "ntrp": null,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Rafe Quinn",
+   "ntrp": 3.5,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Reilly Schanno",
+   "ntrp": 4.0,
+   "team": 7,
+   "sub": true
+  },
+  {
+   "name": "Rick Holzli",
+   "ntrp": 3.0,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Rick Rasmussen",
+   "ntrp": 2.5,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Riley Noonan",
+   "ntrp": 3.5,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "Rob Hendry",
+   "ntrp": null,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Robert Jungerhans",
+   "ntrp": 2.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Robert Sheppard IV",
+   "ntrp": 4.5,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Ron Mulberg",
+   "ntrp": 4.0,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Ross Peyton",
+   "ntrp": 3.0,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Russell Nickerson",
+   "ntrp": 2.5,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Ryan Glant",
+   "ntrp": 4.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Ryan McKinney",
+   "ntrp": 4.5,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "Sam Barnes",
+   "ntrp": 3.0,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "Sam Blattner",
+   "ntrp": 4.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Scott Armstrong",
+   "ntrp": 4.0,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Scott Lindsay",
+   "ntrp": 3.5,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Scott Moore",
+   "ntrp": 5.0,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Scott Sleight",
+   "ntrp": 4.0,
+   "team": 2,
+   "sub": true
+  },
+  {
+   "name": "Sean O'Donnell",
+   "ntrp": 2.5,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Stanley Barnes",
+   "ntrp": 3.5,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Steve Anderson",
+   "ntrp": 2.5,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "Steve Rosen",
+   "ntrp": 4.5,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Stew Riley",
+   "ntrp": 4.0,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Stuart Oswald",
+   "ntrp": 4.0,
+   "team": 7,
+   "sub": false
+  },
+  {
+   "name": "Tad Pearl",
+   "ntrp": 3.5,
+   "team": 3,
+   "sub": true
+  },
+  {
+   "name": "Taylor Hunt",
+   "ntrp": 5.0,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Todd Battison",
+   "ntrp": 4.5,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "Todd Bonime",
+   "ntrp": 4.5,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Tom Keane",
+   "ntrp": 2.5,
+   "team": 4,
+   "sub": true
+  },
+  {
+   "name": "Tom Maloney",
+   "ntrp": 4.0,
+   "team": 8,
+   "sub": false
+  },
+  {
+   "name": "Tom Neubauer",
+   "ntrp": null,
+   "team": 2,
+   "sub": false
+  },
+  {
+   "name": "Trent Morton",
+   "ntrp": 4.5,
+   "team": 6,
+   "sub": false
+  },
+  {
+   "name": "Tyler Johnson",
+   "ntrp": 3.5,
+   "team": 1,
+   "sub": true
+  },
+  {
+   "name": "Vince La Cava",
+   "ntrp": 4.0,
+   "team": 1,
+   "sub": false
+  },
+  {
+   "name": "Vincent Mullally Jr",
+   "ntrp": 3.0,
+   "team": 4,
+   "sub": false
+  },
+  {
+   "name": "WT Arnold",
+   "ntrp": 3.0,
+   "team": 3,
+   "sub": true
+  },
+  {
+   "name": "Wally Euyang",
+   "ntrp": 3.5,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Wenzel Peikert",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Will Hall",
+   "ntrp": null,
+   "team": 3,
+   "sub": false
+  },
+  {
+   "name": "Young",
+   "ntrp": null,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Zach Buck",
+   "ntrp": 3.0,
+   "team": 5,
+   "sub": false
+  },
+  {
+   "name": "Zachary Bench",
+   "ntrp": null,
+   "team": null,
+   "sub": true
+  }
+ ],
+ "schedule": [
+  {
+   "week": 1,
+   "time": "18:00",
+   "home": "Overserved",
+   "away": "Morton's Bakehouse",
+   "date": "2024-01-08"
+  },
+  {
+   "week": 1,
+   "time": "19:15",
+   "home": "Battmen",
+   "away": "NetProphets",
+   "date": "2024-01-08"
+  },
+  {
+   "week": 1,
+   "time": "20:30",
+   "home": "Eric Hagen & Mark Symington",
+   "away": "Hipps Don't Lie",
+   "date": "2024-01-08"
+  },
+  {
+   "week": 2,
+   "time": "18:00",
+   "home": "Fuzzbusters",
+   "away": "Eric Hagen & Mark Symington",
+   "date": "2024-01-15"
+  },
+  {
+   "week": 2,
+   "time": "19:15",
+   "home": "Morton's Bakehouse",
+   "away": "Hipps Don't Lie",
+   "date": "2024-01-15"
+  },
+  {
+   "week": 2,
+   "time": "20:30",
+   "home": "Prestige Worldwide",
+   "away": "NetProphets",
+   "date": "2024-01-15"
+  },
+  {
+   "week": 3,
+   "time": "18:00",
+   "home": "Prestige Worldwide",
+   "away": "Hipps Don't Lie",
+   "date": "2024-01-22"
+  },
+  {
+   "week": 3,
+   "time": "19:15",
+   "home": "Overserved",
+   "away": "NetProphets",
+   "date": "2024-01-22"
+  },
+  {
+   "week": 3,
+   "time": "20:30",
+   "home": "Fuzzbusters",
+   "away": "Battmen",
+   "date": "2024-01-22"
+  },
+  {
+   "week": 4,
+   "time": "18:00",
+   "home": "Battmen",
+   "away": "Morton's Bakehouse",
+   "date": "2024-01-29"
+  },
+  {
+   "week": 4,
+   "time": "19:15",
+   "home": "Prestige Worldwide",
+   "away": "Eric Hagen & Mark Symington",
+   "date": "2024-01-29"
+  },
+  {
+   "week": 4,
+   "time": "20:30",
+   "home": "Fuzzbusters",
+   "away": "Overserved",
+   "date": "2024-01-29"
+  },
+  {
+   "week": 5,
+   "time": "18:00",
+   "home": "Battmen",
+   "away": "Hipps Don't Lie",
+   "date": "2024-02-05"
+  },
+  {
+   "week": 5,
+   "time": "19:15",
+   "home": "Overserved",
+   "away": "Eric Hagen & Mark Symington",
+   "date": "2024-02-05"
+  },
+  {
+   "week": 5,
+   "time": "20:30",
+   "home": "Morton's Bakehouse",
+   "away": "NetProphets",
+   "date": "2024-02-05"
+  },
+  {
+   "week": 6,
+   "time": "18:00",
+   "home": "Eric Hagen & Mark Symington",
+   "away": "NetProphets",
+   "date": "2024-02-12"
+  },
+  {
+   "week": 6,
+   "time": "19:15",
+   "home": "Fuzzbusters",
+   "away": "Hipps Don't Lie",
+   "date": "2024-02-12"
+  },
+  {
+   "week": 6,
+   "time": "20:30",
+   "home": "Prestige Worldwide",
+   "away": "Morton's Bakehouse",
+   "date": "2024-02-12"
+  },
+  {
+   "week": 7,
+   "time": "18:00",
+   "home": "Overserved",
+   "away": "Hipps Don't Lie",
+   "date": "2024-02-19"
+  },
+  {
+   "week": 7,
+   "time": "19:15",
+   "home": "Fuzzbusters",
+   "away": "NetProphets",
+   "date": "2024-02-19"
+  },
+  {
+   "week": 7,
+   "time": "20:30",
+   "home": "Prestige Worldwide",
+   "away": "Battmen",
+   "date": "2024-02-19"
+  },
+  {
+   "week": 8,
+   "time": "18:00",
+   "home": "Prestige Worldwide",
+   "away": "Overserved",
+   "date": "2024-02-26"
+  },
+  {
+   "week": 8,
+   "time": "19:15",
+   "home": "Fuzzbusters",
+   "away": "Morton's Bakehouse",
+   "date": "2024-02-26"
+  },
+  {
+   "week": 8,
+   "time": "20:30",
+   "home": "Battmen",
+   "away": "Eric Hagen & Mark Symington",
+   "date": "2024-02-26"
+  },
+  {
+   "week": 9,
+   "time": "18:00",
+   "home": "Overserved",
+   "away": "Battmen",
+   "date": "2024-03-04"
+  },
+  {
+   "week": 9,
+   "time": "19:15",
+   "home": "Eric Hagen & Mark Symington",
+   "away": "Morton's Bakehouse",
+   "date": "2024-03-04"
+  },
+  {
+   "week": 9,
+   "time": "20:30",
+   "home": "NetProphets",
+   "away": "Hipps Don't Lie",
+   "date": "2024-03-04"
+  },
+  {
+   "week": 10,
+   "time": "18:00",
+   "home": "Morton's Bakehouse",
+   "away": "NetProphets",
+   "date": "2024-03-11"
+  },
+  {
+   "week": 10,
+   "time": "19:15",
+   "home": "Eric Hagen & Mark Symington",
+   "away": "Hipps Don't Lie",
+   "date": "2024-03-11"
+  },
+  {
+   "week": 10,
+   "time": "20:30",
+   "home": "Fuzzbusters",
+   "away": "Prestige Worldwide",
+   "date": "2024-03-11"
+  },
+  {
+   "week": 11,
+   "time": "18:00",
+   "home": "Fuzzbusters",
+   "away": "Battmen",
+   "date": "2024-03-18"
+  },
+  {
+   "week": 11,
+   "time": "19:15",
+   "home": "Prestige Worldwide",
+   "away": "Hipps Don't Lie",
+   "date": "2024-03-18"
+  },
+  {
+   "week": 11,
+   "time": "20:30",
+   "home": "Overserved",
+   "away": "NetProphets",
+   "date": "2024-03-18"
+  },
+  {
+   "week": 12,
+   "time": "18:00",
+   "home": "Fuzzbusters",
+   "away": "Eric Hagen & Mark Symington",
+   "date": "2024-03-25"
+  },
+  {
+   "week": 12,
+   "time": "19:15",
+   "home": "Prestige Worldwide",
+   "away": "Battmen",
+   "date": "2024-03-25"
+  },
+  {
+   "week": 12,
+   "time": "20:30",
+   "home": "Overserved",
+   "away": "Morton's Bakehouse",
+   "date": "2024-03-25"
+  },
+  {
+   "week": 13,
+   "time": "18:00",
+   "home": "Morton's Bakehouse",
+   "away": "Hipps Don't Lie",
+   "date": "2024-04-01"
+  },
+  {
+   "week": 13,
+   "time": "19:15",
+   "home": "Battmen",
+   "away": "NetProphets",
+   "date": "2024-04-01"
+  },
+  {
+   "week": 13,
+   "time": "20:30",
+   "home": "Overserved",
+   "away": "Eric Hagen & Mark Symington",
+   "date": "2024-04-01"
+  },
+  {
+   "week": 14,
+   "time": "18:00",
+   "home": "Eric Hagen & Mark Symington",
+   "away": "NetProphets",
+   "date": "2024-04-08"
+  },
+  {
+   "week": 14,
+   "time": "19:15",
+   "home": "Prestige Worldwide",
+   "away": "Morton's Bakehouse",
+   "date": "2024-04-08"
+  },
+  {
+   "week": 14,
+   "time": "20:30",
+   "home": "Fuzzbusters",
+   "away": "Hipps Don't Lie",
+   "date": "2024-04-08"
+  },
+  {
+   "week": 15,
+   "time": "18:00",
+   "home": "Prestige Worldwide",
+   "away": "NetProphets",
+   "date": "2024-04-15"
+  },
+  {
+   "week": 15,
+   "time": "19:15",
+   "home": "Fuzzbusters",
+   "away": "Overserved",
+   "date": "2024-04-15"
+  },
+  {
+   "week": 15,
+   "time": "20:30",
+   "home": "Battmen",
+   "away": "Hipps Don't Lie",
+   "date": "2024-04-15"
+  },
+  {
+   "week": 16,
+   "time": "18:00",
+   "home": "Fuzzbusters",
+   "away": "Prestige Worldwide",
+   "date": "2024-04-22"
+  },
+  {
+   "week": 16,
+   "time": "19:15",
+   "home": "Overserved",
+   "away": "Battmen",
+   "date": "2024-04-22"
+  },
+  {
+   "week": 16,
+   "time": "20:30",
+   "home": "Eric Hagen & Mark Symington",
+   "away": "Morton's Bakehouse",
+   "date": "2024-04-22"
+  }
+ ],
+ "results": [
+  {
+   "week": 2,
+   "time": "18:00",
+   "line": 1,
+   "home": "Fuzzbusters",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "Scott Moore",
+     "player": "Scott Moore",
+     "sub": false
+    },
+    {
+     "written": "Jon Kirk",
+     "player": "Jon Kirk",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Eric Hagen",
+     "player": "Eric Hagen",
+     "sub": false
+    },
+    {
+     "written": "Mark Symington",
+     "player": "Mark Symington",
+     "sub": false
+    }
+   ],
+   "set1": [
+    7,
+    6
+   ],
+   "set2": [
+    0,
+    0
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "week": 2,
+   "time": "18:00",
+   "line": 2,
+   "home": "Fuzzbusters",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "Ron Mulberg",
+     "player": "Ron Mulberg",
+     "sub": false
+    },
+    {
+     "written": "Vince La Cava",
+     "player": "Vince La Cava",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Allan Johnson",
+     "player": "Allan Johnson",
+     "sub": false
+    },
+    {
+     "written": "Peter Wachter",
+     "player": "Pete Wachter",
+     "sub": false
+    }
+   ],
+   "set1": [
+    5,
+    7
+   ],
+   "set2": [
+    3,
+    4
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.25,
+    0.75
+   ]
+  },
+  {
+   "week": 2,
+   "time": "18:00",
+   "line": 3,
+   "home": "Fuzzbusters",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "Dan Holmes",
+     "player": "Dan Holmes",
+     "sub": false
+    },
+    {
+     "written": "Marco Reguera",
+     "player": "Marco Reguera",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Alex Frink",
+     "player": "Alex Frink",
+     "sub": false
+    },
+    {
+     "written": "Charlie Naden",
+     "player": "Charlie Naden",
+     "sub": false
+    }
+   ],
+   "set1": [
+    7,
+    5
+   ],
+   "set2": [
+    6,
+    1
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "18:00",
+   "line": 4,
+   "home": "Fuzzbusters",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "Phil Weatherill",
+     "player": "Philip Weatherill",
+     "sub": false
+    },
+    {
+     "written": "Mark de Vere White",
+     "player": "Mark de Vere White",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Rafe Quinn",
+     "player": "Rafe Quinn",
+     "sub": false
+    },
+    {
+     "written": "Connor Sommerville",
+     "player": "Connor Sommerville",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    4
+   ],
+   "set2": [
+    6,
+    2
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "18:00",
+   "line": 5,
+   "home": "Fuzzbusters",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "John Curran",
+     "player": "John W Curran",
+     "sub": false
+    },
+    {
+     "written": "Bryan Naden",
+     "player": "Bryan Naden",
+     "sub": true
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "J. Barnes",
+     "player": "John Barnes",
+     "sub": false
+    },
+    {
+     "written": "Patrick Brem",
+     "player": "Patrick Brem",
+     "sub": true
+    }
+   ],
+   "set1": [
+    6,
+    4
+   ],
+   "set2": [
+    2,
+    3
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.75,
+    0.25
+   ]
+  },
+  {
+   "week": 2,
+   "time": "18:00",
+   "line": 6,
+   "home": "Fuzzbusters",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "Frank Buhler",
+     "player": "Frank Buhler",
+     "sub": false
+    },
+    {
+     "written": "Ian Brown",
+     "player": "Ian Brown",
+     "sub": true
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Gavin Curtis",
+     "player": "Gavin Curtis",
+     "sub": false
+    },
+    {
+     "written": "Zach Buck",
+     "player": "Zach Buck",
+     "sub": false
+    }
+   ],
+   "set1": [
+    0,
+    6
+   ],
+   "set2": [
+    3,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "19:15",
+   "line": 1,
+   "home": "Morton's Bakehouse",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "Garrett Vincent",
+     "player": "Garrett Vincent",
+     "sub": false
+    },
+    {
+     "written": "Trent Morton",
+     "player": "Trent Morton",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Taylor Hunt",
+     "player": "Taylor Hunt",
+     "sub": false
+    },
+    {
+     "written": "Brooks Lindsay",
+     "player": "Brooks Lindsay",
+     "sub": false
+    }
+   ],
+   "set1": [
+    4,
+    6
+   ],
+   "set2": [
+    5,
+    5
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.25,
+    0.75
+   ]
+  },
+  {
+   "week": 2,
+   "time": "19:15",
+   "line": 2,
+   "home": "Morton's Bakehouse",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "Petyon Menti",
+     "player": "Peyton Menti",
+     "sub": false
+    },
+    {
+     "written": "Craig Fiebig",
+     "player": "Craig Fiebig",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Rob Sheppard",
+     "player": "Robert Sheppard IV",
+     "sub": false
+    },
+    {
+     "written": "Joe Hunt",
+     "player": "Joe Hunt",
+     "sub": false
+    }
+   ],
+   "set1": [
+    1,
+    6
+   ],
+   "set2": [
+    6,
+    4
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "week": 2,
+   "time": "19:15",
+   "line": 3,
+   "home": "Morton's Bakehouse",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "Jim Romano",
+     "player": "James Romano",
+     "sub": false
+    },
+    {
+     "written": "Andrew Vincent",
+     "player": "Andrew Vincent",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Dave Gravenkemper",
+     "player": "David Gravenkemper",
+     "sub": false
+    },
+    {
+     "written": "Mike Slade",
+     "player": "Mike Slade",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    7
+   ],
+   "set2": [
+    3,
+    4
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.25,
+    0.75
+   ]
+  },
+  {
+   "week": 2,
+   "time": "19:15",
+   "line": 4,
+   "home": "Morton's Bakehouse",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "Andy Baker",
+     "player": "Andy Baker",
+     "sub": false
+    },
+    {
+     "written": "Adam Larson",
+     "player": "Adam Larson",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Stew Riley",
+     "player": "Stew Riley",
+     "sub": false
+    },
+    {
+     "written": "Corey Davidson",
+     "player": "Grey Davidson",
+     "sub": false
+    }
+   ],
+   "set1": [
+    7,
+    6
+   ],
+   "set2": [
+    6,
+    2
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "19:15",
+   "line": 5,
+   "home": "Morton's Bakehouse",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "Dylan Evans",
+     "player": "Dylan Evans",
+     "sub": false
+    },
+    {
+     "written": "Connor Soares",
+     "player": "Connor Soares",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Garth Fort",
+     "player": "Garth Fort",
+     "sub": false
+    },
+    {
+     "written": "Gaylord Kellogg",
+     "player": "Gaylord Kellogg",
+     "sub": false
+    }
+   ],
+   "set1": [
+    4,
+    6
+   ],
+   "set2": [
+    6,
+    4
+   ],
+   "tiebreak": [
+    10,
+    8
+   ],
+   "writtenPoints": [
+    1.0,
+    0.5
+   ]
+  },
+  {
+   "week": 2,
+   "time": "19:15",
+   "line": 6,
+   "home": "Morton's Bakehouse",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "David Stroble",
+     "player": "David Stroble",
+     "sub": false
+    },
+    {
+     "written": "Ian Sander",
+     "player": "Ian Sander",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Bill Heston",
+     "player": "Bill Heston",
+     "sub": false
+    },
+    {
+     "written": "Josh Stellick",
+     "player": "Josh Stellick",
+     "sub": false
+    }
+   ],
+   "set1": [
+    2,
+    6
+   ],
+   "set2": [
+    4,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "20:30",
+   "line": 1,
+   "home": "Prestige Worldwide",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Joe Cronin",
+     "player": "Joe Cronin",
+     "sub": false
+    },
+    {
+     "written": "Matt Barnes",
+     "player": "Matt Barnes",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Young",
+     "player": "Young",
+     "sub": true
+    },
+    {
+     "written": "Reilly Schanno",
+     "player": "Reilly Schanno",
+     "sub": false
+    }
+   ],
+   "set1": [
+    3,
+    6
+   ],
+   "set2": [
+    4,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "20:30",
+   "line": 2,
+   "home": "Prestige Worldwide",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Tom Neubauer",
+     "player": "Tom Neubauer",
+     "sub": false
+    },
+    {
+     "written": "N. Neubauer",
+     "player": "Noah Neubauer",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Andrew Russin",
+     "player": "Andrew Russin",
+     "sub": false
+    },
+    {
+     "written": "Stu Oswald",
+     "player": "Stuart Oswald",
+     "sub": false
+    }
+   ],
+   "set1": [
+    3,
+    6
+   ],
+   "set2": [
+    3,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "20:30",
+   "line": 3,
+   "home": "Prestige Worldwide",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Reilly Noonan",
+     "player": "Riley Noonan",
+     "sub": false
+    },
+    {
+     "written": "O. Harding",
+     "player": "Oscar Harding",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Targett",
+     "player": "Henry Targett",
+     "sub": false
+    },
+    {
+     "written": "Jon Hongladarom",
+     "player": "Jon Hongladarom",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    2
+   ],
+   "set2": [
+    6,
+    4
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "20:30",
+   "line": 4,
+   "home": "Prestige Worldwide",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Ben Story",
+     "player": "Ben Story",
+     "sub": false
+    },
+    {
+     "written": "J. Story",
+     "player": "Jack Story",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Mark Britton",
+     "player": "Mark Britton",
+     "sub": false
+    },
+    {
+     "written": "John Van Newkirk",
+     "player": "John Van Newkirk",
+     "sub": false
+    }
+   ],
+   "set1": [
+    5,
+    7
+   ],
+   "set2": [
+    6,
+    4
+   ],
+   "tiebreak": [
+    4,
+    10
+   ],
+   "writtenPoints": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "20:30",
+   "line": 5,
+   "home": "Prestige Worldwide",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Stan Barnes",
+     "player": "Sam Barnes",
+     "sub": false
+    },
+    {
+     "written": "Loomis Heston",
+     "player": "Loomis Heston",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Snyder",
+     "player": "Bryce Snyder",
+     "sub": false
+    },
+    {
+     "written": "Parker",
+     "player": "Brendan Parker",
+     "sub": false
+    }
+   ],
+   "set1": [
+    4,
+    6
+   ],
+   "set2": [
+    2,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "20:30",
+   "line": 6,
+   "home": "Prestige Worldwide",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "N. Malshak",
+     "player": "Nick Malshuk",
+     "sub": false
+    },
+    {
+     "written": "M. Ludden",
+     "player": "Mark Ludden",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Holm",
+     "player": "David Holm",
+     "sub": false
+    },
+    {
+     "written": "Anderson",
+     "player": "Steve Anderson",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    2
+   ],
+   "set2": [
+    2,
+    6
+   ],
+   "tiebreak": [
+    10,
+    8
+   ],
+   "writtenPoints": [
+    1.0,
+    0.5
+   ]
+  },
+  {
+   "week": 3,
+   "time": "18:00",
+   "line": 1,
+   "home": "Prestige Worldwide",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "John Foster",
+     "player": "John Foster",
+     "sub": false
+    },
+    {
+     "written": "Scott Sleight",
+     "player": "Scott Sleight",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Taylor Hunt",
+     "player": "Taylor Hunt",
+     "sub": false
+    },
+    {
+     "written": "Brooks Lindsay",
+     "player": "Brooks Lindsay",
+     "sub": false
+    }
+   ],
+   "set1": [
+    0,
+    6
+   ],
+   "set2": [
+    4,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 3,
+   "time": "18:00",
+   "line": 2,
+   "home": "Prestige Worldwide",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "Tom Neubauer",
+     "player": "Tom Neubauer",
+     "sub": false
+    },
+    {
+     "written": "Noah Neubauer",
+     "player": "Noah Neubauer",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Joe Hunt",
+     "player": "Joe Hunt",
+     "sub": false
+    },
+    {
+     "written": "Maloney",
+     "player": "Tom Maloney",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    4
+   ],
+   "set2": [
+    0,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "week": 3,
+   "time": "18:00",
+   "line": 3,
+   "home": "Prestige Worldwide",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "Matt Barnes",
+     "player": "Matt Barnes",
+     "sub": false
+    },
+    {
+     "written": "Ben Story",
+     "player": "Ben Story",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Dave Gravenkemper",
+     "player": "David Gravenkemper",
+     "sub": false
+    },
+    {
+     "written": "Kos",
+     "player": "David Kosloff",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    4
+   ],
+   "set2": [
+    2,
+    5
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "week": 3,
+   "time": "18:00",
+   "line": 4,
+   "home": "Prestige Worldwide",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "Riley Noonan",
+     "player": "Riley Noonan",
+     "sub": false
+    },
+    {
+     "written": "O. Harding",
+     "player": "Oscar Harding",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Gaylord Kellogg",
+     "player": "Gaylord Kellogg",
+     "sub": false
+    },
+    {
+     "written": "Schmidt",
+     "player": "Gary Schmidt",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    3
+   ],
+   "set2": [
+    6,
+    1
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 3,
+   "time": "18:00",
+   "line": 5,
+   "home": "Prestige Worldwide",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "N. Malshak",
+     "player": "Nick Malshuk",
+     "sub": false
+    },
+    {
+     "written": "L. Moore",
+     "player": "Ladd Moore",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Wright",
+     "player": "David Wright",
+     "sub": false
+    },
+    {
+     "written": "Josh Stellick",
+     "player": "Josh Stellick",
+     "sub": false
+    }
+   ],
+   "set1": [
+    1,
+    6
+   ],
+   "set2": [
+    1,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 3,
+   "time": "18:00",
+   "line": 6,
+   "home": "Prestige Worldwide",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "Mike Wood",
+     "player": "Mike Wood",
+     "sub": true
+    },
+    {
+     "written": "M. Ludden",
+     "player": "Mark Ludden",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Od",
+     "player": "Sean O'Donnell",
+     "sub": false
+    },
+    {
+     "written": "Rick Holzi",
+     "player": "Rick Holzli",
+     "sub": false
+    }
+   ],
+   "set1": [
+    4,
+    6
+   ],
+   "set2": [
+    6,
+    2
+   ],
+   "tiebreak": [
+    6,
+    10
+   ],
+   "writtenPoints": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "week": 3,
+   "time": "19:15",
+   "line": 1,
+   "home": "Overserved",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "David Ebel",
+     "player": "David Ebel",
+     "sub": false
+    },
+    {
+     "written": "Matt Allen",
+     "player": "Matthew Allen",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Kyle Schraeder",
+     "player": "Kyle Schraeder",
+     "sub": false
+    },
+    {
+     "written": "Joe Cannon",
+     "player": "Joe Cannon",
+     "sub": true
+    }
+   ],
+   "set1": [
+    6,
+    3
+   ],
+   "set2": [
+    2,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "week": 3,
+   "time": "19:15",
+   "line": 2,
+   "home": "Overserved",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Will Hall",
+     "player": "Will Hall",
+     "sub": false
+    },
+    {
+     "written": "Chris Scalzo",
+     "player": "Chris Scalzo",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Ryan Mckinney",
+     "player": "Ryan McKinney",
+     "sub": false
+    },
+    {
+     "written": "Reilly Schanno",
+     "player": "Reilly Schanno",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    4
+   ],
+   "set2": [
+    6,
+    4
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 3,
+   "time": "19:15",
+   "line": 3,
+   "home": "Overserved",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Stan Barnes",
+     "player": "Stanley Barnes",
+     "sub": false
+    },
+    {
+     "written": "Matt McCoy",
+     "player": "Matthew T McCoy",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Young",
+     "player": "Young",
+     "sub": true
+    },
+    {
+     "written": "Andrew Russin",
+     "player": "Andrew Russin",
+     "sub": false
+    }
+   ],
+   "set1": [
+    5,
+    7
+   ],
+   "set2": [
+    2,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 3,
+   "time": "19:15",
+   "line": 4,
+   "home": "Overserved",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Wally Euyang",
+     "player": "Wally Euyang",
+     "sub": false
+    },
+    {
+     "written": "Mark Revere",
+     "player": "Mark Revere",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "John Van Newkirk",
+     "player": "John Van Newkirk",
+     "sub": false
+    },
+    {
+     "written": "Butler",
+     "player": "Charlie Butler",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    3
+   ],
+   "set2": [
+    6,
+    1
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 3,
+   "time": "19:15",
+   "line": 5,
+   "home": "Overserved",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Bench",
+     "player": "Luke Bench",
+     "sub": false
+    },
+    {
+     "written": "Grahm Satterwhite",
+     "player": "Grahm Satterwhite",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Snyder",
+     "player": "Bryce Snyder",
+     "sub": false
+    },
+    {
+     "written": "Stroble",
+     "player": "David Stroble",
+     "sub": true
+    }
+   ],
+   "set1": [
+    7,
+    6
+   ],
+   "set2": [
+    3,
+    5
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "week": 3,
+   "time": "19:15",
+   "line": 6,
+   "home": "Overserved",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Jay Helmick",
+     "player": "Jay Helmick",
+     "sub": false
+    },
+    {
+     "written": "Marquez",
+     "player": "Ernie Marquez",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Anderson",
+     "player": "Steve Anderson",
+     "sub": false
+    },
+    {
+     "written": "David Holm",
+     "player": "David Holm",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    1
+   ],
+   "set2": [
+    6,
+    3
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 3,
+   "time": "20:30",
+   "line": 1,
+   "home": "Fuzzbusters",
+   "away": "Battmen",
+   "homePlayers": [
+    {
+     "written": "Carl Swanson",
+     "player": "Carl Swanson",
+     "sub": true
+    },
+    {
+     "written": "Jon Kirk",
+     "player": "Jon Kirk",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Williams",
+     "player": "Charlie Williams",
+     "sub": false
+    },
+    {
+     "written": "M. Battison",
+     "player": "Mitch Battison",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    1
+   ],
+   "set2": [
+    6,
+    4
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 3,
+   "time": "20:30",
+   "line": 2,
+   "home": "Fuzzbusters",
+   "away": "Battmen",
+   "homePlayers": [
+    {
+     "written": "Dan Holmes",
+     "player": "Dan Holmes",
+     "sub": false
+    },
+    {
+     "written": "Ron Mulberg",
+     "player": "Ron Mulberg",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Todd Battison",
+     "player": "Todd Battison",
+     "sub": false
+    },
+    {
+     "written": "Matt Osborne",
+     "player": "Matt Osborne",
+     "sub": true
+    }
+   ],
+   "set1": [
+    0,
+    6
+   ],
+   "set2": [
+    4,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 3,
+   "time": "20:30",
+   "line": 3,
+   "home": "Fuzzbusters",
+   "away": "Battmen",
+   "homePlayers": [
+    {
+     "written": "Tyler Johnson",
+     "player": "Tyler Johnson",
+     "sub": false
+    },
+    {
+     "written": "Mark Reguera",
+     "player": "Marco Reguera",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Mark Pavlovic",
+     "player": "Mark Pavlovic",
+     "sub": false
+    },
+    {
+     "written": "Chris Romney",
+     "player": "Chris Romney",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    2
+   ],
+   "set2": [
+    6,
+    1
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 3,
+   "time": "20:30",
+   "line": 4,
+   "home": "Fuzzbusters",
+   "away": "Battmen",
+   "homePlayers": [
+    {
+     "written": "Mike Warsinske",
+     "player": "Michael Warsinske",
+     "sub": false
+    },
+    {
+     "written": "Brian Hall",
+     "player": "Brian Hall",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Kark Crabs",
+     "player": "Karl Crabs",
+     "sub": false
+    },
+    {
+     "written": "Jeff Feinstein",
+     "player": "Jeff Feinstein",
+     "sub": false
+    }
+   ],
+   "set1": [
+    1,
+    6
+   ],
+   "set2": [
+    6,
+    4
+   ],
+   "tiebreak": [
+    10,
+    8
+   ],
+   "writtenPoints": [
+    1.0,
+    0.5
+   ]
+  },
+  {
+   "week": 3,
+   "time": "20:30",
+   "line": 5,
+   "home": "Fuzzbusters",
+   "away": "Battmen",
+   "homePlayers": [
+    {
+     "written": "John Curran",
+     "player": "John W Curran",
+     "sub": false
+    },
+    {
+     "written": "Mike Wood",
+     "player": "Mike Wood",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Rasmussen",
+     "player": "Rick Rasmussen",
+     "sub": false
+    },
+    {
+     "written": "Jones",
+     "player": "Chris Jones",
+     "sub": false
+    }
+   ],
+   "set1": [
+    2,
+    6
+   ],
+   "set2": [
+    3,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 3,
+   "time": "20:30",
+   "line": 6,
+   "home": "Fuzzbusters",
+   "away": "Battmen",
+   "homePlayers": [
+    {
+     "written": "Jim Laing",
+     "player": "Jim Laing",
+     "sub": false
+    },
+    {
+     "written": "Marcus Rudd",
+     "player": "Marcus Rudd",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Nichols",
+     "player": "Isaac Nichols",
+     "sub": false
+    },
+    {
+     "written": "Nickerson",
+     "player": "Russell Nickerson",
+     "sub": false
+    }
+   ],
+   "set1": [
+    2,
+    6
+   ],
+   "set2": [
+    2,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 4,
+   "time": "18:00",
+   "line": 1,
+   "home": "Battmen",
+   "away": "Morton's Bakehouse",
+   "homePlayers": [
+    {
+     "written": "David Doud",
+     "player": "David Doud",
+     "sub": false
+    },
+    {
+     "written": "Charlie Williams",
+     "player": "Charlie Williams",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Garret Vincent",
+     "player": "Garrett Vincent",
+     "sub": false
+    },
+    {
+     "written": "Trent Morton",
+     "player": "Trent Morton",
+     "sub": false
+    }
+   ],
+   "set1": [
+    5,
+    7
+   ],
+   "set2": [
+    4,
+    3
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.25,
+    0.75
+   ]
+  },
+  {
+   "week": 4,
+   "time": "18:00",
+   "line": 2,
+   "home": "Battmen",
+   "away": "Morton's Bakehouse",
+   "homePlayers": [
+    {
+     "written": "Mitch Battison",
+     "player": "Mitch Battison",
+     "sub": false
+    },
+    {
+     "written": "Todd Battison",
+     "player": "Todd Battison",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Bill Wagner",
+     "player": "Bill Wagner",
+     "sub": false
+    },
+    {
+     "written": "Peyton Menti",
+     "player": "Peyton Menti",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    4
+   ],
+   "set2": [
+    6,
+    3
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 4,
+   "time": "18:00",
+   "line": 3,
+   "home": "Battmen",
+   "away": "Morton's Bakehouse",
+   "homePlayers": [
+    {
+     "written": "Andrew Osborne",
+     "player": "Andrew Osborne",
+     "sub": false
+    },
+    {
+     "written": "Chris Romney",
+     "player": "Chris Romney",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Craig Fiebig",
+     "player": "Craig Fiebig",
+     "sub": false
+    },
+    {
+     "written": "Jim Romano",
+     "player": "James Romano",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    2
+   ],
+   "set2": [
+    5,
+    7
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "week": 4,
+   "time": "18:00",
+   "line": 4,
+   "home": "Battmen",
+   "away": "Morton's Bakehouse",
+   "homePlayers": [
+    {
+     "written": "Karl Crabs",
+     "player": "Karl Crabs",
+     "sub": false
+    },
+    {
+     "written": "Mike Steele",
+     "player": "Mike Steele",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Andy Baker",
+     "player": "Andy Baker",
+     "sub": false
+    },
+    {
+     "written": "Andrew Vincent",
+     "player": "Andrew Vincent",
+     "sub": false
+    }
+   ],
+   "set1": [
+    3,
+    6
+   ],
+   "set2": [
+    3,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 4,
+   "time": "18:00",
+   "line": 5,
+   "home": "Battmen",
+   "away": "Morton's Bakehouse",
+   "homePlayers": [
+    {
+     "written": "Porter Stroble",
+     "player": "Porter Stroble",
+     "sub": true
+    },
+    {
+     "written": "Brett Frank Looney",
+     "player": "Brett Frank-Looney",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Scott Armstrong",
+     "player": "Scott Armstrong",
+     "sub": false
+    },
+    {
+     "written": "Matt Armstrong",
+     "player": "Matthew Armstrong",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    3
+   ],
+   "set2": [
+    6,
+    1
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 4,
+   "time": "18:00",
+   "line": 6,
+   "home": "Battmen",
+   "away": "Morton's Bakehouse",
+   "homePlayers": [
+    {
+     "written": "Rick Rasmussen",
+     "player": "Rick Rasmussen",
+     "sub": false
+    },
+    {
+     "written": "Vince Mullally",
+     "player": "Vincent Mullally Jr",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Matt Rosauer",
+     "player": "Matt Rosauer",
+     "sub": false
+    },
+    {
+     "written": "Pete Montgomery",
+     "player": "Pete Montgomery",
+     "sub": false
+    }
+   ],
+   "set1": [
+    2,
+    6
+   ],
+   "set2": [
+    3,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 4,
+   "time": "19:15",
+   "line": 1,
+   "home": "Prestige Worldwide",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "John Foster",
+     "player": "John Foster",
+     "sub": false
+    },
+    {
+     "written": "Alex Rosen",
+     "player": "Alex Rosen",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Eric Hagen",
+     "player": "Eric Hagen",
+     "sub": false
+    },
+    {
+     "written": "Steve Rosen",
+     "player": "Steve Rosen",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    3
+   ],
+   "set2": [
+    4,
+    3
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.75,
+    0.25
+   ]
+  },
+  {
+   "week": 4,
+   "time": "19:15",
+   "line": 2,
+   "home": "Prestige Worldwide",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "Scott Sleight",
+     "player": "Scott Sleight",
+     "sub": false
+    },
+    {
+     "written": "Joe Cronin",
+     "player": "Joe Cronin",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Mark Symington",
+     "player": "Mark Symington",
+     "sub": false
+    },
+    {
+     "written": "Allan Johnson",
+     "player": "Allan Johnson",
+     "sub": false
+    }
+   ],
+   "set1": [
+    3,
+    6
+   ],
+   "set2": [
+    1,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 4,
+   "time": "19:15",
+   "line": 3,
+   "home": "Prestige Worldwide",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "Noah Neubauer",
+     "player": "Noah Neubauer",
+     "sub": false
+    },
+    {
+     "written": "P Menti",
+     "player": "Peyton Menti",
+     "sub": true
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Peter Wachter",
+     "player": "Pete Wachter",
+     "sub": false
+    },
+    {
+     "written": "Alex Frink",
+     "player": "Alex Frink",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    2
+   ],
+   "set2": [
+    6,
+    2
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 4,
+   "time": "19:15",
+   "line": 4,
+   "home": "Prestige Worldwide",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "Ben Story",
+     "player": "Ben Story",
+     "sub": false
+    },
+    {
+     "written": "J Story",
+     "player": "Jack Story",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Scott Lindsay",
+     "player": "Scott Lindsay",
+     "sub": false
+    },
+    {
+     "written": "Rafe Quinn",
+     "player": "Rafe Quinn",
+     "sub": false
+    }
+   ],
+   "set1": [
+    1,
+    6
+   ],
+   "set2": [
+    2,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 4,
+   "time": "19:15",
+   "line": 5,
+   "home": "Prestige Worldwide",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "K Pleas",
+     "player": "Kelly Pleas",
+     "sub": false
+    },
+    {
+     "written": "Loomis Heston",
+     "player": "Loomis Heston",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Zach Buck",
+     "player": "Zach Buck",
+     "sub": false
+    },
+    {
+     "written": "Gavin Curtis",
+     "player": "Gavin Curtis",
+     "sub": false
+    }
+   ],
+   "set1": [
+    3,
+    6
+   ],
+   "set2": [
+    4,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 4,
+   "time": "19:15",
+   "line": 6,
+   "home": "Prestige Worldwide",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "M Wood",
+     "player": "Matt Wood",
+     "sub": false
+    },
+    {
+     "written": "M Ludden",
+     "player": "Mark Ludden",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Braden Nora",
+     "player": "Braden Nora",
+     "sub": false
+    },
+    {
+     "written": "Jim Harkins",
+     "player": "Jim Harkins",
+     "sub": false
+    }
+   ],
+   "set1": [
+    1,
+    6
+   ],
+   "set2": [
+    1,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 4,
+   "time": "20:30",
+   "line": 1,
+   "home": "Fuzzbusters",
+   "away": "Overserved",
+   "homePlayers": [
+    {
+     "written": "Sleight",
+     "player": "Scott Sleight",
+     "sub": true
+    },
+    {
+     "written": "Mulberg",
+     "player": "Ron Mulberg",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "David Ebel",
+     "player": "David Ebel",
+     "sub": false
+    },
+    {
+     "written": "Matt Allen",
+     "player": "Matthew Allen",
+     "sub": false
+    }
+   ],
+   "set1": [
+    5,
+    7
+   ],
+   "set2": [
+    0,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 4,
+   "time": "20:30",
+   "line": 2,
+   "home": "Fuzzbusters",
+   "away": "Overserved",
+   "homePlayers": [
+    {
+     "written": "Vince La Cava",
+     "player": "Vince La Cava",
+     "sub": false
+    },
+    {
+     "written": "Marco Reguera",
+     "player": "Marco Reguera",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Chris Andrews",
+     "player": "Chris Andrews",
+     "sub": false
+    },
+    {
+     "written": "Will Hall",
+     "player": "Will Hall",
+     "sub": false
+    }
+   ],
+   "set1": [
+    4,
+    6
+   ],
+   "set2": [
+    1,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 4,
+   "time": "20:30",
+   "line": 3,
+   "home": "Fuzzbusters",
+   "away": "Overserved",
+   "homePlayers": [
+    {
+     "written": "Tyler Johnson",
+     "player": "Tyler Johnson",
+     "sub": false
+    },
+    {
+     "written": "Mark de Vere White",
+     "player": "Mark de Vere White",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Barnes",
+     "player": "Stanley Barnes",
+     "sub": false
+    },
+    {
+     "written": "Tad Pearl",
+     "player": "Tad Pearl",
+     "sub": false
+    }
+   ],
+   "set1": [
+    7,
+    6
+   ],
+   "set2": [
+    2,
+    6
+   ],
+   "tiebreak": [
+    12,
+    10
+   ],
+   "writtenPoints": [
+    1.0,
+    0.5
+   ]
+  },
+  {
+   "week": 4,
+   "time": "20:30",
+   "line": 4,
+   "home": "Fuzzbusters",
+   "away": "Overserved",
+   "homePlayers": [
+    {
+     "written": "Mike Warsinske",
+     "player": "Michael Warsinske",
+     "sub": false
+    },
+    {
+     "written": "Philip Weatherill",
+     "player": "Philip Weatherill",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Lindsay",
+     "player": "Blake Lindsay",
+     "sub": false
+    },
+    {
+     "written": "WT Arnold",
+     "player": "WT Arnold",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    3
+   ],
+   "set2": [
+    6,
+    3
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 4,
+   "time": "20:30",
+   "line": 5,
+   "home": "Fuzzbusters",
+   "away": "Overserved",
+   "homePlayers": [
+    {
+     "written": "Hall",
+     "player": "Brian Hall",
+     "sub": false
+    },
+    {
+     "written": "Wood",
+     "player": "Mike Wood",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Thacker",
+     "player": "Ben Thacker",
+     "sub": false
+    },
+    {
+     "written": "Bench",
+     "player": "Luke Bench",
+     "sub": false
+    }
+   ],
+   "set1": [
+    4,
+    6
+   ],
+   "set2": [
+    6,
+    2
+   ],
+   "tiebreak": [
+    10,
+    8
+   ],
+   "writtenPoints": [
+    1.0,
+    0.5
+   ]
+  },
+  {
+   "week": 4,
+   "time": "20:30",
+   "line": 6,
+   "home": "Fuzzbusters",
+   "away": "Overserved",
+   "homePlayers": [
+    {
+     "written": "Laing",
+     "player": "Jim Laing",
+     "sub": false
+    },
+    {
+     "written": "Saxton",
+     "player": "Cole Saxton",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Helmick",
+     "player": "Jay Helmick",
+     "sub": false
+    },
+    {
+     "written": "Coomer",
+     "player": "Nate Coomer",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    0
+   ],
+   "set2": [
+    6,
+    1
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "18:00",
+   "line": 1,
+   "home": "Battmen",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "David Doud",
+     "player": "David Doud",
+     "sub": false
+    },
+    {
+     "written": "C Williams",
+     "player": "Charlie Williams",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Taylor Hunt",
+     "player": "Taylor Hunt",
+     "sub": false
+    },
+    {
+     "written": "Brooks Lindsay",
+     "player": "Brooks Lindsay",
+     "sub": false
+    }
+   ],
+   "set1": [
+    3,
+    6
+   ],
+   "set2": [
+    5,
+    7
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "18:00",
+   "line": 2,
+   "home": "Battmen",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "M. Battison",
+     "player": "Mitch Battison",
+     "sub": false
+    },
+    {
+     "written": "Andrew Osborne",
+     "player": "Andrew Osborne",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Rob Sheppard",
+     "player": "Robert Sheppard IV",
+     "sub": false
+    },
+    {
+     "written": "Joe Hunt",
+     "player": "Joe Hunt",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    2
+   ],
+   "set2": [
+    6,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.75,
+    0.25
+   ]
+  },
+  {
+   "week": 5,
+   "time": "18:00",
+   "line": 3,
+   "home": "Battmen",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "T. Battison",
+     "player": "Todd Battison",
+     "sub": false
+    },
+    {
+     "written": "Karl Crabs",
+     "player": "Karl Crabs",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "David Gravenkemper",
+     "player": "David Gravenkemper",
+     "sub": false
+    },
+    {
+     "written": "Tom Maloney",
+     "player": "Tom Maloney",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    2
+   ],
+   "set2": [
+    6,
+    2
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "18:00",
+   "line": 4,
+   "home": "Battmen",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "Mark Pavlovic",
+     "player": "Mark Pavlovic",
+     "sub": false
+    },
+    {
+     "written": "Mullally",
+     "player": "Vincent Mullally Jr",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "David Kosloff",
+     "player": "David Kosloff",
+     "sub": false
+    },
+    {
+     "written": "Garth Fort",
+     "player": "Garth Fort",
+     "sub": false
+    }
+   ],
+   "set1": [
+    7,
+    6
+   ],
+   "set2": [
+    6,
+    1
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "18:00",
+   "line": 5,
+   "home": "Battmen",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "Rob Hendry",
+     "player": "Rob Hendry",
+     "sub": true
+    },
+    {
+     "written": "Kean",
+     "player": "Tom Keane",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Heston",
+     "player": "Bill Heston",
+     "sub": false
+    },
+    {
+     "written": "Schmidt",
+     "player": "Gary Schmidt",
+     "sub": false
+    }
+   ],
+   "set1": [
+    2,
+    6
+   ],
+   "set2": [
+    6,
+    3
+   ],
+   "tiebreak": [
+    10,
+    7
+   ],
+   "writtenPoints": [
+    1.0,
+    0.5
+   ]
+  },
+  {
+   "week": 5,
+   "time": "18:00",
+   "line": 6,
+   "home": "Battmen",
+   "away": "Hipps Don't Lie",
+   "homePlayers": [
+    {
+     "written": "Peyton",
+     "player": "Ross Peyton",
+     "sub": false
+    },
+    {
+     "written": "Frank Looney",
+     "player": "Frank Looney",
+     "sub": true
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Wright",
+     "player": "David Wright",
+     "sub": false
+    },
+    {
+     "written": "Holzli",
+     "player": "Rick Holzli",
+     "sub": false
+    }
+   ],
+   "set1": [
+    4,
+    6
+   ],
+   "set2": [
+    6,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.25,
+    0.75
+   ]
+  },
+  {
+   "week": 5,
+   "time": "19:15",
+   "line": 1,
+   "home": "Overserved",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "Matt Barnes",
+     "player": "Matt Barnes",
+     "sub": true
+    },
+    {
+     "written": "Chris Scalzo",
+     "player": "Chris Scalzo",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Mark Symington",
+     "player": "Mark Symington",
+     "sub": false
+    },
+    {
+     "written": "Eric Hagen",
+     "player": "Eric Hagen",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    3
+   ],
+   "set2": [
+    4,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "week": 5,
+   "time": "19:15",
+   "line": 2,
+   "home": "Overserved",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "Wally Euyang",
+     "player": "Wally Euyang",
+     "sub": false
+    },
+    {
+     "written": "Matt McCoy",
+     "player": "Matthew T McCoy",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Allan Johnson",
+     "player": "Allan Johnson",
+     "sub": false
+    },
+    {
+     "written": "Peter Wachter",
+     "player": "Pete Wachter",
+     "sub": false
+    }
+   ],
+   "set1": [
+    1,
+    6
+   ],
+   "set2": [
+    0,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "19:15",
+   "line": 3,
+   "home": "Overserved",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "WT Arnold",
+     "player": "WT Arnold",
+     "sub": false
+    },
+    {
+     "written": "Blake Lindsay",
+     "player": "Blake Lindsay",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Scott Lindsay",
+     "player": "Scott Lindsay",
+     "sub": false
+    },
+    {
+     "written": "Connor Sommerville",
+     "player": "Connor Sommerville",
+     "sub": false
+    }
+   ],
+   "set1": [
+    1,
+    6
+   ],
+   "set2": [
+    2,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "19:15",
+   "line": 4,
+   "home": "Overserved",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "Ben Thacker",
+     "player": "Ben Thacker",
+     "sub": false
+    },
+    {
+     "written": "Tad Pearl",
+     "player": "Tad Pearl",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Andrew Runde",
+     "player": "Andrew Runde",
+     "sub": false
+    },
+    {
+     "written": "Gavin Curtis",
+     "player": "Gavin Curtis",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    4
+   ],
+   "set2": [
+    0,
+    6
+   ],
+   "tiebreak": [
+    6,
+    10
+   ],
+   "writtenPoints": [
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "19:15",
+   "line": 5,
+   "home": "Overserved",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "Grahm Satterwhite",
+     "player": "Grahm Satterwhite",
+     "sub": false
+    },
+    {
+     "written": "Mark Revere",
+     "player": "Mark Revere",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Braden Nora",
+     "player": "Braden Nora",
+     "sub": false
+    },
+    {
+     "written": "John Barnes",
+     "player": "John Barnes",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    3
+   ],
+   "set2": [
+    7,
+    5
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "19:15",
+   "line": 6,
+   "home": "Overserved",
+   "away": "Eric Hagen & Mark Symington",
+   "homePlayers": [
+    {
+     "written": "Ernie Marquez",
+     "player": "Ernie Marquez",
+     "sub": false
+    },
+    {
+     "written": "Nate Coomer",
+     "player": "Nate Coomer",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Jim Harkins",
+     "player": "Jim Harkins",
+     "sub": false
+    },
+    {
+     "written": "Dermot Noonan",
+     "player": "Dermot Noonan",
+     "sub": false
+    }
+   ],
+   "set1": [
+    3,
+    6
+   ],
+   "set2": [
+    3,
+    5
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "20:30",
+   "line": 1,
+   "home": "Morton's Bakehouse",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Garrett Vincent",
+     "player": "Garrett Vincent",
+     "sub": false
+    },
+    {
+     "written": "Bill Wagner",
+     "player": "Bill Wagner",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "K. Young",
+     "player": "Kevin Young",
+     "sub": false
+    },
+    {
+     "written": "C. Young",
+     "player": "Cameron Young",
+     "sub": false
+    }
+   ],
+   "set1": [
+    3,
+    6
+   ],
+   "set2": [
+    3,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "20:30",
+   "line": 2,
+   "home": "Morton's Bakehouse",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Craig Fiebig",
+     "player": "Craig Fiebig",
+     "sub": false
+    },
+    {
+     "written": "Peyton Menti",
+     "player": "Peyton Menti",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Reilly Schanno",
+     "player": "Reilly Schanno",
+     "sub": false
+    },
+    {
+     "written": "Andrew Russin",
+     "player": "Andrew Russin",
+     "sub": false
+    }
+   ],
+   "set1": [
+    2,
+    6
+   ],
+   "set2": [
+    4,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "20:30",
+   "line": 3,
+   "home": "Morton's Bakehouse",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Andy Baker",
+     "player": "Andy Baker",
+     "sub": false
+    },
+    {
+     "written": "Adam Larson",
+     "player": "Adam Larson",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "S. Oswald",
+     "player": "Stuart Oswald",
+     "sub": false
+    },
+    {
+     "written": "J. Wise",
+     "player": "Jeff Wise",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    3
+   ],
+   "set2": [
+    6,
+    2
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "20:30",
+   "line": 4,
+   "home": "Morton's Bakehouse",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Dylan Evans",
+     "player": "Dylan Evans",
+     "sub": false
+    },
+    {
+     "written": "Connor Soares",
+     "player": "Connor Soares",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "John Van Newkirk",
+     "player": "John Van Newkirk",
+     "sub": false
+    },
+    {
+     "written": "Jon Hongladarom",
+     "player": "Jon Hongladarom",
+     "sub": false
+    }
+   ],
+   "set1": [
+    1,
+    6
+   ],
+   "set2": [
+    6,
+    7
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "20:30",
+   "line": 5,
+   "home": "Morton's Bakehouse",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Matt Rosauer",
+     "player": "Matt Rosauer",
+     "sub": false
+    },
+    {
+     "written": "Anu Goel",
+     "player": "Anu Goel",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "C. Butler",
+     "player": "Charlie Butler",
+     "sub": false
+    },
+    {
+     "written": "B. Parker",
+     "player": "Brendan Parker",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    2
+   ],
+   "set2": [
+    6,
+    1
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 5,
+   "time": "20:30",
+   "line": 6,
+   "home": "Morton's Bakehouse",
+   "away": "NetProphets",
+   "homePlayers": [
+    {
+     "written": "Jamie Hunter",
+     "player": "Jamie Hunter",
+     "sub": false
+    },
+    {
+     "written": "David Stroble",
+     "player": "David Stroble",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "K. Gleason",
+     "player": "Kevin Gleason",
+     "sub": false
+    },
+    {
+     "written": "B. Snyder",
+     "player": "Bryce Snyder",
+     "sub": false
+    }
+   ],
+   "set1": [
+    3,
+    6
+   ],
+   "set2": [
+    2,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  }
+ ]
+}
