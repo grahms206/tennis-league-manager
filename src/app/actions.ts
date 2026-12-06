@@ -7,7 +7,7 @@ import { and, eq, ilike } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { DEV_USER_COOKIE, getCurrentUser, isCaptainOf, isLeagueAdmin, requireMember } from "@/lib/auth";
 import { SEASON_COOKIE } from "@/lib/context";
-import { devLoginEnabled, supabaseEnabled } from "@/lib/supabase/config";
+import { devLoginEnabled, siteUrl, supabaseEnabled } from "@/lib/supabase/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { draftResultSchema, type DraftResult } from "@/lib/draft";
 import {
@@ -43,7 +43,7 @@ export async function sendMagicLink(form: FormData) {
   // Don't reveal who is a member: same message either way
   if (u || bootstrap) {
     const h = await headers();
-    const origin = process.env.SITE_URL ?? `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
+    const origin = siteUrl(`${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`);
     const sb = await createSupabaseServerClient();
     await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${origin}/auth/callback` } });
   }

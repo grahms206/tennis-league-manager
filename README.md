@@ -45,12 +45,13 @@ Open http://localhost:3000 and sign in as `admin@example.test` (league admin), a
 
 `seed/spring-2024.json` comes from the league's Spring 2024 season spreadsheet via `scripts/extract_spring_2024.py`: 8 teams, rosters with NTRP ratings, the 16-week schedule, and line-by-line results for weeks 2 to 5. Contact details are left out on purpose. Week 1 in the sheet holds placeholder scores and is left unplayed. Some handwritten names were matched by guesswork (the script prints each guess); one line (week 2, 6:00, line 1: 7-6 0-0) is scored .75–.25 by the rules but .5–.5 in the sheet.
 
-## Deploy (Supabase + Vercel)
+## Deploy (Vercel + Supabase)
 
-1. Create a Supabase project. In **Authentication → URL configuration**, set the site URL to your Vercel URL and add `https://YOUR-APP/auth/callback` as a redirect URL. In **Storage**, create a private bucket named `scorecards`.
-2. Run the migrations against it: `DATABASE_URL=<Supabase session connection string> npm run db:migrate`, then `npm run db:seed` (without `--dev`).
-3. Import the GitHub repo in Vercel and set the environment variables from `.env.example` (no `DEV_LOGIN`).
-4. Sign in with an address in `ADMIN_EMAILS`, then add captains and members under **Admin → People and roles**.
-5. Add `ANTHROPIC_API_KEY` to switch on automatic card reading.
+1. Import the GitHub repo into Vercel (Hobby plan is fine) and deploy. Without a database the build still succeeds.
+2. In the Vercel project, open **Storage**, create a **Supabase** database and connect it to the project. This creates the Supabase project and adds its settings to Vercel (`POSTGRES_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, ...). No keys to copy.
+3. In **Settings → Environment Variables**, add `ADMIN_EMAILS` with your email, then redeploy. The build (`npm run vercel-build`) runs the migrations and loads the Spring 2024 seed the first time.
+4. In Supabase, **Authentication → URL Configuration**: set the Site URL to the Vercel address and add `https://YOUR-APP/auth/callback` under Redirect URLs.
+5. Sign in with your email, then add captains and members under **Admin → People and roles**. The private `scorecards` photo bucket is created on the first upload.
+6. Optional: add `ANTHROPIC_API_KEY` to switch on automatic card reading.
 
 Row level security is on for every table with no policies, so Supabase's public data API can't read anything; the app reaches the database only from the server.

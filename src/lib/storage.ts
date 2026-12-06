@@ -12,7 +12,7 @@ const localDir = path.join(process.cwd(), ".data", "uploads");
 
 function supabaseAdmin() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return null;
   return createClient(url, key, { auth: { persistSession: false } });
 }
@@ -20,7 +20,12 @@ function supabaseAdmin() {
 export async function savePhoto(key: string, bytes: Buffer, contentType: string): Promise<string> {
   const sb = supabaseAdmin();
   if (sb) {
-    const { error } = await sb.storage.from(BUCKET).upload(key, bytes, { contentType, upsert: true });
+    let { error } = await sb.storage.from(BUCKET).upload(key, bytes, { contentType, upsert: true });
+    if (error) {
+      // First upload on a new project: create the private bucket, then retry
+      await sb.storage.createBucket(BUCKET, { public: false });
+      ({ error } = await sb.storage.from(BUCKET).upload(key, bytes, { contentType, upsert: true }));
+    }
     if (error) throw error;
     return key;
   }
