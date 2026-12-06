@@ -2,6 +2,7 @@ import "server-only";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
+import { supabaseSecretKeyFromEnv, supabaseUrlFromEnv } from "./supabase/env";
 
 /**
  * Scorecard photos. In production they go to a private Supabase Storage
@@ -11,8 +12,8 @@ const BUCKET = "scorecards";
 const localDir = path.join(process.cwd(), ".data", "uploads");
 
 function supabaseAdmin() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = supabaseUrlFromEnv();
+  const key = supabaseSecretKeyFromEnv();
   if (!url || !key) return null;
   return createClient(url, key, { auth: { persistSession: false } });
 }
