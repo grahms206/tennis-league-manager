@@ -238,8 +238,7 @@ export async function updateLeagueCourts(leagueId: string, form: FormData) {
   await requireAdmin(leagueId);
   const courts = String(form.get("courts") ?? "").split(/[,\s]+/).filter(Boolean).map(Number);
   if (courts.length < 1 || courts.some((c) => !Number.isInteger(c))) return;
-  const lineWord = String(form.get("lineWord") ?? "line").trim() || "line";
-  await db.update(s.leagues).set({ lineCourts: courts, lineWord }).where(eq(s.leagues.id, leagueId));
+  await db.update(s.leagues).set({ lineCourts: courts }).where(eq(s.leagues.id, leagueId));
   revalidatePath("/admin/season");
 }
 

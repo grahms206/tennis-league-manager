@@ -19,10 +19,8 @@ export default async function SeasonSetupPage() {
       <section className="card space-y-3">
         <h2>League settings</h2>
         <form action={updateLeagueCourts.bind(null, ctx.league.id)} className="flex flex-wrap items-end gap-3">
-          <label className="flex flex-col gap-1"><span className="label">Court for each line, line 1 first</span>
+          <label className="flex flex-col gap-1"><span className="label">Court number each court plays on, Court 1 first</span>
             <input name="courts" defaultValue={ctx.league.lineCourts.join(", ")} className="input w-64" /></label>
-          <label className="flex flex-col gap-1"><span className="label">What the league calls a line</span>
-            <select name="lineWord" defaultValue={ctx.league.lineWord} className="input"><option value="line">line</option><option value="set">set</option></select></label>
           <button className="btn-outline">Save</button>
         </form>
       </section>

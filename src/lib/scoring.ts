@@ -67,7 +67,7 @@ export function computeLinePoints(input: LineScoreInput): LinePoints {
   }
   if (s1[0] === s1[1] || !isFinishedSet(s1[0], s1[1])) {
     warnings.push(
-      "First set isn't a finished set. The rules don't cover time running out in set 1, so check this line.",
+      "First set isn't a finished set. The rules don't cover time running out in set 1, so check this court.",
     );
     if (s1[0] === s1[1]) {
       return { home: 0.5, away: 0.5, warnings, set2Unfinished, tiebreakUnfinished };

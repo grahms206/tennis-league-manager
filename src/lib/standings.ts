@@ -1,6 +1,6 @@
 /**
  * Standings: total line points over confirmed regular-season matches.
- * Ties: head-to-head points between the tied teams, then lines won.
+ * Ties: head-to-head points between the tied teams, then courts won.
  */
 
 export interface MatchResult {
@@ -99,8 +99,8 @@ export function computeStandings(teamIds: string[], results: MatchResult[]): Sta
       r.tiebreakNote = h2hSplit
         ? `Level on points; ordered by head-to-head (${h2hPts(r.teamId)} pts)`
         : linesSplit
-          ? `Level on points and head-to-head; ordered by ${r.linesWon} lines won`
-          : "Level on points, head-to-head and lines won";
+          ? `Level on points and head-to-head; ordered by ${r.linesWon} courts won`
+          : "Level on points, head-to-head and courts won";
     }
     ordered.push(...g);
   }

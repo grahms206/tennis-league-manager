@@ -13,7 +13,6 @@ export default async function StandingsPage() {
   const ctx = await getSeasonContext();
   if (!ctx) return <Empty>No season yet.</Empty>;
   const rows = await getStandings(ctx.season.id);
-  const word = ctx.league.lineWord;
   const n = rows.length;
   const plan = n >= 2 && n <= 8 ? firstRoundPlan(n) : null;
   const seedName = (seed: number) => rows[seed - 1]?.teamName ?? `Seed ${seed}`;
@@ -25,7 +24,7 @@ export default async function StandingsPage() {
           <thead>
             <tr>
               <th>#</th><th>Team</th><th className="n">Played</th><th className="n">W–L–T</th><th className="n">Points</th>
-              <th className="n">{word === "set" ? "Sets (lines) won" : "Lines won"}</th><th className="n">Tennis sets ±</th><th className="n">Games ±</th>
+              <th className="n">Courts won</th><th className="n">Tennis sets ±</th><th className="n">Games ±</th>
             </tr>
           </thead>
           <tbody>
@@ -43,7 +42,7 @@ export default async function StandingsPage() {
             ))}
           </tbody>
         </table>
-        <p className="muted mt-3">Ranked by total points from results both captains confirmed. Ties go to head-to-head points, then {word === "set" ? "sets (lines)" : "lines"} won.</p>
+        <p className="muted mt-3">Ranked by total points from results both captains confirmed. Ties go to head-to-head points, then courts won.</p>
       </div>
 
       {plan && (

@@ -26,7 +26,7 @@ export default async function TeamPage({ params }: { params: Promise<{ id: strin
         <section className="card overflow-x-auto">
           <h2>Roster</h2>
           <table className="tbl mt-2">
-            <thead><tr><th>Player</th><th className="n">NTRP</th><th className="n">Lines</th><th className="n">Won</th><th className="n">Points</th></tr></thead>
+            <thead><tr><th>Player</th><th className="n">NTRP</th><th className="n">Courts</th><th className="n">Won</th><th className="n">Points</th></tr></thead>
             <tbody>
               {d.roster.map(({ entry, player }) => {
                 const st = d.stats.get(player.id);

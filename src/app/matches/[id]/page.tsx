@@ -19,7 +19,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
   const awayTotal = d.lines.reduce((a, l) => a + l.awayPoints, 0);
   const published = m.status === "confirmed";
   const showLines = published || perm.isHomeCaptain || perm.isAwayCaptain || perm.admin;
-  const word = d.league.lineWord === "set" ? "Set" : "Line";
+  const word = "Court";
   return (
     <div className="space-y-5">
       <div>
@@ -64,7 +64,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
         <div className="card overflow-x-auto">
           {!published && <p className="muted mb-2">Not published yet: only the two captains and league admins can see this.</p>}
           <table className="tbl">
-            <thead><tr><th>{word}</th><th>Court</th><th>{d.homeName}</th><th>{d.awayName}</th><th>Score</th><th className="n">Pts</th></tr></thead>
+            <thead><tr><th>{word}</th><th>Ct #</th><th>{d.homeName}</th><th>{d.awayName}</th><th>Score</th><th className="n">Pts</th></tr></thead>
             <tbody>
               {d.lines.map((l) => {
                 const sc = formatScore({
