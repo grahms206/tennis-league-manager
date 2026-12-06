@@ -1,6 +1,7 @@
 import { asc } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { devLoginEnabled, supabaseEnabled } from "@/lib/supabase/config";
+import { supabaseSettingNames } from "@/lib/supabase/env";
 import { devSignIn, sendMagicLink } from "@/app/actions";
 
 export const metadata = { title: "Sign in" };
@@ -36,7 +37,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         </form>
       )}
       {!supabaseEnabled && !devLoginEnabled && (
-        <p className="card-panel">Sign-in isn&apos;t configured. Set the Supabase environment variables.</p>
+        <div className="card-panel space-y-2">
+          <p>Sign-in isn&apos;t configured. Set the Supabase environment variables.</p>
+          <p className="muted text-sm">Supabase settings found: {supabaseSettingNames().join(", ") || "none"}</p>
+        </div>
       )}
     </div>
   );
