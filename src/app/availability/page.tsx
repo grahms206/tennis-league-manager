@@ -1,23 +1,32 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { requireMember, isCaptainOf } from "@/lib/auth";
+import { requireMember, isCaptainOf, isLeagueAdmin } from "@/lib/auth";
 import { getSeasonContext } from "@/lib/context";
 import { getMyAvailability, getTeamAvailability, gridMatches } from "@/lib/availability";
 import { fmtDate } from "@/lib/format";
 import { MyAvailabilityGrid } from "@/components/my-availability-grid";
 import { TeamAvailabilityGrid } from "@/components/team-availability-grid";
 
-export const metadata = { title: "Availability" };
+export const metadata = { title: "Schedule & Availability" };
 
 export default async function AvailabilityPage() {
   const user = await requireMember();
   const ctx = await getSeasonContext();
   if (!ctx) redirect("/");
+  const header = (
+    <div className="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p className="muted">{ctx.league.name} · {ctx.season.name}</p>
+        <h1>Schedule &amp; Availability</h1>
+      </div>
+      <Link href="/schedule" className="btn-outline">League Schedule</Link>
+    </div>
+  );
   if (!user.playerId) {
     return (
       <div className="space-y-3">
-        <h1>My availability</h1>
-        <p className="card-panel">Your sign-in isn&apos;t linked to a player yet, so there&apos;s no schedule to show. Ask your captain to invite you from their team page. A league admin can also link you under Admin, People and roles: enter your email, pick your name under &ldquo;Is this player&rdquo;, and add.</p>
+        {header}
+        <p className="card-panel">Your sign-in isn&apos;t linked to a player yet, so there&apos;s no team schedule to show yet (League Schedule above has every match). Ask your captain to invite you from their team page. A league admin can also link you under Admin, People and roles: enter your email, pick your name under &ldquo;Is this player&rdquo;, and add.</p>
       </div>
     );
   }
@@ -25,15 +34,12 @@ export default async function AvailabilityPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      <div>
-        <p className="muted">{ctx.league.name} · {ctx.season.name}</p>
-        <h1>Availability</h1>
-      </div>
+      {header}
       {!teams.length && <p className="card-panel">You aren&apos;t on a team roster for {ctx.season.name}.</p>}
       {await Promise.all(teams.map(async ({ entryId, team, matches, byWeek, upcoming }) => {
         const past = matches.filter((m) => !upcoming.includes(m));
-        const captain = isCaptainOf(user, team.id);
-        const teamGrid = captain && upcoming.length ? await getTeamAvailability(team.id) : null;
+        const captain = isCaptainOf(user, team.id) || isLeagueAdmin(user, ctx.league.id);
+        const teamGrid = upcoming.length ? await getTeamAvailability(team.id) : null;
         return (
           <div key={team.id} className="space-y-8">
             <section className="card space-y-3">
@@ -58,7 +64,7 @@ export default async function AvailabilityPage() {
             {teamGrid && (
               <section className="card space-y-3">
                 <h2>Team availability · {team.name}</h2>
-                <TeamAvailabilityGrid teamId={team.id} matches={gridMatches(upcoming, team.id)} players={teamGrid.players} answer={teamGrid.answer} editable />
+                <TeamAvailabilityGrid teamId={team.id} matches={gridMatches(upcoming, team.id)} players={teamGrid.players} answer={teamGrid.answer} editable={captain} />
               </section>
             )}
           </div>
