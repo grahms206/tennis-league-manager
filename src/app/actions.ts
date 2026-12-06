@@ -3,7 +3,7 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { and, eq, ilike } from "drizzle-orm";
+import { and, eq, ilike, or } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { DEV_USER_COOKIE, getCurrentUser, isCaptainOf, isLeagueAdmin, requireMember } from "@/lib/auth";
 import { SEASON_COOKIE } from "@/lib/context";
@@ -126,6 +126,39 @@ export async function setAvailability(rosterEntryId: string, teamId: string, wee
   if (!entry) throw new Error("Not on this team");
   await db.insert(s.availability).values({ rosterEntryId, week, status })
     .onConflictDoUpdate({ target: [s.availability.rosterEntryId, s.availability.week], set: { status, updatedAt: new Date() } });
+  revalidatePath("/my-team");
+}
+
+/** A player answers for themselves: only their own roster entry, only weeks their team plays */
+export async function setMyAvailability(rosterEntryId: string, week: number, status: "yes" | "no" | "maybe") {
+  const u = await requireMember();
+  if (!["yes", "no", "maybe"].includes(status)) throw new Error("Bad answer");
+  const [entry] = await db.select().from(s.rosterEntries).where(eq(s.rosterEntries.id, rosterEntryId));
+  if (!entry || !u.playerId || entry.playerId !== u.playerId) throw new Error("Not your roster spot");
+  const [plays] = await db.select({ id: s.teamMatches.id }).from(s.teamMatches)
+    .where(and(eq(s.teamMatches.week, week), or(eq(s.teamMatches.homeTeamId, entry.teamId), eq(s.teamMatches.awayTeamId, entry.teamId))));
+  if (!plays) throw new Error("Your team doesn't play that week");
+  await db.insert(s.availability).values({ rosterEntryId, week, status })
+    .onConflictDoUpdate({ target: [s.availability.rosterEntryId, s.availability.week], set: { status, updatedAt: new Date() } });
+  revalidatePath("/availability");
+  revalidatePath("/my-team");
+  revalidatePath("/");
+}
+
+/** A captain invites one of their roster players by email, as a member linked to that player */
+export async function inviteRosterPlayer(teamId: string, rosterEntryId: string, form: FormData) {
+  await requireCaptain(teamId);
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
+  const [entry] = await db.select().from(s.rosterEntries).where(and(eq(s.rosterEntries.id, rosterEntryId), eq(s.rosterEntries.teamId, teamId)));
+  if (!entry) throw new Error("Not on this team");
+  const [t] = await db.select({ leagueId: s.seasons.leagueId }).from(s.teams)
+    .innerJoin(s.seasons, eq(s.seasons.id, s.teams.seasonId)).where(eq(s.teams.id, teamId));
+  let [u] = await db.select().from(s.appUsers).where(eq(s.appUsers.email, email));
+  if (!u) [u] = await db.insert(s.appUsers).values({ email, playerId: entry.playerId }).returning();
+  else if (!u.playerId) await db.update(s.appUsers).set({ playerId: entry.playerId }).where(eq(s.appUsers.id, u.id));
+  else if (u.playerId !== entry.playerId) throw new Error("That email already belongs to another player");
+  await db.insert(s.roleAssignments).values({ userId: u.id, role: "member", leagueId: t.leagueId, teamId: null }).onConflictDoNothing();
   revalidatePath("/my-team");
 }
 

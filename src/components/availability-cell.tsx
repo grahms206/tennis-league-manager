@@ -20,9 +20,9 @@ export function AvailabilityCell({ entryId, teamId, week, value }: { entryId: st
       }}
     >
       <option value="" disabled>–</option>
-      <option value="yes">In</option>
+      <option value="yes">Yes</option>
       <option value="maybe">Maybe</option>
-      <option value="no">Out</option>
+      <option value="no">No</option>
     </select>
   );
 }
