@@ -12,7 +12,7 @@ export async function Nav() {
     ["/", "This week"], ["/schedule", "Schedule"], ["/standings", "Standings"], ["/teams", "Teams"],
     ["/players", "Players"], ["/stats", "Stats"],
   ];
-  if (user?.playerId) links.push(["/availability", "Availability"]);
+  if (user) links.push(["/availability", "Availability"]);
   if (captain) links.push(["/my-team", "My team"]);
   if (admin) links.push(["/admin", "Admin"]);
   return (
