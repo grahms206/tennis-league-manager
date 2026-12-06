@@ -30,3 +30,29 @@ export async function getMyAvailability(playerId: string, seasonId: string) {
     return { entryId: entry.id, team, matches, byWeek, upcoming: matches.filter(isUpcoming) };
   });
 }
+
+/** Every roster player on a team with their answers, for the captain's grid */
+export async function getTeamAvailability(teamId: string) {
+  const roster = await db
+    .select({ entry: s.rosterEntries, player: s.players })
+    .from(s.rosterEntries).innerJoin(s.players, eq(s.players.id, s.rosterEntries.playerId))
+    .where(eq(s.rosterEntries.teamId, teamId));
+  roster.sort((a, b) => (a.entry.kind === b.entry.kind ? a.player.fullName.localeCompare(b.player.fullName) : a.entry.kind === "regular" ? -1 : 1));
+  const answers = roster.length
+    ? await db.select().from(s.availability).where(inArray(s.availability.rosterEntryId, roster.map((r) => r.entry.id)))
+    : [];
+  const map = new Map(answers.map((a) => [`${a.rosterEntryId}:${a.week}`, a.status as AvailabilityStatus]));
+  return {
+    players: roster.map((r) => ({ entryId: r.entry.id, name: r.player.fullName, sub: r.entry.kind === "sub" })),
+    answer: (entryId: string, week: number): AvailabilityStatus | "" => map.get(`${entryId}:${week}`) ?? "",
+  };
+}
+
+/** Columns for the grids: short date and the opponent's name */
+export function gridMatches(matches: ScheduleRow[], teamId: string) {
+  return matches.map((m) => {
+    const [, mo, d] = m.matchDate.split("-").map(Number);
+    const home = m.homeTeamId === teamId;
+    return { week: m.week, date: `${mo}/${d}`, opponent: home ? m.awayName : m.homeName, home };
+  });
+}

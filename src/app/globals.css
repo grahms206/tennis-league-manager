@@ -9,6 +9,8 @@
   --color-soft: #5b645e;
   --color-rule: #d5dbd6;
   --color-panel: #f5f7f5;
+  --color-alert: #b42318;
+  --color-alert-light: #fdecea;
   --font-sans: var(--font-archivo), system-ui, sans-serif;
 }
 
