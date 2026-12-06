@@ -35,15 +35,22 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
           <section key={w} className="card">
             <h3>Week {w} <span className="font-normal text-soft">· {fmtDate(ms[0].matchDate)}{ms[0].round !== "regular" && ` · ${roundLabel[ms[0].round]}`}</span></h3>
             <div className="overflow-x-auto">
-              <table className="tbl mt-2">
+              <table className="tbl mt-2 min-w-[40rem] table-fixed">
+                <colgroup>
+                  <col className="w-20" />
+                  <col />
+                  <col />
+                  <col className="w-24" />
+                  <col className="w-52" />
+                </colgroup>
                 <thead><tr><th>Time</th><th>Home</th><th>Away</th><th>Score</th><th>Status</th></tr></thead>
                 <tbody>
                   {ms.map((m) => (
                     <tr key={m.id}>
                       <td className="whitespace-nowrap">{fmtTime(m.startTime)}</td>
-                      <td>{m.homeName}</td>
-                      <td>{m.awayName}</td>
-                      <td><Link href={`/matches/${m.id}`}><Score home={m.homePoints} away={m.awayPoints} /></Link></td>
+                      <td className="break-words">{m.homeName}</td>
+                      <td className="break-words">{m.awayName}</td>
+                      <td className="whitespace-nowrap"><Link href={`/matches/${m.id}`}><Score home={m.homePoints} away={m.awayPoints} /></Link></td>
                       <td><StatusChip status={m.status} /></td>
                     </tr>
                   ))}
