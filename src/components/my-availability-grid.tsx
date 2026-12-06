@@ -5,7 +5,7 @@ import { setMyAvailability } from "@/app/actions";
 import { MatchHeader } from "./match-header";
 
 type V = "yes" | "maybe" | "no";
-export type GridMatch = { week: number; date: string; opponent: string; home: boolean };
+export type GridMatch = { week: number; date: string; time: string; opponent: string; home: boolean };
 
 const ROWS: { v: V; label: string; dot: string }[] = [
   { v: "yes", label: "Yes", dot: "bg-court border-court" },
@@ -36,7 +36,7 @@ export function MyAvailabilityGrid({ entryId, matches, initial }: { entryId: str
         <thead>
           <tr>
             <th />
-            {matches.map((m) => <MatchHeader key={m.week} date={m.date} opponent={m.opponent} home={m.home} />)}
+            {matches.map((m) => <MatchHeader key={m.week} date={m.date} time={m.time} opponent={m.opponent} home={m.home} />)}
             <th scope="col" className="pb-1 align-bottom text-[10px] font-semibold">Total</th>
           </tr>
         </thead>
@@ -50,7 +50,7 @@ export function MyAvailabilityGrid({ entryId, matches, initial }: { entryId: str
                   <td key={m.week} className="p-0 text-center">
                     <button
                       type="button" disabled={pending} onClick={() => choose(m.week, r.v)}
-                      aria-pressed={on} aria-label={`${m.date} ${m.home ? "v" : "@"} ${m.opponent}: ${r.label}`}
+                      aria-pressed={on} aria-label={`${m.date} ${m.time} ${m.home ? "v" : "@"} ${m.opponent}: ${r.label}`}
                       className="mx-auto flex h-9 w-full items-center justify-center"
                     >
                       <span className={`block h-5 w-5 rounded-full border-2 ${on ? r.dot : "border-rule bg-white"}`} />

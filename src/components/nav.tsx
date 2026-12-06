@@ -9,10 +9,9 @@ export async function Nav() {
   const admin = ctx ? isLeagueAdmin(user, ctx.league.id) : false;
   const captain = captainTeamIds(user).length > 0;
   const links: [string, string][] = [
-    ["/", "This week"], ["/schedule", "Schedule"], ["/standings", "Standings"], ["/teams", "Teams"],
+    ["/", "This week"], ["/availability", "Schedule & Availability"], ["/standings", "Standings"], ["/teams", "Teams"],
     ["/players", "Players"], ["/stats", "Stats"],
   ];
-  if (user) links.push(["/availability", "Availability"]);
   if (captain) links.push(["/my-team", "My team"]);
   if (admin) links.push(["/admin", "Admin"]);
   return (
