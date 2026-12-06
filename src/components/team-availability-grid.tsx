@@ -4,7 +4,7 @@ import { MatchHeader } from "./match-header";
 export const MIN_YES = 12;
 
 type Status = "yes" | "maybe" | "no" | "";
-export type TeamGridMatch = { week: number; date: string; opponent: string; home: boolean };
+export type TeamGridMatch = { week: number; date: string; time: string; opponent: string; home: boolean };
 export type TeamGridPlayer = { entryId: string; name: string; sub: boolean };
 
 /** Captain's view: a row per player with their one answer per match, then per-match totals and a short-handed alert */
@@ -25,7 +25,7 @@ export function TeamAvailabilityGrid({ teamId, matches, players, answer, editabl
       <table className="w-full table-fixed border-collapse text-sm">
         <colgroup><col className="w-32 sm:w-44" />{matches.map((m) => <col key={m.week} />)}</colgroup>
         <thead>
-          <tr><th />{matches.map((m) => <MatchHeader key={m.week} date={m.date} opponent={m.opponent} home={m.home} />)}</tr>
+          <tr><th />{matches.map((m) => <MatchHeader key={m.week} date={m.date} time={m.time} opponent={m.opponent} home={m.home} />)}</tr>
         </thead>
         <tbody>
           {players.map((p) => (

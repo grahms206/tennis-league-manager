@@ -53,6 +53,8 @@ export function gridMatches(matches: ScheduleRow[], teamId: string) {
   return matches.map((m) => {
     const [, mo, d] = m.matchDate.split("-").map(Number);
     const home = m.homeTeamId === teamId;
-    return { week: m.week, date: `${mo}/${d}`, opponent: home ? m.awayName : m.homeName, home };
+    const [h, min] = m.startTime.split(":").map(Number);
+    const time = `${((h + 11) % 12) + 1}:${String(min).padStart(2, "0")}`;
+    return { week: m.week, date: `${mo}/${d}`, time, opponent: home ? m.awayName : m.homeName, home };
   });
 }
