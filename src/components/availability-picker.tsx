@@ -7,7 +7,7 @@ type V = "yes" | "maybe" | "no";
 const OPTIONS: { v: V; label: string; on: string }[] = [
   { v: "yes", label: "Yes", on: "bg-court text-white border-court" },
   { v: "maybe", label: "Maybe", on: "bg-ball text-ink border-ball" },
-  { v: "no", label: "No", on: "bg-ink text-white border-ink" },
+  { v: "no", label: "No", on: "bg-alert text-white border-alert" },
 ];
 
 /** Big Yes / Maybe / No buttons a player taps to answer for one match */
