@@ -23,8 +23,15 @@ export default async function StandingsPage() {
         <table className="tbl">
           <thead>
             <tr>
-              <th>#</th><th>Team</th><th className="n">Played</th><th className="n">W–L–T</th><th className="n">Points</th>
-              <th className="n">Courts won</th><th className="n">Tennis sets ±</th><th className="n">Games ±</th>
+              <th rowSpan={2} className="align-bottom">#</th><th rowSpan={2} className="align-bottom">Team</th>
+              <th rowSpan={2} className="n align-bottom">Played</th><th rowSpan={2} className="n align-bottom">W–L–T</th>
+              <th rowSpan={2} className="n align-bottom">Points</th><th rowSpan={2} className="n align-bottom">Courts won</th>
+              <th colSpan={3} className="border-l border-rule text-center">Sets</th>
+              <th colSpan={3} className="border-l border-rule text-center">Games</th>
+            </tr>
+            <tr>
+              <th className="n border-l border-rule" title="Won">W</th><th className="n" title="Lost">L</th><th className="n" title="Difference">Dif</th>
+              <th className="n border-l border-rule" title="Won">W</th><th className="n" title="Lost">L</th><th className="n" title="Difference">Dif</th>
             </tr>
           </thead>
           <tbody>
@@ -36,13 +43,17 @@ export default async function StandingsPage() {
                 <td className="n">{r.matchWins}–{r.matchLosses}–{r.matchTies}</td>
                 <td className="n font-bold">{fmtPts(r.points)}</td>
                 <td className="n">{r.linesWon}</td>
+                <td className="n border-l border-rule">{r.setsWon}</td>
+                <td className="n">{r.setsLost}</td>
                 <td className="n">{signed(r.setsWon - r.setsLost)}</td>
+                <td className="n border-l border-rule">{r.gamesWon}</td>
+                <td className="n">{r.gamesLost}</td>
                 <td className="n">{signed(r.gamesWon - r.gamesLost)}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p className="muted mt-3">Ranked by total points from results both captains confirmed. Ties go to head-to-head points, then courts won.</p>
+        <p className="muted mt-3">Ranked by total points from results both captains confirmed. Ties go to head-to-head points, then courts won. W = won, L = lost, Dif = difference.</p>
       </div>
 
       {plan && (
