@@ -10,7 +10,7 @@ export type GridMatch = { week: number; date: string; time: string; opponent: st
 const ROWS: { v: V; label: string; dot: string }[] = [
   { v: "yes", label: "Yes", dot: "bg-court border-court" },
   { v: "maybe", label: "Maybe", dot: "bg-ball border-ink/40" },
-  { v: "no", label: "No", dot: "bg-ink border-ink" },
+  { v: "no", label: "No", dot: "bg-alert border-alert" },
 ];
 
 /** One row per answer, one column per match: tap the dot in a column to answer for that match */

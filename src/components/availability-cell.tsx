@@ -8,7 +8,7 @@ const NEXT: Record<S, Exclude<S, "">> = { "": "yes", yes: "maybe", maybe: "no", 
 const LOOK: Record<S, { text: string; cls: string; word: string }> = {
   yes: { text: "Y", cls: "bg-court text-white", word: "yes" },
   maybe: { text: "M", cls: "bg-ball text-ink", word: "maybe" },
-  no: { text: "N", cls: "bg-panel text-soft", word: "no" },
+  no: { text: "N", cls: "bg-alert text-white", word: "no" },
   "": { text: "–", cls: "bg-white text-soft border border-rule", word: "no reply" },
 };
 
