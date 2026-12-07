@@ -6,7 +6,7 @@ import { getTeams, searchPlayers, type PlayerSort } from "@/lib/queries";
 export const metadata = { title: "Players" };
 
 type Params = { q?: string; team?: string; sort?: string; dir?: string };
-const SORTS: PlayerSort[] = ["name", "team", "ntrp", "courts"];
+const SORTS: PlayerSort[] = ["name", "team", "ntrp"];
 
 export default async function PlayersPage({ searchParams }: { searchParams: Promise<Params> }) {
   await requireMember();
@@ -56,7 +56,6 @@ export default async function PlayersPage({ searchParams }: { searchParams: Prom
               {sortHead("name", "Player")}
               {sortHead("team", ctx ? `Team (${ctx.season.name})` : "Team")}
               {sortHead("ntrp", "NTRP", true)}
-              {sortHead("courts", "Courts played", true)}
             </tr>
           </thead>
           <tbody>
@@ -69,7 +68,6 @@ export default async function PlayersPage({ searchParams }: { searchParams: Prom
                   {p.isSub && <span className="text-xs text-soft"> (sub)</span>}
                 </td>
                 <td className="n">{p.ntrp?.toFixed(1) ?? "–"}</td>
-                <td className="n">{p.lines}</td>
               </tr>
             ))}
           </tbody>
