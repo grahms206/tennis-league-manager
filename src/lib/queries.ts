@@ -121,18 +121,57 @@ export async function getTeamDetail(teamId: string) {
   return { team, roster, stats: new Map(stats.map((r) => [r.player_id, { lines: r.lines, points: Number(r.points), wins: r.wins }])) };
 }
 
-export async function searchPlayers(q: string, limit = 200) {
-  const where = q ? ilike(s.players.fullName, `%${q}%`) : undefined;
-  const rows = await db
+export type PlayerSort = "name" | "team" | "ntrp" | "courts";
+
+/**
+ * Players list with each player's team in the given season (a regular roster spot wins over a sub spot).
+ * Filter by name and team; sort by any column (players with no team this season sort last by team).
+ */
+export async function searchPlayers(
+  q: string,
+  opts: { seasonId?: string; teamId?: string; sort?: PlayerSort; dir?: "asc" | "desc"; limit?: number } = {},
+) {
+  const { seasonId, teamId, sort = "name", dir = "asc", limit = 200 } = opts;
+  // Fully qualified: a one-table select leaves columns unqualified, which is ambiguous inside the subqueries
+  const pid = sql`"players"."id"`;
+  const seasonTeam = (col: "id" | "name") => seasonId
+    ? sql`(select t.${sql.raw(col)} from roster_entries re join teams t on t.id = re.team_id
+          where re.player_id = ${pid} and t.season_id = ${seasonId}
+          order by (re.kind = 'regular') desc, t.name limit 1)`
+    : sql`null`;
+  const isSub = seasonId
+    ? sql<boolean>`coalesce((select re.kind = 'sub' from roster_entries re join teams t on t.id = re.team_id
+          where re.player_id = ${pid} and t.season_id = ${seasonId}
+          order by (re.kind = 'regular') desc, t.name limit 1), false)`
+    : sql<boolean>`false`;
+  const isCaptain = seasonId
+    ? sql<boolean>`exists (select 1 from roster_entries re join teams t on t.id = re.team_id
+          where re.player_id = ${pid} and t.season_id = ${seasonId} and re.is_captain)`
+    : sql<boolean>`false`;
+  const courts = sql<number>`(select count(*)::int from line_facts lf where lf.player_id = ${pid})`;
+  const teamName = sql<string | null>`${seasonTeam("name")}`;
+
+  const conds = [];
+  if (q) conds.push(ilike(s.players.fullName, `%${q}%`));
+  if (teamId) conds.push(sql`exists (select 1 from roster_entries re where re.player_id = ${pid} and re.team_id = ${teamId})`);
+
+  const d = dir === "desc" ? sql`desc` : sql`asc`;
+  const orderBy = {
+    name: [sql`${s.players.fullName} ${d}`],
+    team: [sql`${teamName} ${d} nulls last`, sql`${s.players.fullName} asc`],
+    ntrp: [sql`${s.players.ntrp} ${d} nulls last`, sql`${s.players.fullName} asc`],
+    courts: [sql`${courts} ${d}`, sql`${s.players.fullName} asc`],
+  }[sort];
+
+  return db
     .select({
-      id: s.players.id, fullName: s.players.fullName, ntrp: s.players.ntrp,
-      lines: sql<number>`(select count(*)::int from line_facts lf where lf.player_id = ${s.players.id})`,
+      id: s.players.id, fullName: s.players.fullName, ntrp: s.players.ntrp, lines: courts,
+      teamId: sql<string | null>`${seasonTeam("id")}`, teamName, isSub, isCaptain,
     })
     .from(s.players)
-    .where(where)
-    .orderBy(asc(s.players.fullName))
+    .where(conds.length ? and(...conds) : undefined)
+    .orderBy(...orderBy)
     .limit(limit);
-  return rows;
 }
 
 export type FactRow = {
