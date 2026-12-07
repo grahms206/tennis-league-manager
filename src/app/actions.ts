@@ -165,19 +165,27 @@ export async function inviteRosterPlayer(teamId: string, rosterEntryId: string, 
 export async function saveLineup(teamId: string, matchId: string, form: FormData) {
   await requireCaptain(teamId);
   const publish = form.get("publish") === "1";
+  const picks: { line: number; position: number; playerId: string }[] = [];
+  for (let line = 1; line <= 6; line++) {
+    for (const position of [1, 2]) {
+      const playerId = String(form.get(`l${line}p${position}`) ?? "");
+      if (playerId) picks.push({ line, position, playerId });
+    }
+  }
+  // Tell the captain what happened on the page instead of failing silently
+  const back = (q: string) => redirect(`/my-team?team=${teamId}&${q}#lineup`);
+  if (publish && !picks.length) back("lineup=empty");
+  if (new Set(picks.map((x) => x.playerId)).size !== picks.length) back("lineup=dup");
   await db.transaction(async (tx) => {
     await tx.delete(s.lineupSlots).where(and(eq(s.lineupSlots.teamMatchId, matchId), eq(s.lineupSlots.teamId, teamId)));
-    for (let line = 1; line <= 6; line++) {
-      for (const position of [1, 2]) {
-        const playerId = String(form.get(`l${line}p${position}`) ?? "");
-        if (!playerId) continue;
-        await tx.insert(s.lineupSlots).values({
-          teamMatchId: matchId, teamId, lineNo: line, position, playerId, publishedAt: publish ? new Date() : null,
-        });
-      }
+    const at = publish ? new Date() : null;
+    for (const x of picks) {
+      await tx.insert(s.lineupSlots).values({ teamMatchId: matchId, teamId, lineNo: x.line, position: x.position, playerId: x.playerId, publishedAt: at });
     }
   });
   revalidatePath("/my-team");
+  revalidatePath("/");
+  back(`lineup=${publish ? "published" : "saved"}${picks.length < 12 ? `&filled=${picks.length}` : ""}`);
 }
 
 export async function addRosterPlayer(teamId: string, form: FormData) {

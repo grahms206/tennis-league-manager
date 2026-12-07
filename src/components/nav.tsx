@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCurrentUser, isLeagueAdmin, captainTeamIds } from "@/lib/auth";
 import { getSeasonContext } from "@/lib/context";
 import { pickSeason, signOut } from "@/app/actions";
+import { NavLinks } from "./nav-links";
 
 export async function Nav() {
   const user = await getCurrentUser();
@@ -19,11 +20,7 @@ export async function Nav() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
         <Link href="/" className="text-lg font-extrabold text-white hover:no-underline">STC Leagues</Link>
         {user && (
-          <nav className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            {links.map(([href, label]) => (
-              <Link key={href} href={href} className="text-white/90 hover:text-white">{label}</Link>
-            ))}
-          </nav>
+          <NavLinks links={links} />
         )}
         <div className="ml-auto flex items-center gap-3 text-sm">
           {ctx && (
