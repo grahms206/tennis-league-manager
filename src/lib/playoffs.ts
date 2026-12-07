@@ -53,3 +53,30 @@ export function firstRoundPlan(n: number): Round {
   const { pairings, byes } = firstRound(n);
   return { name: roundName(n), pairings, byes, nights: splitIntoNights(pairings) };
 }
+
+/**
+ * Fixed bracket (assumed until the league confirms re-seeding): first-round winners
+ * feed set semifinal slots, so 1 meets the 4/5 winner and 2 meets the 3/6 winner.
+ * Each first-round slot is a pair of seeds; null is a bye for the higher seed.
+ */
+const SEED_ORDER: Record<number, [number, number][]> = {
+  2: [[1, 2]],
+  4: [[1, 4], [2, 3]],
+  8: [[1, 8], [4, 5], [2, 7], [3, 6]],
+};
+
+export interface BracketSlot { high: number; low: number | null }
+
+export function bracket(n: number): { rounds: string[]; first: BracketSlot[] } {
+  if (n < 2 || n > 8) throw new Error("Playoffs support 2 to 8 teams");
+  const size = n <= 2 ? 2 : n <= 4 ? 4 : 8;
+  const first = SEED_ORDER[size].map(([high, low]) => ({ high, low: low <= n ? low : null }));
+  const rounds = size === 8 ? ["quarterfinal", "semifinal", "final"] : size === 4 ? ["semifinal", "final"] : ["final"];
+  return { rounds, first };
+}
+
+/** First-round matches actually played (byes left out), in bracket order, split into nights */
+export function bracketNights(n: number, perNight = MATCHES_PER_NIGHT): Pairing[][] {
+  const games = bracket(n).first.filter((s) => s.low != null).map((s) => ({ high: s.high, low: s.low! }));
+  return splitIntoNights(games, perNight);
+}
