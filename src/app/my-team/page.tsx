@@ -14,14 +14,14 @@ import { availabilityLabel, gridMatches, type AvailabilityStatus } from "@/lib/a
 
 export const metadata = { title: "My team" };
 
-export default async function MyTeamPage({ searchParams }: { searchParams: Promise<{ team?: string }> }) {
+export default async function MyTeamPage({ searchParams }: { searchParams: Promise<{ team?: string; lineup?: string; filled?: string }> }) {
   const user = await requireMember();
   const ctx = await getSeasonContext();
   if (!ctx) redirect("/");
   const seasonTeams = await db.select().from(s.teams).where(eq(s.teams.seasonId, ctx.season.id)).orderBy(asc(s.teams.name));
   const mine = isLeagueAdmin(user, ctx.league.id) ? seasonTeams : seasonTeams.filter((t) => captainTeamIds(user).includes(t.id));
   if (!mine.length) return <p className="card-panel muted">You aren&apos;t a captain of a team in {ctx.season.name}.</p>;
-  const { team: teamParam } = await searchParams;
+  const { team: teamParam, lineup: lineupNote, filled } = await searchParams;
   const team = mine.find((t) => t.id === teamParam) ?? mine.find((t) => captainTeamIds(user).includes(t.id)) ?? mine[0];
 
   const roster = await db
@@ -81,7 +81,16 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
       )}
 
       {next ? (
-        <section className="card space-y-3">
+        <section id="lineup" className="card space-y-3">
+          {lineupNote && (
+            <p role="status" className={`rounded-lg p-3 text-sm ${lineupNote === "published" || lineupNote === "saved" ? "bg-court-light text-court" : "border border-alert bg-alert-light text-alert"}`}>
+              {lineupNote === "published" && "Lineup published. Your players can see their court on their This week page."}
+              {lineupNote === "saved" && "Lineup saved as a draft. Only captains can see it until you publish it."}
+              {lineupNote === "empty" && "Pick at least one player before publishing."}
+              {lineupNote === "dup" && "The same player is picked twice. Change one of them and try again."}
+              {filled && (lineupNote === "published" || lineupNote === "saved") && ` ${filled} of 12 spots are filled.`}
+            </p>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2>Lineup · Week {next.week} · {next.homeTeamId === team.id ? `v ${next.awayName}` : `@ ${next.homeName}`}, {fmtDate(next.matchDate)} {fmtTime(next.startTime)}</h2>
             <div className="flex items-center gap-2">
