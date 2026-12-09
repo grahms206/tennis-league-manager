@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${archivo.variable} ${playfair.variable}`}>
-      <body>
+      <body className="flex flex-col">
         <Nav />
-        <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
         <footer className="mt-12 border-t border-gold/40 bg-court-dark py-6 text-center text-xs text-white/60">
           <span className="font-display text-sm text-white/80">STC Leagues</span> · Schedules, standings and results for club team tennis
         </footer>
