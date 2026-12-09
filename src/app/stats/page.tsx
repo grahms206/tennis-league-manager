@@ -20,6 +20,15 @@ const GROUPS: Record<string, { label: string; key: (r: FactRow) => string | numb
   season: { label: "Season", key: (r) => r.season_name, name: (r) => r.season_name },
 };
 
+type Group = ReturnType<typeof groupBy>[number];
+/** Sortable columns of the summary table (name sorts by label) */
+const SORTS: Record<string, (g: Group) => number> = {
+  name: () => 0,
+  matches: (g) => g.lines, wlt: (g) => g.wins - g.losses + g.ties / 1000, win: (g) => g.winPct, pts: (g) => g.ptsPerLine,
+  setsW: (g) => g.setsWon, setsL: (g) => g.setsLost, setsD: (g) => g.setsWon - g.setsLost,
+  gamesW: (g) => g.gamesWon, gamesL: (g) => g.gamesLost, gamesD: (g) => g.gamesWon - g.gamesLost,
+};
+
 export default async function StatsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   await requireMember();
   const sp = await searchParams;
@@ -39,8 +48,27 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
   // Each line appears once per player; whole-line counts use distinct lines
   const sum = summarize(rows);
   const by = GROUPS[sp.group ?? (f.playerId ? "partner" : "player")] ?? GROUPS.player;
-  const grouped = groupBy(rows, by.key, by.name).sort((a, b) => b.lines - a.lines || b.ptsPerLine - a.ptsPerLine);
+  const sortCol = sp.sort && sp.sort in SORTS ? sp.sort : null;
+  const sortDir = sp.dir === "asc" ? 1 : -1;
+  const grouped = groupBy(rows, by.key, by.name).sort((a, b) => {
+    if (sortCol === "name") return sortDir * a.label.localeCompare(b.label);
+    if (sortCol) return sortDir * (SORTS[sortCol](a) - SORTS[sortCol](b)) || a.label.localeCompare(b.label);
+    return b.lines - a.lines || b.ptsPerLine - a.ptsPerLine;
+  });
   const qs = new URLSearchParams(Object.entries({ ...sp, season: sp.season ?? seasonId ?? "all" }).filter(([, v]) => v) as [string, string][]);
+
+  // Column header link: first click sorts highest first (names A to Z), next click flips it
+  const sortLink = (col: string, label: string) => {
+    const active = sortCol === col;
+    const dir = active ? (sp.dir === "asc" ? "desc" : "asc") : col === "name" ? "asc" : "desc";
+    const p = new URLSearchParams(Object.entries({ ...sp, sort: col, dir }).filter(([, v]) => v) as [string, string][]);
+    return (
+      <Link href={`/stats?${p}`} scroll={false} className={`hover:no-underline ${active ? "text-ink" : "text-soft hover:text-ink"}`}>
+        {label}{active ? (sp.dir === "asc" ? " ▲" : " ▼") : ""}
+      </Link>
+    );
+  };
+  const ariaSort = (col: string) => (sortCol === col ? (sp.dir === "asc" ? "ascending" : "descending") : undefined);
 
   const sel = (name: string, label: string, opts: { v: string; l: string }[], all = "Any") => (
     <label className="flex flex-col gap-1">
@@ -105,15 +133,20 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
           </colgroup>
           <thead>
             <tr>
-              <th rowSpan={2} className="align-bottom">{by.label}</th><th rowSpan={2} className="n align-bottom !text-center">Matches</th>
-              <th rowSpan={2} className="n align-bottom !text-center">W–L–T</th><th rowSpan={2} className="n align-bottom !text-center">Win %</th>
-              <th rowSpan={2} className="n align-bottom !text-center">Pts/match</th>
+              <th rowSpan={2} className="align-bottom" aria-sort={ariaSort("name")}>{sortLink("name", by.label)}</th>
+              <th rowSpan={2} className="n align-bottom !text-center" aria-sort={ariaSort("matches")}>{sortLink("matches", "Matches")}</th>
+              <th rowSpan={2} className="n align-bottom !text-center" aria-sort={ariaSort("wlt")}>{sortLink("wlt", "W–L–T")}</th>
+              <th rowSpan={2} className="n align-bottom !text-center" aria-sort={ariaSort("win")}>{sortLink("win", "Win %")}</th>
+              <th rowSpan={2} className="n align-bottom !text-center" aria-sort={ariaSort("pts")}>{sortLink("pts", "Pts/match")}</th>
               <th colSpan={3} className="text-center">Sets</th>
               <th colSpan={3} className="text-center">Games</th>
             </tr>
             <tr>
-              <th className="n border-l border-rule" title="Won">W</th><th className="n" title="Lost">L</th><th className="n" title="Difference">Dif</th>
-              <th className="n border-l border-rule" title="Won">W</th><th className="n" title="Lost">L</th><th className="n" title="Difference">Dif</th>
+              {(["sets", "games"] as const).map((k) => [
+                <th key={k + "W"} className="n border-l border-rule" title="Won" aria-sort={ariaSort(k + "W")}>{sortLink(k + "W", "W")}</th>,
+                <th key={k + "L"} className="n" title="Lost" aria-sort={ariaSort(k + "L")}>{sortLink(k + "L", "L")}</th>,
+                <th key={k + "D"} className="n" title="Difference" aria-sort={ariaSort(k + "D")}>{sortLink(k + "D", "Dif")}</th>,
+              ])}
             </tr>
           </thead>
           <tbody>
