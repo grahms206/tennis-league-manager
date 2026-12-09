@@ -42,10 +42,10 @@ export default async function StandingsPage() {
                 <td className="n">{r.played}</td>
                 <td className="n">{r.matchWins}–{r.matchLosses}–{r.matchTies}</td>
                 <td className="n font-bold">{fmtPts(r.points)}</td>
-                <td className="n border-l border-rule">{r.setsWon}</td>
+                <td className="n border-l border-l-rule">{r.setsWon}</td>
                 <td className="n">{r.setsLost}</td>
                 <td className="n">{signed(r.setsWon - r.setsLost)}</td>
-                <td className="n border-l border-rule">{r.gamesWon}</td>
+                <td className="n border-l border-l-rule">{r.gamesWon}</td>
                 <td className="n">{r.gamesLost}</td>
                 <td className="n">{signed(r.gamesWon - r.gamesLost)}</td>
               </tr>

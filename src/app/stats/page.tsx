@@ -117,8 +117,8 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
               <tr key={String(g.key)}>
                 <td>{g.label}</td><td className="n">{g.lines}</td><td className="n">{g.wins}–{g.losses}–{g.ties}</td>
                 <td className="n">{Math.round(g.winPct * 100)}%</td><td className="n">{fmtPts(Math.round(g.ptsPerLine * 100) / 100)}</td>
-                <td className="n border-l border-rule">{g.setsWon}</td><td className="n">{g.setsLost}</td><td className="n">{signed(g.setsWon - g.setsLost)}</td>
-                <td className="n border-l border-rule">{g.gamesWon}</td><td className="n">{g.gamesLost}</td><td className="n">{signed(g.gamesWon - g.gamesLost)}</td>
+                <td className="n border-l border-l-rule">{g.setsWon}</td><td className="n">{g.setsLost}</td><td className="n">{signed(g.setsWon - g.setsLost)}</td>
+                <td className="n border-l border-l-rule">{g.gamesWon}</td><td className="n">{g.gamesLost}</td><td className="n">{signed(g.gamesWon - g.gamesLost)}</td>
               </tr>
             ))}
           </tbody>
