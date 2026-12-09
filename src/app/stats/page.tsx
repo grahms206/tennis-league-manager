@@ -104,8 +104,8 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
               <th rowSpan={2} className="align-bottom">{by.label}</th><th rowSpan={2} className="n align-bottom">Matches</th>
               <th rowSpan={2} className="n align-bottom">W–L–T</th><th rowSpan={2} className="n align-bottom">Win %</th>
               <th rowSpan={2} className="n align-bottom">Pts/match</th>
-              <th colSpan={3} className="border-l border-rule text-center">Sets</th>
-              <th colSpan={3} className="border-l border-rule text-center">Games</th>
+              <th colSpan={3} className="text-center">Sets</th>
+              <th colSpan={3} className="text-center">Games</th>
             </tr>
             <tr>
               <th className="n border-l border-rule" title="Won">W</th><th className="n" title="Lost">L</th><th className="n" title="Difference">Dif</th>
