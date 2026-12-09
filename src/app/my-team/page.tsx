@@ -10,18 +10,19 @@ import { fmtDate, fmtTime } from "@/lib/format";
 import { StatusChip } from "@/components/bits";
 import { TeamAvailabilityGrid } from "@/components/team-availability-grid";
 import { addRosterPlayer, inviteRosterPlayer, saveLineup, updateRosterEntry } from "@/app/actions";
+import { LINEUP_EMAIL_SENDING_ENABLED, getLineup, lineupEmail, lineupRecipients, type EmailScope } from "@/lib/lineup";
 import { availabilityLabel, gridMatches, type AvailabilityStatus } from "@/lib/availability";
 
 export const metadata = { title: "My team" };
 
-export default async function MyTeamPage({ searchParams }: { searchParams: Promise<{ team?: string; lineup?: string; filled?: string }> }) {
+export default async function MyTeamPage({ searchParams }: { searchParams: Promise<{ team?: string; lineup?: string; filled?: string; emailPreview?: string }> }) {
   const user = await requireMember();
   const ctx = await getSeasonContext();
   if (!ctx) redirect("/");
   const seasonTeams = await db.select().from(s.teams).where(eq(s.teams.seasonId, ctx.season.id)).orderBy(asc(s.teams.name));
   const mine = isLeagueAdmin(user, ctx.league.id) ? seasonTeams : seasonTeams.filter((t) => captainTeamIds(user).includes(t.id));
   if (!mine.length) return <p className="card-panel muted">You aren&apos;t a captain of a team in {ctx.season.name}.</p>;
-  const { team: teamParam, lineup: lineupNote, filled } = await searchParams;
+  const { team: teamParam, lineup: lineupNote, filled, emailPreview } = await searchParams;
   const team = mine.find((t) => t.id === teamParam) ?? mine.find((t) => captainTeamIds(user).includes(t.id)) ?? mine[0];
 
   const roster = await db
@@ -45,6 +46,14 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
   const slots = next ? await db.select().from(s.lineupSlots).where(and(eq(s.lineupSlots.teamMatchId, next.id), eq(s.lineupSlots.teamId, team.id))) : [];
   const slot = (line: number, pos: number) => slots.find((x) => x.lineNo === line && x.position === pos)?.playerId ?? "";
   const published = slots.some((x) => x.publishedAt);
+  // Lineup email: preview only. Sending stays off until Grahm turns it on (see LINEUP_EMAIL_SENDING_ENABLED).
+  const scope: EmailScope | null = emailPreview === "players" || emailPreview === "team" ? emailPreview : null;
+  const emailDraft = next && scope && slots.length
+    ? await (async () => {
+        const lineup = await getLineup(team.id, next.id, ctx.league.lineCourts);
+        return { ...lineupEmail(team.name, next, team.id, lineup.courts), to: await lineupRecipients(team.id, lineup.playerIds, scope) };
+      })()
+    : null;
   const pending = ours.filter((m) => ["draft", "submitted", "disputed"].includes(m.status));
   const word = "Court";
 
@@ -132,6 +141,30 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
           </form>
         </section>
       ) : <p className="card-panel muted">No upcoming match for {team.name}.</p>}
+
+      {next && slots.length > 0 && (
+        <section id="email" className="card space-y-3">
+          <h2>Email the lineup</h2>
+          <p className="muted">Send the court-by-court lineup for week {next.week} by email. Pick who gets it:</p>
+          <form className="flex flex-wrap items-center gap-4" action="/my-team#email">
+            <input type="hidden" name="team" value={team.id} />
+            <label className="flex items-center gap-2 text-sm"><input type="radio" name="emailPreview" value="players" defaultChecked={scope !== "team"} /> Only the players in the lineup</label>
+            <label className="flex items-center gap-2 text-sm"><input type="radio" name="emailPreview" value="team" defaultChecked={scope === "team"} /> The whole team</label>
+            <button className="btn-outline">{LINEUP_EMAIL_SENDING_ENABLED ? "Email lineup" : "Preview email"}</button>
+          </form>
+          {!LINEUP_EMAIL_SENDING_ENABLED && (
+            <p className="rounded-lg bg-ball-light p-2 text-sm">Email sending is turned off for now, so nothing will be sent. You can preview what the email will look like.</p>
+          )}
+          {emailDraft && (
+            <div className="space-y-2 rounded-xl border border-rule bg-panel/60 p-4 text-sm">
+              <p><span className="label">To ({emailDraft.to.length}):</span> {emailDraft.to.map((r) => r.name + (r.email ? "" : " (no email on file)")).join(", ") || "nobody"}</p>
+              <p><span className="label">Subject:</span> {emailDraft.subject}</p>
+              <pre className="whitespace-pre-wrap font-sans">{emailDraft.body}</pre>
+              {!published && <p className="text-alert">This lineup isn&apos;t published yet. Publish it before emailing so players see the same thing on the site.</p>}
+            </div>
+          )}
+        </section>
+      )}
 
       <section className="card space-y-3">
         <h2>Availability</h2>

@@ -13,6 +13,7 @@ export async function Nav() {
     ["/", "This week"], ["/availability", "Schedule & Availability"], ["/standings", "Standings"],
     ["/players", "Players"], ["/stats", "Stats"],
   ];
+  if (user?.playerId || captain || admin) links.splice(2, 0, ["/lineup", "Lineup"]);
   if (captain) links.push(["/my-team", "My team"]);
   if (admin) links.push(["/admin", "Admin"]);
   return (
