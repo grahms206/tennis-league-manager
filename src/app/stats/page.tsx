@@ -98,11 +98,15 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
           <h2>By {by.label.toLowerCase()}</h2>
           <a className="btn-outline" href={`/api/export/lines?${qs.toString()}`}>Download CSV</a>
         </div>
-        <table className="tbl mt-2 w-auto [&_td]:px-3 [&_th]:px-3">
+        <table className="tbl mt-2 min-w-[52rem] table-fixed">
+          <colgroup>
+            <col className="w-56" /><col /><col /><col /><col />
+            {[0, 1, 2, 3, 4, 5].map((i) => <col key={i} className="w-16" />)}
+          </colgroup>
           <thead>
             <tr>
-              <th rowSpan={2} className="align-bottom">{by.label}</th><th rowSpan={2} className="n align-bottom">Matches</th>
-              <th rowSpan={2} className="n align-bottom">W–L–T</th><th rowSpan={2} className="n align-bottom">Win %</th>
+              <th rowSpan={2} className="align-bottom">{by.label}</th><th rowSpan={2} className="n align-bottom !text-center">Matches</th>
+              <th rowSpan={2} className="n align-bottom !text-center">W–L–T</th><th rowSpan={2} className="n align-bottom !text-center">Win %</th>
               <th rowSpan={2} className="n align-bottom !text-center">Pts/match</th>
               <th colSpan={3} className="text-center">Sets</th>
               <th colSpan={3} className="text-center">Games</th>
@@ -115,8 +119,8 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
           <tbody>
             {grouped.map((g) => (
               <tr key={String(g.key)}>
-                <td>{g.label}</td><td className="n">{g.lines}</td><td className="n">{g.wins}–{g.losses}–{g.ties}</td>
-                <td className="n">{Math.round(g.winPct * 100)}%</td><td className="n !text-center">{fmtPts(Math.round(g.ptsPerLine * 100) / 100)}</td>
+                <td className="break-words">{g.label}</td><td className="n !text-center">{g.lines}</td><td className="n !text-center">{g.wins}–{g.losses}–{g.ties}</td>
+                <td className="n !text-center">{Math.round(g.winPct * 100)}%</td><td className="n !text-center">{fmtPts(Math.round(g.ptsPerLine * 100) / 100)}</td>
                 <td className="n border-l border-l-rule">{g.setsWon}</td><td className="n">{g.setsLost}</td><td className="n">{signed(g.setsWon - g.setsLost)}</td>
                 <td className="n border-l border-l-rule">{g.gamesWon}</td><td className="n">{g.gamesLost}</td><td className="n">{signed(g.gamesWon - g.gamesLost)}</td>
               </tr>
