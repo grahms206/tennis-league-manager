@@ -13,7 +13,6 @@ const GROUPS: Record<string, { label: string; key: (r: FactRow) => string | numb
   player: { label: "Player", key: (r) => r.player_id, name: (r) => r.player_name },
   partner: { label: "Partner", key: (r) => r.partner_id, name: (r) => r.partner_name ?? "?" },
   pair: { label: "Pair", key: (r) => [r.player_id, r.partner_id].sort().join("+"), name: (r) => [r.player_name, r.partner_name].sort().join(" / ") },
-  court: { label: "Court #", key: (r) => r.court, name: (r) => `#${r.court}` },
   line: { label: "Court", key: (r) => r.line_no, name: (r) => `Court ${r.line_no}` },
   team: { label: "Team", key: (r) => r.team_name, name: (r) => r.team_name },
   opponent_team: { label: "Opponent team", key: (r) => r.opponent_team_name, name: (r) => r.opponent_team_name },
@@ -33,7 +32,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
 
   const f: FactFilters = {
     seasonId, teamId: sp.team || undefined, playerId: sp.player || undefined, partnerId: sp.partner || undefined,
-    opponentId: sp.opponent || undefined, court: sp.court ? Number(sp.court) : undefined,
+    opponentId: sp.opponent || undefined,
     line: sp.line ? Number(sp.line) : undefined, result: sp.result || undefined, includeForfeits: sp.forfeits === "1",
   };
   const rows = await getFacts(f);
@@ -42,7 +41,6 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
   const by = GROUPS[sp.group ?? (f.playerId ? "partner" : "player")] ?? GROUPS.player;
   const grouped = groupBy(rows, by.key, by.name).sort((a, b) => b.lines - a.lines || b.ptsPerLine - a.ptsPerLine);
   const qs = new URLSearchParams(Object.entries({ ...sp, season: sp.season ?? seasonId ?? "all" }).filter(([, v]) => v) as [string, string][]);
-  const courts = ctx?.league.lineCourts ?? [17, 18, 19, 14, 15, 16];
 
   const sel = (name: string, label: string, opts: { v: string; l: string }[], all = "Any") => (
     <label className="flex flex-col gap-1">
@@ -59,7 +57,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
     <div className="space-y-5">
       <div>
         <h1>Stats explorer</h1>
-        <p className="muted">Every confirmed court result, one row per player. Filter, group, and download what you see as a spreadsheet.</p>
+        <p className="muted">Every confirmed match result, one row per player. Filter, group, and download what you see as a spreadsheet.</p>
       </div>
       <form className="card grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <label className="flex flex-col gap-1">
@@ -73,7 +71,6 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
         {sel("player", "Player", playerOpts)}
         {sel("partner", "Partner", playerOpts)}
         {sel("opponent", "Opponent", playerOpts)}
-        {sel("court", "Court #", courts.map((c) => ({ v: String(c), l: String(c) })))}
         {sel("line", "Court", [1, 2, 3, 4, 5, 6].map((c) => ({ v: String(c), l: String(c) })))}
         {sel("result", "Result", [{ v: "W", l: "Won" }, { v: "L", l: "Lost" }, { v: "T", l: "Split" }])}
         <label className="flex flex-col gap-1">
@@ -89,10 +86,10 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
       </form>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        <Stat value={sum.lines} label="player-lines" />
+        <Stat value={sum.lines} label="matches" />
         <Stat value={`${sum.wins}–${sum.losses}${sum.ties ? `–${sum.ties}` : ""}`} label="won–lost" />
-        <Stat value={fmtPts(Math.round(sum.ptsPerLine * 100) / 100)} label="points per court" />
-        <Stat value={`${sum.setsWon}–${sum.setsLost}`} label="tennis sets" />
+        <Stat value={fmtPts(Math.round(sum.ptsPerLine * 100) / 100)} label="points per match" />
+        <Stat value={`${sum.setsWon}–${sum.setsLost}`} label="sets" />
         <Stat value={`${sum.gamesWon}–${sum.gamesLost}`} label="games" />
       </div>
 
@@ -101,19 +98,32 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
           <h2>By {by.label.toLowerCase()}</h2>
           <a className="btn-outline" href={`/api/export/lines?${qs.toString()}`}>Download CSV</a>
         </div>
-        <table className="tbl mt-2">
-          <thead><tr><th>{by.label}</th><th className="n">Courts</th><th className="n">W–L–T</th><th className="n">Win %</th><th className="n">Pts/court</th><th className="n">Sets</th><th className="n">Games ±</th></tr></thead>
+        <table className="tbl mt-2 w-auto [&_td]:px-3 [&_th]:px-3">
+          <thead>
+            <tr>
+              <th rowSpan={2} className="align-bottom">{by.label}</th><th rowSpan={2} className="n align-bottom">Matches</th>
+              <th rowSpan={2} className="n align-bottom">W–L–T</th><th rowSpan={2} className="n align-bottom">Win %</th>
+              <th rowSpan={2} className="n align-bottom !text-center">Pts/match</th>
+              <th colSpan={3} className="text-center">Sets</th>
+              <th colSpan={3} className="text-center">Games</th>
+            </tr>
+            <tr>
+              <th className="n border-l border-rule" title="Won">W</th><th className="n" title="Lost">L</th><th className="n" title="Difference">Dif</th>
+              <th className="n border-l border-rule" title="Won">W</th><th className="n" title="Lost">L</th><th className="n" title="Difference">Dif</th>
+            </tr>
+          </thead>
           <tbody>
             {grouped.map((g) => (
               <tr key={String(g.key)}>
                 <td>{g.label}</td><td className="n">{g.lines}</td><td className="n">{g.wins}–{g.losses}–{g.ties}</td>
-                <td className="n">{Math.round(g.winPct * 100)}%</td><td className="n">{fmtPts(Math.round(g.ptsPerLine * 100) / 100)}</td>
-                <td className="n">{g.setsWon}–{g.setsLost}</td><td className="n">{signed(g.gamesWon - g.gamesLost)}</td>
+                <td className="n">{Math.round(g.winPct * 100)}%</td><td className="n !text-center">{fmtPts(Math.round(g.ptsPerLine * 100) / 100)}</td>
+                <td className="n border-l border-l-rule">{g.setsWon}</td><td className="n">{g.setsLost}</td><td className="n">{signed(g.setsWon - g.setsLost)}</td>
+                <td className="n border-l border-l-rule">{g.gamesWon}</td><td className="n">{g.gamesLost}</td><td className="n">{signed(g.gamesWon - g.gamesLost)}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        {!grouped.length && <p className="muted mt-2">No confirmed court results match these filters.</p>}
+        {!grouped.length && <p className="muted mt-2">No confirmed match results match these filters.</p>}
       </section>
 
       {rows.length > 0 && (

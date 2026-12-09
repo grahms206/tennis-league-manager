@@ -26,8 +26,8 @@ export default async function StandingsPage() {
               <th rowSpan={2} className="align-bottom">#</th><th rowSpan={2} className="align-bottom">Team</th>
               <th rowSpan={2} className="n align-bottom">Played</th><th rowSpan={2} className="n align-bottom">W–L–T</th>
               <th rowSpan={2} className="n align-bottom">Points</th>
-              <th colSpan={3} className="border-l border-rule text-center">Sets</th>
-              <th colSpan={3} className="border-l border-rule text-center">Games</th>
+              <th colSpan={3} className="text-center">Sets</th>
+              <th colSpan={3} className="text-center">Games</th>
             </tr>
             <tr>
               <th className="n border-l border-rule" title="Won">W</th><th className="n" title="Lost">L</th><th className="n" title="Difference">Dif</th>
@@ -42,10 +42,10 @@ export default async function StandingsPage() {
                 <td className="n">{r.played}</td>
                 <td className="n">{r.matchWins}–{r.matchLosses}–{r.matchTies}</td>
                 <td className="n font-bold">{fmtPts(r.points)}</td>
-                <td className="n border-l border-rule">{r.setsWon}</td>
+                <td className="n border-l border-l-rule">{r.setsWon}</td>
                 <td className="n">{r.setsLost}</td>
                 <td className="n">{signed(r.setsWon - r.setsLost)}</td>
-                <td className="n border-l border-rule">{r.gamesWon}</td>
+                <td className="n border-l border-l-rule">{r.gamesWon}</td>
                 <td className="n">{r.gamesLost}</td>
                 <td className="n">{signed(r.gamesWon - r.gamesLost)}</td>
               </tr>
