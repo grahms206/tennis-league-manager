@@ -18,15 +18,6 @@ export async function Nav() {
   if (admin) links.push(["/admin", "Admin"]);
   return (
     <header className="relative overflow-hidden border-b-2 border-gold/70 bg-gradient-to-br from-court-dark via-court to-court-dark text-white shadow-md">
-      {/* Faint court lines behind the menu */}
-      <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.09]" preserveAspectRatio="none" viewBox="0 0 1200 120">
-        <g fill="none" stroke="white" strokeWidth="2">
-          <rect x="60" y="14" width="1080" height="92" />
-          <line x1="60" y1="26" x2="1140" y2="26" /><line x1="60" y1="94" x2="1140" y2="94" />
-          <line x1="330" y1="26" x2="330" y2="94" /><line x1="870" y1="26" x2="870" y2="94" />
-          <line x1="330" y1="60" x2="870" y2="60" /><line x1="600" y1="8" x2="600" y2="112" strokeDasharray="4 4" />
-        </g>
-      </svg>
       <div className="relative mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-4">
         <Link href="/" className="flex items-center gap-2 text-white hover:no-underline">
           <svg aria-hidden viewBox="0 0 24 24" className="h-7 w-7">
