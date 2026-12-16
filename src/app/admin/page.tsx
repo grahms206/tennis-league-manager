@@ -19,7 +19,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div><p className="muted">League admin · {ctx.league.name} · {ctx.season.name}</p><h1>Results desk</h1></div>
+        <div><p className="muted">League admin · {ctx.league.name}, {ctx.season.name}</p><h1>Results desk</h1></div>
         <div className="flex flex-wrap gap-2">
           <Link className="btn-outline" href="/admin/season">Season setup</Link>
           <Link className="btn-outline" href="/admin/people">People and roles</Link>

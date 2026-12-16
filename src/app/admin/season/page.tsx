@@ -14,7 +14,7 @@ export default async function SeasonSetupPage() {
   const teams = await db.select().from(s.teams).where(eq(s.teams.seasonId, ctx.season.id)).orderBy(asc(s.teams.number), asc(s.teams.name));
   return (
     <div className="space-y-5">
-      <div><p className="muted">League admin · {ctx.league.name} · {ctx.season.name}</p><h1>Season setup</h1></div>
+      <div><p className="muted">League admin · {ctx.league.name}, {ctx.season.name}</p><h1>Season setup</h1></div>
 
       <section className="card space-y-3">
         <h2>League settings</h2>

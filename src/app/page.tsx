@@ -50,8 +50,9 @@ export default async function ThisWeek() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="muted">{ctx.league.name} · {ctx.season.name}</p>
-        <h1>{current ? `Week ${current}` : "This week"}{thisWeek[0] && <span className="font-medium text-soft"> · {fmtDate(thisWeek[0].matchDate, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</span>}</h1>
+        <p className="eyebrow">{ctx.league.name}, {ctx.season.name}</p>
+        <h1>{current ? `Week ${current}` : "This week"}</h1>
+        {thisWeek[0] && <p className="mt-1 text-base text-soft">{fmtDate(thisWeek[0].matchDate, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</p>}
       </div>
 
       {nextAsk.map(({ entryId, team, m, value, open }) => (
@@ -66,7 +67,7 @@ export default async function ThisWeek() {
       ))}
 
       {todo.length > 0 && (
-        <div className="rounded-xl border border-ball bg-ball-light p-4">
+        <div className="mine">
           <h3>Waiting on you</h3>
           <ul className="mt-1 list-inside list-disc text-sm">
             {todo.map((m) => (
@@ -81,7 +82,7 @@ export default async function ThisWeek() {
       )}
 
       {mine && (
-        <div className="rounded-xl border border-ball bg-ball-light p-4">
+        <div className="mine">
           <h3>You play {fmtTime(mine.match.startTime)}</h3>
           <p className="text-sm">Court {mine.line} (#{ctx.league.lineCourts[mine.line - 1]}){mine.partner && <> · with {mine.partner}</>} · {mine.match.homeName} v {mine.match.awayName}</p>
           <Link href="/lineup" className="text-sm">See the full lineup</Link>

@@ -1,21 +1,22 @@
 /**
- * Load seed/spring-2024.json into an empty database.
- *   npm run db:seed            league, teams, players, schedule, weeks 2-5 results
+ * Load the seed files into the database. Each file is one league season and is
+ * skipped once that season exists, so adding a file adds only that season.
+ *   npm run db:seed            leagues, teams, players, schedules, results
  *   npm run db:seed -- --dev   also creates sign-in users for local testing
  */
 import "dotenv/config";
 import { readFileSync } from "node:fs";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db, schema as s } from "./index";
 import { computeLinePoints } from "../lib/scoring";
 
 type Seed = {
   club: string;
-  league: { name: string; slug: string; lineCourts: number[]; lineWord: string; startTimes: string[] };
+  league: { name: string; slug: string; lineCourts: number[]; lineWord: string; startTimes: string[]; matchNight?: string };
   season: { name: string; startDate: string; regularWeeks: number };
   teams: { number: number; name: string; captains: string[] }[];
-  players: { name: string; ntrp: number | null; team: number | null; sub: boolean }[];
-  schedule: { week: number; time: string; date: string; home: string; away: string }[];
+  players: { name: string; ntrp: number | null; team: number | string | null; sub: boolean }[];
+  schedule: { week: number; time: string; date: string; home: string; away: string; round?: "regular" | "quarterfinal" | "semifinal" | "final" }[];
   results: {
     week: number; time: string; line: number; home: string; away: string;
     homePlayers: { written: string; player: string; sub: boolean }[];
@@ -23,65 +24,90 @@ type Seed = {
     set1: [number, number]; set2: [number, number]; tiebreak: [number, number] | null;
     writtenPoints: [number, number];
   }[];
+  /** Yes/No/Maybe answers by roster player and week (optional) */
+  availability?: { player: string; week: number; status: "yes" | "no" | "maybe" }[];
 };
+
+const SEED_FILES = ["seed/spring-2024.json", "seed/womens-fall-2026.json"];
 
 async function main() {
   const dev = process.argv.includes("--dev");
-  const data: Seed = JSON.parse(readFileSync("seed/spring-2024.json", "utf8"));
+  for (const file of SEED_FILES) await loadSeason(file, dev);
+  process.exit(0);
+}
 
-  const existing = await db.select().from(s.leagues).where(eq(s.leagues.slug, data.league.slug));
-  if (existing.length) {
-    console.log("Already seeded; drop the database to reseed.");
-    process.exit(0);
+async function loadSeason(file: string, dev: boolean) {
+  const data: Seed = JSON.parse(readFileSync(file, "utf8"));
+
+  const [existingLeague] = await db.select().from(s.leagues).where(eq(s.leagues.slug, data.league.slug));
+  if (existingLeague) {
+    const [existingSeason] = await db.select().from(s.seasons)
+      .where(and(eq(s.seasons.leagueId, existingLeague.id), eq(s.seasons.name, data.season.name)));
+    if (existingSeason) {
+      console.log(`${data.league.name} ${data.season.name}: already loaded.`);
+      return;
+    }
   }
 
   await db.transaction(async (tx) => {
-    const [club] = await tx.insert(s.clubs).values({ name: data.club }).returning();
-    const [league] = await tx.insert(s.leagues).values({
-      clubId: club.id, name: data.league.name, slug: data.league.slug,
-      lineCourts: data.league.lineCourts, lineWord: data.league.lineWord,
-      startTimes: data.league.startTimes,
-    }).returning();
+    let [club] = await tx.select().from(s.clubs).where(eq(s.clubs.name, data.club));
+    if (!club) [club] = await tx.insert(s.clubs).values({ name: data.club }).returning();
+    let league = existingLeague;
+    if (!league) {
+      [league] = await tx.insert(s.leagues).values({
+        clubId: club.id, name: data.league.name, slug: data.league.slug,
+        lineCourts: data.league.lineCourts, lineWord: data.league.lineWord,
+        startTimes: data.league.startTimes, matchNight: data.league.matchNight ?? "Monday",
+      }).returning();
+    }
     const [season] = await tx.insert(s.seasons).values({
       leagueId: league.id, ...data.season,
     }).returning();
 
     const teamId = new Map<string, string>();
-    const teamByNumber = new Map<number, string>();
     for (const t of data.teams) {
       const [row] = await tx.insert(s.teams).values({ seasonId: season.id, name: t.name, number: t.number }).returning();
       teamId.set(t.name, row.id);
-      teamByNumber.set(t.number, row.id);
     }
 
+    // Players are club-wide: reuse one with the same name from another league
     const playerId = new Map<string, string>();
+    const rosterId = new Map<string, string>();
     for (const p of data.players) {
-      const [row] = await tx.insert(s.players).values({ fullName: p.name, ntrp: p.ntrp }).returning();
+      let [row] = await tx.select().from(s.players).where(eq(s.players.fullName, p.name));
+      if (!row) [row] = await tx.insert(s.players).values({ fullName: p.name, ntrp: p.ntrp }).returning();
       playerId.set(p.name, row.id);
       if (p.team) {
-        const t = data.teams.find((x) => x.number === p.team)!;
-        await tx.insert(s.rosterEntries).values({
-          teamId: teamByNumber.get(p.team)!, playerId: row.id, rating: p.ntrp,
+        const t = typeof p.team === "number" ? data.teams.find((x) => x.number === p.team)! : data.teams.find((x) => x.name === p.team)!;
+        const [entry] = await tx.insert(s.rosterEntries).values({
+          teamId: teamId.get(t.name)!, playerId: row.id, rating: p.ntrp,
           kind: "regular", isCaptain: t.captains.includes(p.name),
-        });
+        }).returning();
+        rosterId.set(p.name, entry.id);
       }
     }
 
-    const matchKey = (week: number, time: string) => `${week}|${time}`;
+    // Two matches can share a time slot (e.g. one outside), so key by home team
+    const matchKey = (week: number, home: string) => `${week}|${home}`;
     const matchId = new Map<string, string>();
     for (const m of data.schedule) {
       const [row] = await tx.insert(s.teamMatches).values({
-        seasonId: season.id, week: m.week, round: "regular", matchDate: m.date, startTime: m.time,
+        seasonId: season.id, week: m.week, round: m.round ?? "regular", matchDate: m.date, startTime: m.time,
         homeTeamId: teamId.get(m.home)!, awayTeamId: teamId.get(m.away)!,
       }).returning();
-      matchId.set(matchKey(m.week, m.time), row.id);
+      matchId.set(matchKey(m.week, m.home), row.id);
+    }
+
+    for (const a of data.availability ?? []) {
+      const entry = rosterId.get(a.player);
+      if (entry) await tx.insert(s.availability).values({ rosterEntryId: entry, week: a.week, status: a.status });
     }
 
     const aliasSeen = new Set<string>();
     let mismatches = 0;
     const touched = new Set<string>();
     for (const r of data.results) {
-      const tmId = matchId.get(matchKey(r.week, r.time))!;
+      const tmId = matchId.get(matchKey(r.week, r.home))!;
       touched.add(tmId);
       const pts = computeLinePoints({ set1: r.set1, set2: r.set2, tiebreak: r.tiebreak });
       if (pts.home !== r.writtenPoints[0] || pts.away !== r.writtenPoints[1]) {
@@ -113,11 +139,13 @@ async function main() {
     for (const id of touched) {
       await tx.update(s.teamMatches).set({ status: "confirmed", confirmedAt: new Date() }).where(eq(s.teamMatches.id, id));
     }
-    console.log(`Seeded ${data.teams.length} teams, ${data.players.length} players, ${data.schedule.length} matches, ${data.results.length} lines (${mismatches} differ from the sheet).`);
+    console.log(`${data.league.name} ${data.season.name}: ${data.teams.length} teams, ${data.players.length} players, ${data.schedule.length} matches, ${data.results.length} lines (${mismatches} differ from the sheet).`);
 
     if (dev) {
       // Local sign-in users. Production users come from Supabase Auth.
       const mk = async (email: string, player: string | null, superAdmin = false) => {
+        const [had] = await tx.select().from(s.appUsers).where(eq(s.appUsers.email, email));
+        if (had) return had;
         const [u] = await tx.insert(s.appUsers).values({
           email, playerId: player ? playerId.get(player) ?? null : null, isSuperAdmin: superAdmin,
         }).returning();
@@ -137,7 +165,6 @@ async function main() {
       console.log("Dev users: admin@example.test, member@example.test, and one per captain (e.g. chris.andrews@example.test)");
     }
   });
-  process.exit(0);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

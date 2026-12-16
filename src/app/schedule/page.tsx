@@ -17,7 +17,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div><p className="muted">{ctx.league.name} · {ctx.season.name}</p><h1>League schedule</h1><Link href="/availability" className="text-sm">← Schedule &amp; Availability</Link></div>
+        <div><p className="muted">{ctx.league.name}, {ctx.season.name}</p><h1>League schedule</h1><Link href="/availability" className="text-sm">← Schedule &amp; Availability</Link></div>
         <form className="flex gap-2">
           <select name="team" defaultValue={team ?? ""} className="input">
             <option value="">All teams</option>

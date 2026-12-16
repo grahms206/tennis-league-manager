@@ -1,0 +1,2842 @@
+{
+ "source": "Serve Me a Cocktail's Fall 2026 Women's Night captain workbook (partial season, for testing). Contact details removed.",
+ "club": "Seattle Tennis Club",
+ "league": {
+  "name": "Women's Night",
+  "slug": "womens-night",
+  "lineCourts": [
+   17,
+   18,
+   19,
+   16,
+   15,
+   14
+  ],
+  "lineWord": "court",
+  "startTimes": [
+   "18:00",
+   "19:15",
+   "20:30"
+  ],
+  "matchNight": "Tuesday"
+ },
+ "season": {
+  "name": "Fall 2026",
+  "startDate": "2026-09-08",
+  "regularWeeks": 10
+ },
+ "teams": [
+  {
+   "number": 1,
+   "name": "Sets Pistols",
+   "captains": [
+    "Ashley Wood",
+    "Tonya Dressel"
+   ]
+  },
+  {
+   "number": 2,
+   "name": "Hits Different",
+   "captains": [
+    "Nikki Wagner",
+    "Abby Wagner"
+   ]
+  },
+  {
+   "number": 3,
+   "name": "Serve Me a Cocktail",
+   "captains": [
+    "Kat Kueber",
+    "Debbie Batteiger"
+   ]
+  },
+  {
+   "number": 4,
+   "name": "Court Jesters",
+   "captains": [
+    "Sis Odland",
+    "Ella Odland"
+   ]
+  },
+  {
+   "number": 5,
+   "name": "Snap Shots",
+   "captains": [
+    "Ginger Knox",
+    "Corinne Crabs"
+   ]
+  },
+  {
+   "number": 6,
+   "name": "Smash Sisters",
+   "captains": [
+    "Amy Bryant",
+    "Allison Harr"
+   ]
+  },
+  {
+   "number": 7,
+   "name": "Glamour Slammers",
+   "captains": [
+    "Stephanie True",
+    "Kaitlyn Bangert"
+   ]
+  },
+  {
+   "number": 8,
+   "name": "Kick Ace",
+   "captains": [
+    "Charlotte Robinson"
+   ]
+  }
+ ],
+ "players": [
+  {
+   "name": "#14",
+   "ntrp": 5.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "#15",
+   "ntrp": 5.5,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "#16",
+   "ntrp": 6.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "#17",
+   "ntrp": 9.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "#18",
+   "ntrp": 8.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "#19",
+   "ntrp": 7.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Abby Wagner",
+   "ntrp": 3.0,
+   "team": "Hits Different",
+   "sub": false
+  },
+  {
+   "name": "Addie Lindsay",
+   "ntrp": 2.5,
+   "team": "Hits Different",
+   "sub": false
+  },
+  {
+   "name": "Adrienne Shanahan",
+   "ntrp": 3.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Alexa McIntyre",
+   "ntrp": 3.5,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Alice Foreman",
+   "ntrp": 2.5,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Allison Harr",
+   "ntrp": 3.0,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Amy Bryant",
+   "ntrp": 3.0,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Amy Friedland",
+   "ntrp": 3.0,
+   "team": "Hits Different",
+   "sub": false
+  },
+  {
+   "name": "Annabelle Burgett",
+   "ntrp": 3.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Anne Neilsen",
+   "ntrp": 3.5,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Ashley Wood",
+   "ntrp": 3.5,
+   "team": "Sets Pistols",
+   "sub": false
+  },
+  {
+   "name": "Cameron Miller",
+   "ntrp": null,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Candace Parker",
+   "ntrp": 2.5,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Carey Parker Cronin",
+   "ntrp": 3.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Caroline Wagner",
+   "ntrp": 3.0,
+   "team": "Hits Different",
+   "sub": false
+  },
+  {
+   "name": "Carrie James",
+   "ntrp": 3.5,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Casey Scarpelli",
+   "ntrp": 3.5,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Chadan Davis",
+   "ntrp": 2.5,
+   "team": "Hits Different",
+   "sub": false
+  },
+  {
+   "name": "Charlotte Robinson",
+   "ntrp": 3.0,
+   "team": "Kick Ace",
+   "sub": false
+  },
+  {
+   "name": "Christina Hagen",
+   "ntrp": 4.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Christy Denova",
+   "ntrp": 2.5,
+   "team": "Hits Different",
+   "sub": false
+  },
+  {
+   "name": "Cori Durrant",
+   "ntrp": 2.5,
+   "team": "Hits Different",
+   "sub": false
+  },
+  {
+   "name": "Corinne Crabs",
+   "ntrp": 3.0,
+   "team": "Snap Shots",
+   "sub": false
+  },
+  {
+   "name": "Courtney Williams",
+   "ntrp": 3.5,
+   "team": "Hits Different",
+   "sub": false
+  },
+  {
+   "name": "Dana Satterwhite",
+   "ntrp": 4.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Dani Ackerley",
+   "ntrp": 2.5,
+   "team": "Hits Different",
+   "sub": false
+  },
+  {
+   "name": "Debbie Batteiger",
+   "ntrp": 3.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Eda Topur",
+   "ntrp": 3.0,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Elizabeth Baker",
+   "ntrp": 3.5,
+   "team": "Hits Different",
+   "sub": false
+  },
+  {
+   "name": "Ella Odland",
+   "ntrp": 3.0,
+   "team": "Court Jesters",
+   "sub": false
+  },
+  {
+   "name": "Erica Dewater",
+   "ntrp": 4.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Ginger Knox",
+   "ntrp": 4.0,
+   "team": "Snap Shots",
+   "sub": false
+  },
+  {
+   "name": "Helena Reguera",
+   "ntrp": 3.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Hope Wadsworth",
+   "ntrp": 3.5,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Jamie Carr",
+   "ntrp": 3.5,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Jean Shearer",
+   "ntrp": 3.5,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Julie Bouscaren",
+   "ntrp": 3.5,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Julie Ngo",
+   "ntrp": 2.5,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Julie Syrdal",
+   "ntrp": 3.0,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Kaitlyn Bangert",
+   "ntrp": 2.5,
+   "team": "Glamour Slammers",
+   "sub": false
+  },
+  {
+   "name": "Kat Kueber",
+   "ntrp": 2.5,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Katie Frink",
+   "ntrp": 3.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Katy Ransom",
+   "ntrp": 3.0,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Kira Sorensen",
+   "ntrp": 4.0,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Kirsten Dorse",
+   "ntrp": 3.0,
+   "team": null,
+   "sub": true
+  },
+  {
+   "name": "Laura Wagner",
+   "ntrp": 3.5,
+   "team": "Hits Different",
+   "sub": false
+  },
+  {
+   "name": "Margaret Pearl",
+   "ntrp": null,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Mary Siefred",
+   "ntrp": 4.0,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Meghan Zech",
+   "ntrp": 4.0,
+   "team": "Hits Different",
+   "sub": false
+  },
+  {
+   "name": "Melissa Clark",
+   "ntrp": 3.5,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Michelle Mole",
+   "ntrp": 2.5,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Nicole Hall",
+   "ntrp": 2.5,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Nicole Rasmussen",
+   "ntrp": 3.0,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Nikki Wagner",
+   "ntrp": 2.5,
+   "team": "Hits Different",
+   "sub": false
+  },
+  {
+   "name": "Olivia Ludden",
+   "ntrp": 2.5,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Rachel Barrett",
+   "ntrp": 2.5,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Rachel Guyman",
+   "ntrp": 3.0,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Rasa Raisys",
+   "ntrp": 2.5,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Sallie Ragsdale",
+   "ntrp": 3.0,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Shaun Corry",
+   "ntrp": 2.5,
+   "team": "Serve Me a Cocktail",
+   "sub": false
+  },
+  {
+   "name": "Sis Odland",
+   "ntrp": 3.5,
+   "team": "Court Jesters",
+   "sub": false
+  },
+  {
+   "name": "Stephanie True",
+   "ntrp": 3.0,
+   "team": "Glamour Slammers",
+   "sub": false
+  },
+  {
+   "name": "Tina Garcia",
+   "ntrp": 4.0,
+   "team": "Smash Sisters",
+   "sub": false
+  },
+  {
+   "name": "Tonya Dressel",
+   "ntrp": 3.0,
+   "team": "Sets Pistols",
+   "sub": false
+  }
+ ],
+ "schedule": [
+  {
+   "time": "18:00",
+   "date": "2026-09-08",
+   "home": "Sets Pistols",
+   "away": "Court Jesters",
+   "week": 1
+  },
+  {
+   "time": "19:15",
+   "date": "2026-09-08",
+   "home": "Kick Ace",
+   "away": "Glamour Slammers",
+   "week": 1
+  },
+  {
+   "time": "19:15",
+   "date": "2026-09-08",
+   "home": "Serve Me a Cocktail",
+   "away": "Hits Different",
+   "note": "Outside courts",
+   "week": 1
+  },
+  {
+   "time": "18:00",
+   "date": "2026-09-08",
+   "home": "Smash Sisters",
+   "away": "Snap Shots",
+   "week": 1
+  },
+  {
+   "time": "18:00",
+   "date": "2026-09-15",
+   "home": "Snap Shots",
+   "away": "Glamour Slammers",
+   "week": 2
+  },
+  {
+   "time": "19:15",
+   "date": "2026-09-15",
+   "home": "Court Jesters",
+   "away": "Hits Different",
+   "week": 2
+  },
+  {
+   "time": "19:15",
+   "date": "2026-09-15",
+   "home": "Smash Sisters",
+   "away": "Serve Me a Cocktail",
+   "note": "Outside courts",
+   "week": 2
+  },
+  {
+   "time": "18:00",
+   "date": "2026-09-15",
+   "home": "Sets Pistols",
+   "away": "Kick Ace",
+   "week": 2
+  },
+  {
+   "time": "18:00",
+   "date": "2026-09-22",
+   "home": "Smash Sisters",
+   "away": "Kick Ace",
+   "week": 3
+  },
+  {
+   "time": "19:15",
+   "date": "2026-09-22",
+   "home": "Sets Pistols",
+   "away": "Glamour Slammers",
+   "week": 3
+  },
+  {
+   "time": "20:30",
+   "date": "2026-09-22",
+   "home": "Snap Shots",
+   "away": "Hits Different",
+   "week": 3
+  },
+  {
+   "time": "18:00",
+   "date": "2026-09-29",
+   "home": "Kick Ace",
+   "away": "Court Jesters",
+   "week": 4
+  },
+  {
+   "time": "19:15",
+   "date": "2026-09-29",
+   "home": "Snap Shots",
+   "away": "Serve Me a Cocktail",
+   "week": 4
+  },
+  {
+   "time": "20:30",
+   "date": "2026-09-29",
+   "home": "Smash Sisters",
+   "away": "Sets Pistols",
+   "week": 4
+  },
+  {
+   "time": "18:00",
+   "date": "2026-10-06",
+   "home": "Kick Ace",
+   "away": "Hits Different",
+   "week": 5
+  },
+  {
+   "time": "19:15",
+   "date": "2026-10-06",
+   "home": "Sets Pistols",
+   "away": "Serve Me a Cocktail",
+   "week": 5
+  },
+  {
+   "time": "20:30",
+   "date": "2026-10-06",
+   "home": "Court Jesters",
+   "away": "Glamour Slammers",
+   "week": 5
+  },
+  {
+   "time": "18:00",
+   "date": "2026-10-13",
+   "home": "Serve Me a Cocktail",
+   "away": "Glamour Slammers",
+   "week": 6
+  },
+  {
+   "time": "19:15",
+   "date": "2026-10-13",
+   "home": "Smash Sisters",
+   "away": "Hits Different",
+   "week": 6
+  },
+  {
+   "time": "20:30",
+   "date": "2026-10-13",
+   "home": "Snap Shots",
+   "away": "Court Jesters",
+   "week": 6
+  },
+  {
+   "time": "18:00",
+   "date": "2026-10-20",
+   "home": "Sets Pistols",
+   "away": "Hits Different",
+   "week": 7
+  },
+  {
+   "time": "19:15",
+   "date": "2026-10-20",
+   "home": "Smash Sisters",
+   "away": "Glamour Slammers",
+   "week": 7
+  },
+  {
+   "time": "20:30",
+   "date": "2026-10-20",
+   "home": "Snap Shots",
+   "away": "Kick Ace",
+   "week": 7
+  },
+  {
+   "time": "18:00",
+   "date": "2026-10-27",
+   "home": "Snap Shots",
+   "away": "Sets Pistols",
+   "week": 8
+  },
+  {
+   "time": "19:15",
+   "date": "2026-10-27",
+   "home": "Smash Sisters",
+   "away": "Court Jesters",
+   "week": 8
+  },
+  {
+   "time": "20:30",
+   "date": "2026-10-27",
+   "home": "Kick Ace",
+   "away": "Serve Me a Cocktail",
+   "week": 8
+  },
+  {
+   "time": "18:00",
+   "date": "2026-11-03",
+   "home": "Serve Me a Cocktail",
+   "away": "Court Jesters",
+   "week": 9
+  },
+  {
+   "time": "19:15",
+   "date": "2026-11-03",
+   "home": "Sets Pistols",
+   "away": "Kick Ace",
+   "week": 9
+  },
+  {
+   "time": "20:30",
+   "date": "2026-11-03",
+   "home": "Glamour Slammers",
+   "away": "Hits Different",
+   "week": 9
+  },
+  {
+   "time": "18:00",
+   "date": "2026-11-10",
+   "home": "Smash Sisters",
+   "away": "Snap Shots",
+   "week": 10
+  },
+  {
+   "time": "19:15",
+   "date": "2026-11-10",
+   "home": "Serve Me a Cocktail",
+   "away": "Hits Different",
+   "week": 10
+  },
+  {
+   "time": "20:30",
+   "date": "2026-11-10",
+   "home": "Court Jesters",
+   "away": "Glamour Slammers",
+   "week": 10
+  },
+  {
+   "time": "18:00",
+   "date": "2026-11-17",
+   "home": "Sets Pistols",
+   "away": "Kick Ace",
+   "round": "quarterfinal",
+   "week": 11
+  },
+  {
+   "time": "19:15",
+   "date": "2026-11-17",
+   "home": "Hits Different",
+   "away": "Glamour Slammers",
+   "round": "quarterfinal",
+   "week": 11
+  },
+  {
+   "time": "18:00",
+   "date": "2026-12-01",
+   "home": "Serve Me a Cocktail",
+   "away": "Smash Sisters",
+   "round": "quarterfinal",
+   "week": 12
+  },
+  {
+   "time": "19:15",
+   "date": "2026-12-01",
+   "home": "Court Jesters",
+   "away": "Snap Shots",
+   "round": "quarterfinal",
+   "week": 12
+  },
+  {
+   "time": "18:00",
+   "date": "2026-12-08",
+   "home": "Sets Pistols",
+   "away": "Snap Shots",
+   "round": "semifinal",
+   "week": 13
+  },
+  {
+   "time": "19:15",
+   "date": "2026-12-08",
+   "home": "Glamour Slammers",
+   "away": "Serve Me a Cocktail",
+   "round": "semifinal",
+   "week": 13
+  }
+ ],
+ "results": [
+  {
+   "week": 10,
+   "time": "19:15",
+   "line": 1,
+   "home": "Serve Me a Cocktail",
+   "away": "Hits Different",
+   "homePlayers": [
+    {
+     "written": "Dana Satterwhite",
+     "player": "Dana Satterwhite",
+     "sub": false
+    },
+    {
+     "written": "Julie Bouscaren",
+     "player": "Julie Bouscaren",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Meghan Zech",
+     "player": "Meghan Zech",
+     "sub": false
+    },
+    {
+     "written": "Elizabeth Baker",
+     "player": "Elizabeth Baker",
+     "sub": false
+    }
+   ],
+   "set1": [
+    1,
+    6
+   ],
+   "set2": [
+    6,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.25,
+    0.75
+   ]
+  },
+  {
+   "week": 10,
+   "time": "19:15",
+   "line": 2,
+   "home": "Serve Me a Cocktail",
+   "away": "Hits Different",
+   "homePlayers": [
+    {
+     "written": "Carrie James",
+     "player": "Carrie James",
+     "sub": false
+    },
+    {
+     "written": "Carey Parker Cronin",
+     "player": "Carey Parker Cronin",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Courtney Wiliams",
+     "player": "Courtney Williams",
+     "sub": false
+    },
+    {
+     "written": "Laura Wagner",
+     "player": "Laura Wagner",
+     "sub": false
+    }
+   ],
+   "set1": [
+    5,
+    7
+   ],
+   "set2": [
+    6,
+    1
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "week": 10,
+   "time": "19:15",
+   "line": 3,
+   "home": "Serve Me a Cocktail",
+   "away": "Hits Different",
+   "homePlayers": [
+    {
+     "written": "Helena Reguera",
+     "player": "Helena Reguera",
+     "sub": false
+    },
+    {
+     "written": "Debbie Batteiger",
+     "player": "Debbie Batteiger",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Caroline Wagner",
+     "player": "Caroline Wagner",
+     "sub": false
+    },
+    {
+     "written": "Abby Wagner",
+     "player": "Abby Wagner",
+     "sub": false
+    }
+   ],
+   "set1": [
+    5,
+    7
+   ],
+   "set2": [
+    5,
+    3
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "week": 10,
+   "time": "19:15",
+   "line": 4,
+   "home": "Serve Me a Cocktail",
+   "away": "Hits Different",
+   "homePlayers": [
+    {
+     "written": "Rasa Raisys",
+     "player": "Rasa Raisys",
+     "sub": false
+    },
+    {
+     "written": "Kirsten Dorse",
+     "player": "Kirsten Dorse",
+     "sub": true
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Amy Friedland",
+     "player": "Amy Friedland",
+     "sub": false
+    },
+    {
+     "written": "Dani Ackerley",
+     "player": "Dani Ackerley",
+     "sub": false
+    }
+   ],
+   "set1": [
+    1,
+    6
+   ],
+   "set2": [
+    4,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 10,
+   "time": "19:15",
+   "line": 5,
+   "home": "Serve Me a Cocktail",
+   "away": "Hits Different",
+   "homePlayers": [
+    {
+     "written": "Olivia Ludden",
+     "player": "Olivia Ludden",
+     "sub": false
+    },
+    {
+     "written": "Shaun Corry",
+     "player": "Shaun Corry",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Christy Denova",
+     "player": "Christy Denova",
+     "sub": false
+    },
+    {
+     "written": "Addie Lindsay",
+     "player": "Addie Lindsay",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    1
+   ],
+   "set2": [
+    6,
+    2
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 10,
+   "time": "19:15",
+   "line": 6,
+   "home": "Serve Me a Cocktail",
+   "away": "Hits Different",
+   "homePlayers": [
+    {
+     "written": "Julie Ngo",
+     "player": "Julie Ngo",
+     "sub": false
+    },
+    {
+     "written": "Candace Parker",
+     "player": "Candace Parker",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Chadan Davis",
+     "player": "Chadan Davis",
+     "sub": false
+    },
+    {
+     "written": "Cori Durrant",
+     "player": "Cori Durrant",
+     "sub": false
+    }
+   ],
+   "set1": [
+    3,
+    6
+   ],
+   "set2": [
+    0,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "19:15",
+   "line": 1,
+   "home": "Smash Sisters",
+   "away": "Serve Me a Cocktail",
+   "homePlayers": [
+    {
+     "written": "Kira Sorensen",
+     "player": "Kira Sorensen",
+     "sub": false
+    },
+    {
+     "written": "Tina Garcia",
+     "player": "Tina Garcia",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Dana Satterwhite",
+     "player": "Dana Satterwhite",
+     "sub": false
+    },
+    {
+     "written": "Christina Hagen",
+     "player": "Christina Hagen",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    3
+   ],
+   "set2": [
+    6,
+    3
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "19:15",
+   "line": 2,
+   "home": "Smash Sisters",
+   "away": "Serve Me a Cocktail",
+   "homePlayers": [],
+   "awayPlayers": [
+    {
+     "written": "Carrie James",
+     "player": "Carrie James",
+     "sub": false
+    },
+    {
+     "written": "Melissa Clarke",
+     "player": "Melissa Clark",
+     "sub": false
+    }
+   ],
+   "set1": [
+    5,
+    7
+   ],
+   "set2": [
+    1,
+    4
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "19:15",
+   "line": 3,
+   "home": "Smash Sisters",
+   "away": "Serve Me a Cocktail",
+   "homePlayers": [
+    {
+     "written": "Allison Harr",
+     "player": "Allison Harr",
+     "sub": false
+    },
+    {
+     "written": "Sallie Ragsdale",
+     "player": "Sallie Ragsdale",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Adrienne",
+     "player": "Adrienne Shanahan",
+     "sub": false
+    },
+    {
+     "written": "Annabelle",
+     "player": "Annabelle Burgett",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    4
+   ],
+   "set2": [
+    4,
+    4
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.75,
+    0.25
+   ]
+  },
+  {
+   "week": 2,
+   "time": "19:15",
+   "line": 4,
+   "home": "Smash Sisters",
+   "away": "Serve Me a Cocktail",
+   "homePlayers": [
+    {
+     "written": "Eda Topur",
+     "player": "Eda Topur",
+     "sub": false
+    },
+    {
+     "written": "Julie Syrdal",
+     "player": "Julie Syrdal",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Debbie Batteiger",
+     "player": "Debbie Batteiger",
+     "sub": false
+    },
+    {
+     "written": "Olivia Ludden",
+     "player": "Olivia Ludden",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    1
+   ],
+   "set2": [
+    4,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "week": 2,
+   "time": "19:15",
+   "line": 5,
+   "home": "Smash Sisters",
+   "away": "Serve Me a Cocktail",
+   "homePlayers": [
+    {
+     "written": "Michelle Mole",
+     "player": "Michelle Mole",
+     "sub": false
+    },
+    {
+     "written": "Nicole Hall",
+     "player": "Nicole Hall",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Kat Kueber",
+     "player": "Kat Kueber",
+     "sub": false
+    },
+    {
+     "written": "Shaun Corry",
+     "player": "Shaun Corry",
+     "sub": false
+    }
+   ],
+   "set1": [
+    1,
+    6
+   ],
+   "set2": [
+    2,
+    6
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "week": 2,
+   "time": "19:15",
+   "line": 6,
+   "home": "Smash Sisters",
+   "away": "Serve Me a Cocktail",
+   "homePlayers": [
+    {
+     "written": "Cameron Miller",
+     "player": "Cameron Miller",
+     "sub": false
+    },
+    {
+     "written": "Margaret Pearl",
+     "player": "Margaret Pearl",
+     "sub": false
+    }
+   ],
+   "awayPlayers": [
+    {
+     "written": "Candace Parker",
+     "player": "Candace Parker",
+     "sub": false
+    },
+    {
+     "written": "Alice Forman",
+     "player": "Alice Foreman",
+     "sub": false
+    }
+   ],
+   "set1": [
+    6,
+    1
+   ],
+   "set2": [
+    6,
+    3
+   ],
+   "tiebreak": null,
+   "writtenPoints": [
+    1.0,
+    0.0
+   ]
+  }
+ ],
+ "availability": [
+  {
+   "player": "Dana Satterwhite",
+   "week": 1,
+   "status": "no"
+  },
+  {
+   "player": "Dana Satterwhite",
+   "week": 2,
+   "status": "yes"
+  },
+  {
+   "player": "Dana Satterwhite",
+   "week": 4,
+   "status": "yes"
+  },
+  {
+   "player": "Dana Satterwhite",
+   "week": 5,
+   "status": "yes"
+  },
+  {
+   "player": "Dana Satterwhite",
+   "week": 8,
+   "status": "yes"
+  },
+  {
+   "player": "Dana Satterwhite",
+   "week": 9,
+   "status": "yes"
+  },
+  {
+   "player": "Dana Satterwhite",
+   "week": 10,
+   "status": "yes"
+  },
+  {
+   "player": "Dana Satterwhite",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Dana Satterwhite",
+   "week": 13,
+   "status": "yes"
+  },
+  {
+   "player": "Erica Dewater",
+   "week": 1,
+   "status": "yes"
+  },
+  {
+   "player": "Erica Dewater",
+   "week": 2,
+   "status": "no"
+  },
+  {
+   "player": "Erica Dewater",
+   "week": 4,
+   "status": "no"
+  },
+  {
+   "player": "Erica Dewater",
+   "week": 5,
+   "status": "yes"
+  },
+  {
+   "player": "Erica Dewater",
+   "week": 6,
+   "status": "yes"
+  },
+  {
+   "player": "Erica Dewater",
+   "week": 7,
+   "status": "no"
+  },
+  {
+   "player": "Erica Dewater",
+   "week": 8,
+   "status": "no"
+  },
+  {
+   "player": "Erica Dewater",
+   "week": 9,
+   "status": "yes"
+  },
+  {
+   "player": "Erica Dewater",
+   "week": 10,
+   "status": "no"
+  },
+  {
+   "player": "Erica Dewater",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Erica Dewater",
+   "week": 13,
+   "status": "no"
+  },
+  {
+   "player": "Christina Hagen",
+   "week": 1,
+   "status": "yes"
+  },
+  {
+   "player": "Christina Hagen",
+   "week": 2,
+   "status": "yes"
+  },
+  {
+   "player": "Christina Hagen",
+   "week": 3,
+   "status": "no"
+  },
+  {
+   "player": "Christina Hagen",
+   "week": 4,
+   "status": "no"
+  },
+  {
+   "player": "Christina Hagen",
+   "week": 5,
+   "status": "no"
+  },
+  {
+   "player": "Christina Hagen",
+   "week": 6,
+   "status": "yes"
+  },
+  {
+   "player": "Christina Hagen",
+   "week": 7,
+   "status": "no"
+  },
+  {
+   "player": "Christina Hagen",
+   "week": 8,
+   "status": "yes"
+  },
+  {
+   "player": "Christina Hagen",
+   "week": 9,
+   "status": "maybe"
+  },
+  {
+   "player": "Christina Hagen",
+   "week": 10,
+   "status": "no"
+  },
+  {
+   "player": "Christina Hagen",
+   "week": 12,
+   "status": "no"
+  },
+  {
+   "player": "Christina Hagen",
+   "week": 13,
+   "status": "yes"
+  },
+  {
+   "player": "Carrie James",
+   "week": 1,
+   "status": "yes"
+  },
+  {
+   "player": "Carrie James",
+   "week": 2,
+   "status": "yes"
+  },
+  {
+   "player": "Carrie James",
+   "week": 3,
+   "status": "yes"
+  },
+  {
+   "player": "Carrie James",
+   "week": 4,
+   "status": "yes"
+  },
+  {
+   "player": "Carrie James",
+   "week": 5,
+   "status": "yes"
+  },
+  {
+   "player": "Carrie James",
+   "week": 6,
+   "status": "yes"
+  },
+  {
+   "player": "Carrie James",
+   "week": 7,
+   "status": "no"
+  },
+  {
+   "player": "Carrie James",
+   "week": 8,
+   "status": "yes"
+  },
+  {
+   "player": "Carrie James",
+   "week": 9,
+   "status": "yes"
+  },
+  {
+   "player": "Carrie James",
+   "week": 10,
+   "status": "yes"
+  },
+  {
+   "player": "Carrie James",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Carrie James",
+   "week": 13,
+   "status": "yes"
+  },
+  {
+   "player": "Alexa McIntyre",
+   "week": 1,
+   "status": "yes"
+  },
+  {
+   "player": "Alexa McIntyre",
+   "week": 2,
+   "status": "no"
+  },
+  {
+   "player": "Alexa McIntyre",
+   "week": 4,
+   "status": "no"
+  },
+  {
+   "player": "Alexa McIntyre",
+   "week": 5,
+   "status": "no"
+  },
+  {
+   "player": "Alexa McIntyre",
+   "week": 6,
+   "status": "yes"
+  },
+  {
+   "player": "Alexa McIntyre",
+   "week": 8,
+   "status": "no"
+  },
+  {
+   "player": "Alexa McIntyre",
+   "week": 9,
+   "status": "no"
+  },
+  {
+   "player": "Alexa McIntyre",
+   "week": 10,
+   "status": "no"
+  },
+  {
+   "player": "Alexa McIntyre",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Alexa McIntyre",
+   "week": 13,
+   "status": "yes"
+  },
+  {
+   "player": "Melissa Clark",
+   "week": 1,
+   "status": "no"
+  },
+  {
+   "player": "Melissa Clark",
+   "week": 2,
+   "status": "yes"
+  },
+  {
+   "player": "Melissa Clark",
+   "week": 4,
+   "status": "yes"
+  },
+  {
+   "player": "Melissa Clark",
+   "week": 5,
+   "status": "yes"
+  },
+  {
+   "player": "Melissa Clark",
+   "week": 6,
+   "status": "yes"
+  },
+  {
+   "player": "Melissa Clark",
+   "week": 8,
+   "status": "no"
+  },
+  {
+   "player": "Melissa Clark",
+   "week": 9,
+   "status": "no"
+  },
+  {
+   "player": "Melissa Clark",
+   "week": 10,
+   "status": "no"
+  },
+  {
+   "player": "Melissa Clark",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Melissa Clark",
+   "week": 13,
+   "status": "yes"
+  },
+  {
+   "player": "Julie Bouscaren",
+   "week": 1,
+   "status": "no"
+  },
+  {
+   "player": "Julie Bouscaren",
+   "week": 2,
+   "status": "no"
+  },
+  {
+   "player": "Julie Bouscaren",
+   "week": 4,
+   "status": "yes"
+  },
+  {
+   "player": "Julie Bouscaren",
+   "week": 5,
+   "status": "yes"
+  },
+  {
+   "player": "Julie Bouscaren",
+   "week": 6,
+   "status": "yes"
+  },
+  {
+   "player": "Julie Bouscaren",
+   "week": 8,
+   "status": "maybe"
+  },
+  {
+   "player": "Julie Bouscaren",
+   "week": 9,
+   "status": "yes"
+  },
+  {
+   "player": "Julie Bouscaren",
+   "week": 10,
+   "status": "yes"
+  },
+  {
+   "player": "Julie Bouscaren",
+   "week": 12,
+   "status": "maybe"
+  },
+  {
+   "player": "Julie Bouscaren",
+   "week": 13,
+   "status": "yes"
+  },
+  {
+   "player": "Katie Frink",
+   "week": 1,
+   "status": "yes"
+  },
+  {
+   "player": "Katie Frink",
+   "week": 2,
+   "status": "no"
+  },
+  {
+   "player": "Katie Frink",
+   "week": 4,
+   "status": "no"
+  },
+  {
+   "player": "Katie Frink",
+   "week": 5,
+   "status": "no"
+  },
+  {
+   "player": "Katie Frink",
+   "week": 6,
+   "status": "no"
+  },
+  {
+   "player": "Katie Frink",
+   "week": 7,
+   "status": "no"
+  },
+  {
+   "player": "Katie Frink",
+   "week": 8,
+   "status": "yes"
+  },
+  {
+   "player": "Katie Frink",
+   "week": 9,
+   "status": "yes"
+  },
+  {
+   "player": "Katie Frink",
+   "week": 10,
+   "status": "no"
+  },
+  {
+   "player": "Katie Frink",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Katie Frink",
+   "week": 13,
+   "status": "yes"
+  },
+  {
+   "player": "Annabelle Burgett",
+   "week": 1,
+   "status": "yes"
+  },
+  {
+   "player": "Annabelle Burgett",
+   "week": 2,
+   "status": "yes"
+  },
+  {
+   "player": "Annabelle Burgett",
+   "week": 3,
+   "status": "yes"
+  },
+  {
+   "player": "Annabelle Burgett",
+   "week": 4,
+   "status": "yes"
+  },
+  {
+   "player": "Annabelle Burgett",
+   "week": 5,
+   "status": "no"
+  },
+  {
+   "player": "Annabelle Burgett",
+   "week": 6,
+   "status": "no"
+  },
+  {
+   "player": "Annabelle Burgett",
+   "week": 7,
+   "status": "yes"
+  },
+  {
+   "player": "Annabelle Burgett",
+   "week": 8,
+   "status": "yes"
+  },
+  {
+   "player": "Annabelle Burgett",
+   "week": 9,
+   "status": "no"
+  },
+  {
+   "player": "Annabelle Burgett",
+   "week": 10,
+   "status": "no"
+  },
+  {
+   "player": "Annabelle Burgett",
+   "week": 12,
+   "status": "no"
+  },
+  {
+   "player": "Annabelle Burgett",
+   "week": 13,
+   "status": "maybe"
+  },
+  {
+   "player": "Adrienne Shanahan",
+   "week": 1,
+   "status": "no"
+  },
+  {
+   "player": "Adrienne Shanahan",
+   "week": 2,
+   "status": "yes"
+  },
+  {
+   "player": "Adrienne Shanahan",
+   "week": 3,
+   "status": "yes"
+  },
+  {
+   "player": "Adrienne Shanahan",
+   "week": 4,
+   "status": "no"
+  },
+  {
+   "player": "Adrienne Shanahan",
+   "week": 5,
+   "status": "no"
+  },
+  {
+   "player": "Adrienne Shanahan",
+   "week": 6,
+   "status": "yes"
+  },
+  {
+   "player": "Adrienne Shanahan",
+   "week": 7,
+   "status": "no"
+  },
+  {
+   "player": "Adrienne Shanahan",
+   "week": 8,
+   "status": "no"
+  },
+  {
+   "player": "Adrienne Shanahan",
+   "week": 9,
+   "status": "no"
+  },
+  {
+   "player": "Adrienne Shanahan",
+   "week": 10,
+   "status": "no"
+  },
+  {
+   "player": "Adrienne Shanahan",
+   "week": 12,
+   "status": "no"
+  },
+  {
+   "player": "Adrienne Shanahan",
+   "week": 13,
+   "status": "no"
+  },
+  {
+   "player": "Helena Reguera",
+   "week": 1,
+   "status": "no"
+  },
+  {
+   "player": "Helena Reguera",
+   "week": 2,
+   "status": "no"
+  },
+  {
+   "player": "Helena Reguera",
+   "week": 3,
+   "status": "yes"
+  },
+  {
+   "player": "Helena Reguera",
+   "week": 4,
+   "status": "no"
+  },
+  {
+   "player": "Helena Reguera",
+   "week": 5,
+   "status": "yes"
+  },
+  {
+   "player": "Helena Reguera",
+   "week": 6,
+   "status": "yes"
+  },
+  {
+   "player": "Helena Reguera",
+   "week": 7,
+   "status": "no"
+  },
+  {
+   "player": "Helena Reguera",
+   "week": 8,
+   "status": "no"
+  },
+  {
+   "player": "Helena Reguera",
+   "week": 9,
+   "status": "yes"
+  },
+  {
+   "player": "Helena Reguera",
+   "week": 10,
+   "status": "yes"
+  },
+  {
+   "player": "Helena Reguera",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Helena Reguera",
+   "week": 13,
+   "status": "no"
+  },
+  {
+   "player": "Carey Parker Cronin",
+   "week": 1,
+   "status": "yes"
+  },
+  {
+   "player": "Carey Parker Cronin",
+   "week": 2,
+   "status": "no"
+  },
+  {
+   "player": "Carey Parker Cronin",
+   "week": 3,
+   "status": "no"
+  },
+  {
+   "player": "Carey Parker Cronin",
+   "week": 4,
+   "status": "no"
+  },
+  {
+   "player": "Carey Parker Cronin",
+   "week": 5,
+   "status": "yes"
+  },
+  {
+   "player": "Carey Parker Cronin",
+   "week": 6,
+   "status": "no"
+  },
+  {
+   "player": "Carey Parker Cronin",
+   "week": 7,
+   "status": "no"
+  },
+  {
+   "player": "Carey Parker Cronin",
+   "week": 8,
+   "status": "yes"
+  },
+  {
+   "player": "Carey Parker Cronin",
+   "week": 9,
+   "status": "no"
+  },
+  {
+   "player": "Carey Parker Cronin",
+   "week": 10,
+   "status": "yes"
+  },
+  {
+   "player": "Carey Parker Cronin",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Carey Parker Cronin",
+   "week": 13,
+   "status": "no"
+  },
+  {
+   "player": "Katy Ransom",
+   "week": 1,
+   "status": "no"
+  },
+  {
+   "player": "Katy Ransom",
+   "week": 2,
+   "status": "no"
+  },
+  {
+   "player": "Katy Ransom",
+   "week": 3,
+   "status": "no"
+  },
+  {
+   "player": "Katy Ransom",
+   "week": 4,
+   "status": "yes"
+  },
+  {
+   "player": "Katy Ransom",
+   "week": 5,
+   "status": "yes"
+  },
+  {
+   "player": "Katy Ransom",
+   "week": 6,
+   "status": "yes"
+  },
+  {
+   "player": "Katy Ransom",
+   "week": 7,
+   "status": "yes"
+  },
+  {
+   "player": "Katy Ransom",
+   "week": 8,
+   "status": "yes"
+  },
+  {
+   "player": "Katy Ransom",
+   "week": 9,
+   "status": "yes"
+  },
+  {
+   "player": "Katy Ransom",
+   "week": 10,
+   "status": "no"
+  },
+  {
+   "player": "Katy Ransom",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Katy Ransom",
+   "week": 13,
+   "status": "yes"
+  },
+  {
+   "player": "Debbie Batteiger",
+   "week": 1,
+   "status": "yes"
+  },
+  {
+   "player": "Debbie Batteiger",
+   "week": 2,
+   "status": "yes"
+  },
+  {
+   "player": "Debbie Batteiger",
+   "week": 3,
+   "status": "yes"
+  },
+  {
+   "player": "Debbie Batteiger",
+   "week": 4,
+   "status": "yes"
+  },
+  {
+   "player": "Debbie Batteiger",
+   "week": 5,
+   "status": "no"
+  },
+  {
+   "player": "Debbie Batteiger",
+   "week": 6,
+   "status": "yes"
+  },
+  {
+   "player": "Debbie Batteiger",
+   "week": 7,
+   "status": "yes"
+  },
+  {
+   "player": "Debbie Batteiger",
+   "week": 8,
+   "status": "no"
+  },
+  {
+   "player": "Debbie Batteiger",
+   "week": 9,
+   "status": "no"
+  },
+  {
+   "player": "Debbie Batteiger",
+   "week": 10,
+   "status": "yes"
+  },
+  {
+   "player": "Debbie Batteiger",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Debbie Batteiger",
+   "week": 13,
+   "status": "yes"
+  },
+  {
+   "player": "Candace Parker",
+   "week": 1,
+   "status": "no"
+  },
+  {
+   "player": "Candace Parker",
+   "week": 2,
+   "status": "yes"
+  },
+  {
+   "player": "Candace Parker",
+   "week": 3,
+   "status": "yes"
+  },
+  {
+   "player": "Candace Parker",
+   "week": 4,
+   "status": "no"
+  },
+  {
+   "player": "Candace Parker",
+   "week": 5,
+   "status": "yes"
+  },
+  {
+   "player": "Candace Parker",
+   "week": 6,
+   "status": "yes"
+  },
+  {
+   "player": "Candace Parker",
+   "week": 8,
+   "status": "no"
+  },
+  {
+   "player": "Candace Parker",
+   "week": 9,
+   "status": "yes"
+  },
+  {
+   "player": "Candace Parker",
+   "week": 10,
+   "status": "yes"
+  },
+  {
+   "player": "Candace Parker",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Candace Parker",
+   "week": 13,
+   "status": "no"
+  },
+  {
+   "player": "Shaun Corry",
+   "week": 1,
+   "status": "yes"
+  },
+  {
+   "player": "Shaun Corry",
+   "week": 2,
+   "status": "yes"
+  },
+  {
+   "player": "Shaun Corry",
+   "week": 3,
+   "status": "yes"
+  },
+  {
+   "player": "Shaun Corry",
+   "week": 4,
+   "status": "no"
+  },
+  {
+   "player": "Shaun Corry",
+   "week": 5,
+   "status": "no"
+  },
+  {
+   "player": "Shaun Corry",
+   "week": 6,
+   "status": "no"
+  },
+  {
+   "player": "Shaun Corry",
+   "week": 7,
+   "status": "yes"
+  },
+  {
+   "player": "Shaun Corry",
+   "week": 8,
+   "status": "yes"
+  },
+  {
+   "player": "Shaun Corry",
+   "week": 9,
+   "status": "no"
+  },
+  {
+   "player": "Shaun Corry",
+   "week": 10,
+   "status": "yes"
+  },
+  {
+   "player": "Shaun Corry",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Shaun Corry",
+   "week": 13,
+   "status": "no"
+  },
+  {
+   "player": "Alice Foreman",
+   "week": 1,
+   "status": "no"
+  },
+  {
+   "player": "Alice Foreman",
+   "week": 2,
+   "status": "yes"
+  },
+  {
+   "player": "Alice Foreman",
+   "week": 3,
+   "status": "yes"
+  },
+  {
+   "player": "Alice Foreman",
+   "week": 4,
+   "status": "yes"
+  },
+  {
+   "player": "Alice Foreman",
+   "week": 5,
+   "status": "no"
+  },
+  {
+   "player": "Alice Foreman",
+   "week": 6,
+   "status": "no"
+  },
+  {
+   "player": "Alice Foreman",
+   "week": 8,
+   "status": "no"
+  },
+  {
+   "player": "Alice Foreman",
+   "week": 9,
+   "status": "no"
+  },
+  {
+   "player": "Alice Foreman",
+   "week": 10,
+   "status": "no"
+  },
+  {
+   "player": "Alice Foreman",
+   "week": 12,
+   "status": "no"
+  },
+  {
+   "player": "Alice Foreman",
+   "week": 13,
+   "status": "no"
+  },
+  {
+   "player": "Julie Ngo",
+   "week": 1,
+   "status": "yes"
+  },
+  {
+   "player": "Julie Ngo",
+   "week": 2,
+   "status": "no"
+  },
+  {
+   "player": "Julie Ngo",
+   "week": 4,
+   "status": "yes"
+  },
+  {
+   "player": "Julie Ngo",
+   "week": 5,
+   "status": "no"
+  },
+  {
+   "player": "Julie Ngo",
+   "week": 6,
+   "status": "no"
+  },
+  {
+   "player": "Julie Ngo",
+   "week": 7,
+   "status": "no"
+  },
+  {
+   "player": "Julie Ngo",
+   "week": 8,
+   "status": "yes"
+  },
+  {
+   "player": "Julie Ngo",
+   "week": 9,
+   "status": "yes"
+  },
+  {
+   "player": "Julie Ngo",
+   "week": 10,
+   "status": "yes"
+  },
+  {
+   "player": "Julie Ngo",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Julie Ngo",
+   "week": 13,
+   "status": "yes"
+  },
+  {
+   "player": "Rasa Raisys",
+   "week": 1,
+   "status": "yes"
+  },
+  {
+   "player": "Rasa Raisys",
+   "week": 2,
+   "status": "yes"
+  },
+  {
+   "player": "Rasa Raisys",
+   "week": 4,
+   "status": "yes"
+  },
+  {
+   "player": "Rasa Raisys",
+   "week": 5,
+   "status": "no"
+  },
+  {
+   "player": "Rasa Raisys",
+   "week": 6,
+   "status": "no"
+  },
+  {
+   "player": "Rasa Raisys",
+   "week": 8,
+   "status": "yes"
+  },
+  {
+   "player": "Rasa Raisys",
+   "week": 9,
+   "status": "no"
+  },
+  {
+   "player": "Rasa Raisys",
+   "week": 10,
+   "status": "yes"
+  },
+  {
+   "player": "Rasa Raisys",
+   "week": 12,
+   "status": "no"
+  },
+  {
+   "player": "Rasa Raisys",
+   "week": 13,
+   "status": "no"
+  },
+  {
+   "player": "Olivia Ludden",
+   "week": 1,
+   "status": "no"
+  },
+  {
+   "player": "Olivia Ludden",
+   "week": 2,
+   "status": "yes"
+  },
+  {
+   "player": "Olivia Ludden",
+   "week": 3,
+   "status": "no"
+  },
+  {
+   "player": "Olivia Ludden",
+   "week": 4,
+   "status": "yes"
+  },
+  {
+   "player": "Olivia Ludden",
+   "week": 5,
+   "status": "yes"
+  },
+  {
+   "player": "Olivia Ludden",
+   "week": 6,
+   "status": "no"
+  },
+  {
+   "player": "Olivia Ludden",
+   "week": 7,
+   "status": "no"
+  },
+  {
+   "player": "Olivia Ludden",
+   "week": 8,
+   "status": "no"
+  },
+  {
+   "player": "Olivia Ludden",
+   "week": 9,
+   "status": "no"
+  },
+  {
+   "player": "Olivia Ludden",
+   "week": 10,
+   "status": "yes"
+  },
+  {
+   "player": "Olivia Ludden",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Olivia Ludden",
+   "week": 13,
+   "status": "yes"
+  },
+  {
+   "player": "Kat Kueber",
+   "week": 1,
+   "status": "no"
+  },
+  {
+   "player": "Kat Kueber",
+   "week": 2,
+   "status": "yes"
+  },
+  {
+   "player": "Kat Kueber",
+   "week": 3,
+   "status": "yes"
+  },
+  {
+   "player": "Kat Kueber",
+   "week": 4,
+   "status": "yes"
+  },
+  {
+   "player": "Kat Kueber",
+   "week": 5,
+   "status": "yes"
+  },
+  {
+   "player": "Kat Kueber",
+   "week": 6,
+   "status": "yes"
+  },
+  {
+   "player": "Kat Kueber",
+   "week": 7,
+   "status": "yes"
+  },
+  {
+   "player": "Kat Kueber",
+   "week": 8,
+   "status": "yes"
+  },
+  {
+   "player": "Kat Kueber",
+   "week": 9,
+   "status": "yes"
+  },
+  {
+   "player": "Kat Kueber",
+   "week": 10,
+   "status": "no"
+  },
+  {
+   "player": "Kat Kueber",
+   "week": 12,
+   "status": "yes"
+  },
+  {
+   "player": "Kat Kueber",
+   "week": 13,
+   "status": "yes"
+  },
+  {
+   "player": "#17",
+   "week": 1,
+   "status": "maybe"
+  },
+  {
+   "player": "#17",
+   "week": 2,
+   "status": "maybe"
+  },
+  {
+   "player": "#17",
+   "week": 3,
+   "status": "maybe"
+  },
+  {
+   "player": "#17",
+   "week": 4,
+   "status": "maybe"
+  },
+  {
+   "player": "#17",
+   "week": 5,
+   "status": "maybe"
+  },
+  {
+   "player": "#17",
+   "week": 6,
+   "status": "maybe"
+  },
+  {
+   "player": "#17",
+   "week": 8,
+   "status": "maybe"
+  },
+  {
+   "player": "#17",
+   "week": 9,
+   "status": "maybe"
+  },
+  {
+   "player": "#17",
+   "week": 10,
+   "status": "maybe"
+  },
+  {
+   "player": "#17",
+   "week": 12,
+   "status": "maybe"
+  },
+  {
+   "player": "#17",
+   "week": 13,
+   "status": "maybe"
+  },
+  {
+   "player": "#18",
+   "week": 1,
+   "status": "maybe"
+  },
+  {
+   "player": "#18",
+   "week": 2,
+   "status": "maybe"
+  },
+  {
+   "player": "#18",
+   "week": 3,
+   "status": "maybe"
+  },
+  {
+   "player": "#18",
+   "week": 4,
+   "status": "maybe"
+  },
+  {
+   "player": "#18",
+   "week": 5,
+   "status": "maybe"
+  },
+  {
+   "player": "#18",
+   "week": 6,
+   "status": "maybe"
+  },
+  {
+   "player": "#18",
+   "week": 7,
+   "status": "maybe"
+  },
+  {
+   "player": "#18",
+   "week": 8,
+   "status": "maybe"
+  },
+  {
+   "player": "#18",
+   "week": 9,
+   "status": "maybe"
+  },
+  {
+   "player": "#18",
+   "week": 10,
+   "status": "maybe"
+  },
+  {
+   "player": "#18",
+   "week": 12,
+   "status": "maybe"
+  },
+  {
+   "player": "#18",
+   "week": 13,
+   "status": "maybe"
+  },
+  {
+   "player": "#19",
+   "week": 1,
+   "status": "maybe"
+  },
+  {
+   "player": "#19",
+   "week": 2,
+   "status": "maybe"
+  },
+  {
+   "player": "#19",
+   "week": 3,
+   "status": "maybe"
+  },
+  {
+   "player": "#19",
+   "week": 4,
+   "status": "maybe"
+  },
+  {
+   "player": "#19",
+   "week": 5,
+   "status": "maybe"
+  },
+  {
+   "player": "#19",
+   "week": 6,
+   "status": "maybe"
+  },
+  {
+   "player": "#19",
+   "week": 7,
+   "status": "maybe"
+  },
+  {
+   "player": "#19",
+   "week": 8,
+   "status": "maybe"
+  },
+  {
+   "player": "#19",
+   "week": 9,
+   "status": "maybe"
+  },
+  {
+   "player": "#19",
+   "week": 10,
+   "status": "maybe"
+  },
+  {
+   "player": "#19",
+   "week": 12,
+   "status": "maybe"
+  },
+  {
+   "player": "#19",
+   "week": 13,
+   "status": "maybe"
+  },
+  {
+   "player": "#16",
+   "week": 1,
+   "status": "maybe"
+  },
+  {
+   "player": "#16",
+   "week": 2,
+   "status": "maybe"
+  },
+  {
+   "player": "#16",
+   "week": 3,
+   "status": "maybe"
+  },
+  {
+   "player": "#16",
+   "week": 4,
+   "status": "maybe"
+  },
+  {
+   "player": "#16",
+   "week": 5,
+   "status": "maybe"
+  },
+  {
+   "player": "#16",
+   "week": 6,
+   "status": "maybe"
+  },
+  {
+   "player": "#16",
+   "week": 8,
+   "status": "maybe"
+  },
+  {
+   "player": "#16",
+   "week": 9,
+   "status": "maybe"
+  },
+  {
+   "player": "#16",
+   "week": 10,
+   "status": "maybe"
+  },
+  {
+   "player": "#16",
+   "week": 12,
+   "status": "maybe"
+  },
+  {
+   "player": "#16",
+   "week": 13,
+   "status": "maybe"
+  },
+  {
+   "player": "#15",
+   "week": 1,
+   "status": "maybe"
+  },
+  {
+   "player": "#15",
+   "week": 2,
+   "status": "maybe"
+  },
+  {
+   "player": "#15",
+   "week": 3,
+   "status": "maybe"
+  },
+  {
+   "player": "#15",
+   "week": 4,
+   "status": "maybe"
+  },
+  {
+   "player": "#15",
+   "week": 5,
+   "status": "maybe"
+  },
+  {
+   "player": "#15",
+   "week": 6,
+   "status": "maybe"
+  },
+  {
+   "player": "#15",
+   "week": 7,
+   "status": "maybe"
+  },
+  {
+   "player": "#15",
+   "week": 8,
+   "status": "maybe"
+  },
+  {
+   "player": "#15",
+   "week": 9,
+   "status": "maybe"
+  },
+  {
+   "player": "#15",
+   "week": 10,
+   "status": "maybe"
+  },
+  {
+   "player": "#15",
+   "week": 12,
+   "status": "maybe"
+  },
+  {
+   "player": "#15",
+   "week": 13,
+   "status": "maybe"
+  },
+  {
+   "player": "#14",
+   "week": 1,
+   "status": "maybe"
+  },
+  {
+   "player": "#14",
+   "week": 2,
+   "status": "maybe"
+  },
+  {
+   "player": "#14",
+   "week": 3,
+   "status": "maybe"
+  },
+  {
+   "player": "#14",
+   "week": 4,
+   "status": "maybe"
+  },
+  {
+   "player": "#14",
+   "week": 5,
+   "status": "maybe"
+  },
+  {
+   "player": "#14",
+   "week": 6,
+   "status": "maybe"
+  },
+  {
+   "player": "#14",
+   "week": 7,
+   "status": "maybe"
+  },
+  {
+   "player": "#14",
+   "week": 8,
+   "status": "maybe"
+  },
+  {
+   "player": "#14",
+   "week": 9,
+   "status": "maybe"
+  },
+  {
+   "player": "#14",
+   "week": 10,
+   "status": "maybe"
+  },
+  {
+   "player": "#14",
+   "week": 12,
+   "status": "maybe"
+  },
+  {
+   "player": "#14",
+   "week": 13,
+   "status": "maybe"
+  }
+ ]
+}

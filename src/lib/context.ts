@@ -3,6 +3,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { desc, eq } from "drizzle-orm";
 import { db, schema as s } from "@/db";
+import { getCurrentUser } from "./auth";
 
 export const SEASON_COOKIE = "season";
 
@@ -12,7 +13,7 @@ export type SeasonContext = {
   all: { id: string; name: string; leagueName: string }[];
 };
 
-/** The league + season the member picked, defaulting to the newest season */
+/** The league + season the member picked; otherwise the newest season they play in, else the newest season */
 export const getSeasonContext = cache(async (): Promise<SeasonContext | null> => {
   const all = await db
     .select({ id: s.seasons.id, name: s.seasons.name, leagueName: s.leagues.name, startDate: s.seasons.startDate })
@@ -21,7 +22,17 @@ export const getSeasonContext = cache(async (): Promise<SeasonContext | null> =>
     .orderBy(desc(s.seasons.startDate));
   if (!all.length) return null;
   const picked = (await cookies()).get(SEASON_COOKIE)?.value;
-  const id = all.find((x) => x.id === picked)?.id ?? all[0].id;
+  let id = all.find((x) => x.id === picked)?.id;
+  if (!id) {
+    const user = await getCurrentUser();
+    if (user?.playerId) {
+      const mine = await db.select({ id: s.teams.seasonId }).from(s.rosterEntries)
+        .innerJoin(s.teams, eq(s.teams.id, s.rosterEntries.teamId))
+        .where(eq(s.rosterEntries.playerId, user.playerId));
+      id = all.find((x) => mine.some((m) => m.id === x.id))?.id;
+    }
+  }
+  id ??= all[0].id;
   const [season] = await db.select().from(s.seasons).where(eq(s.seasons.id, id));
   const [league] = await db.select().from(s.leagues).where(eq(s.leagues.id, season.leagueId));
   return { season, league, all: all.map(({ id, name, leagueName }) => ({ id, name, leagueName })) };

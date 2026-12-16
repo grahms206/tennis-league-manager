@@ -18,7 +18,7 @@ export default async function StandingsPage() {
   const schedule = canBracket ? await getSchedule(ctx.season.id) : [];
   return (
     <div className="space-y-6">
-      <div><p className="muted">{ctx.league.name} · {ctx.season.name}</p><h1>Standings</h1></div>
+      <div><p className="muted">{ctx.league.name}, {ctx.season.name}</p><h1>Standings</h1></div>
       <div className="card overflow-x-auto">
         <table className="tbl">
           <thead>
@@ -58,7 +58,7 @@ export default async function StandingsPage() {
       {canBracket && (
         <section className="card-panel space-y-3">
           <h2>Playoff picture</h2>
-          <p className="muted">If the season ended today. Every team qualifies, seeded by these standings. First-round dates follow the last regular-season Monday (three matches a night, so a round of four runs over two Mondays); later rounds are TBD.</p>
+          <p className="muted">If the season ended today. Every team qualifies, seeded by these standings. First-round dates follow the last regular-season {ctx.league.matchNight} (three matches a night, so a round of four runs over two {ctx.league.matchNight}s); later rounds are TBD.</p>
           <PlayoffBracket teams={rows} schedule={schedule} />
           <p className="muted">Shown as a fixed bracket: the 1/8 and 4/5 winners meet in one semifinal, the 2/7 and 3/6 winners in the other. Whether semifinals re-seed instead is still to be confirmed with the league.</p>
         </section>
