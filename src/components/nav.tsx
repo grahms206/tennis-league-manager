@@ -24,7 +24,7 @@ export async function Nav() {
             <circle cx="12" cy="12" r="11" fill="#e3f03c" />
             <path d="M3.5 6.5c4 2.5 4 8.5 0 11M20.5 6.5c-4 2.5-4 8.5 0 11" fill="none" stroke="white" strokeWidth="1.6" />
           </svg>
-          <span className="font-display text-2xl font-bold tracking-tight">STC Leagues</span>
+          <span className="font-display text-2xl font-bold tracking-tight">STC Men&apos;s &amp; Women&apos;s Nights</span>
         </Link>
         {user && (
           <NavLinks links={links} />
