@@ -18,7 +18,7 @@ export default async function StandingsPage() {
   const schedule = canBracket ? await getSchedule(ctx.season.id) : [];
   return (
     <div className="space-y-6">
-      <div><p className="muted">{ctx.league.name} · {ctx.season.name}</p><h1>Standings</h1></div>
+      <div><p className="muted">{ctx.league.name}, {ctx.season.name}</p><h1>Standings</h1></div>
       <div className="card overflow-x-auto">
         <table className="tbl">
           <thead>

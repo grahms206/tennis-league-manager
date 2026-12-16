@@ -35,7 +35,7 @@ export default async function LineupPage({ searchParams }: { searchParams: Promi
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div><p className="muted">{ctx.league.name} · {ctx.season.name}</p><h1>Lineup</h1></div>
+        <div><p className="muted">{ctx.league.name}, {ctx.season.name}</p><h1>Lineup</h1></div>
         {admin && (
           <form className="flex gap-2">
             <select name="team" defaultValue={teamParam ?? shown[0]?.id ?? ""} className="input">

@@ -16,7 +16,7 @@ export default async function AvailabilityPage() {
   const header = (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <p className="muted">{ctx.league.name} · {ctx.season.name}</p>
+        <p className="muted">{ctx.league.name}, {ctx.season.name}</p>
         <h1>Schedule &amp; Availability</h1>
       </div>
       <Link href="/schedule" className="btn-outline">League Schedule</Link>
