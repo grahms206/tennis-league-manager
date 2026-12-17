@@ -23,10 +23,10 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
     .select({ teamId: s.rosterEntries.teamId, playerId: s.rosterEntries.playerId })
     .from(s.rosterEntries)
     .where(inArray(s.rosterEntries.teamId, [d.match.homeTeamId, d.match.awayTeamId]));
-  const everyone = await db.select({ id: s.players.id, name: s.players.fullName, ntrp: s.players.ntrp }).from(s.players).orderBy(asc(s.players.fullName));
+  const everyone = await db.select({ id: s.players.id, name: s.players.fullName, ntrp: s.players.ntrp }).from(s.players)
+    .where(eq(s.players.leagueId, d.league.id)).orderBy(asc(s.players.fullName));
   const teamOf = new Map(roster.map((r) => [r.playerId, r.teamId === d.match.homeTeamId ? "home" : "away"] as const));
   const players: PlayerOption[] = everyone.map((p) => ({ id: p.id, name: p.name, ntrp: p.ntrp, team: teamOf.get(p.id) ?? null }));
-  void eq;
 
   return (
     <div className="space-y-4">

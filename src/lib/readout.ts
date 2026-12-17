@@ -1,4 +1,5 @@
-import { inArray } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
+import { leagueIdOfSeason } from "./league-of";
 import { db, schema as s } from "@/db";
 import { matchName, type Candidate } from "./names";
 import { emptyDraft, type DraftResult, type DraftPlayer } from "./draft";
@@ -12,7 +13,8 @@ export async function candidatesFor(match: MatchRow) {
     .select({ teamId: s.rosterEntries.teamId, playerId: s.rosterEntries.playerId })
     .from(s.rosterEntries)
     .where(inArray(s.rosterEntries.teamId, [match.homeTeamId, match.awayTeamId]));
-  const players = await db.select({ id: s.players.id, fullName: s.players.fullName }).from(s.players);
+  const players = await db.select({ id: s.players.id, fullName: s.players.fullName }).from(s.players)
+    .where(eq(s.players.leagueId, await leagueIdOfSeason(match.seasonId)));
   const aliases = await db.select().from(s.playerAliases);
   const aliasMap = new Map<string, string[]>();
   for (const a of aliases) aliasMap.set(a.playerId, [...(aliasMap.get(a.playerId) ?? []), a.alias]);

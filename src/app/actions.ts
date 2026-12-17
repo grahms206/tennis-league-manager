@@ -7,6 +7,7 @@ import { and, eq, ilike, or } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { DEV_USER_COOKIE, getCurrentUser, isCaptainOf, isLeagueAdmin, requireMember } from "@/lib/auth";
 import { SEASON_COOKIE } from "@/lib/context";
+import { leagueIdOfTeam } from "@/lib/league-of";
 import { devLoginEnabled, siteUrl, supabaseEnabled } from "@/lib/supabase/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { draftResultSchema, type DraftResult } from "@/lib/draft";
@@ -197,11 +198,13 @@ export async function addRosterPlayer(teamId: string, form: FormData) {
   let playerId = existing;
   if (!playerId) {
     if (!name) return;
-    // Reuse a player with the same name (case-insensitive) rather than creating a duplicate
-    const [same] = await db.select().from(s.players).where(ilike(s.players.fullName, name.replace(/[%_]/g, "")));
+    // Reuse a player in this league with the same name (case-insensitive) rather than creating a duplicate
+    const leagueId = await leagueIdOfTeam(teamId);
+    const [same] = await db.select().from(s.players)
+      .where(and(eq(s.players.leagueId, leagueId), ilike(s.players.fullName, name.replace(/[%_]/g, ""))));
     if (same) playerId = same.id;
     else {
-      const [p] = await db.insert(s.players).values({ fullName: name, ntrp: rating }).returning();
+      const [p] = await db.insert(s.players).values({ leagueId, fullName: name, ntrp: rating }).returning();
       playerId = p.id;
     }
   }

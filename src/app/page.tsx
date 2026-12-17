@@ -3,7 +3,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { requireMember, captainTeamIds } from "@/lib/auth";
 import { getSeasonContext } from "@/lib/context";
-import { getSchedule, getStandings } from "@/lib/queries";
+import { getSchedule, getStandings, teamCols } from "@/lib/queries";
 import { featuredWeek } from "@/lib/weeks";
 import { fmtDate, fmtPts, fmtTime } from "@/lib/format";
 import { Empty, Score, StatusChip } from "@/components/bits";
@@ -61,7 +61,7 @@ export default async function ThisWeek() {
             <h3>Can you play {fmtDate(m.matchDate, { weekday: "long", month: "short", day: "numeric" })}?</h3>
             <Link href="/availability" className="text-sm">{open > 0 ? `${open} match${open === 1 ? "" : "es"} to answer` : "All answered"} · whole season</Link>
           </div>
-          <p className="text-sm text-soft">{team.name} {m.homeTeamId === team.id ? `v ${m.awayName}` : `@ ${m.homeName}`} · {fmtTime(m.startTime)}</p>
+          <p className="text-sm text-soft">{team.label} {m.homeTeamId === team.id ? `v ${m.awayName}` : `@ ${m.homeName}`} · {fmtTime(m.startTime)}</p>
           <div className="max-w-sm"><AvailabilityPicker entryId={entryId} week={m.week} value={value} label={`Can you play week ${m.week}?`} /></div>
         </section>
       ))}
@@ -143,8 +143,8 @@ async function ByeNote({ rows, week }: { rows: { week: number; homeTeamId: strin
   const playing = new Set(rows.filter((r) => r.week === week).flatMap((r) => [r.homeTeamId, r.awayTeamId]));
   const all = new Map<string, string>();
   const ctx = await getSeasonContext();
-  const teams = await db.select().from(s.teams).where(eq(s.teams.seasonId, ctx!.season.id));
-  for (const t of teams) all.set(t.id, t.name);
+  const teams = await db.select(teamCols()).from(s.teams).where(eq(s.teams.seasonId, ctx!.season.id));
+  for (const t of teams) all.set(t.id, t.label);
   const byes = [...all.entries()].filter(([id]) => !playing.has(id)).map(([, n]) => n);
   if (!byes.length) return null;
   return <p className="muted">Bye this week: {byes.join(", ")}</p>;

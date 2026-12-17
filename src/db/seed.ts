@@ -70,12 +70,12 @@ async function loadSeason(file: string, dev: boolean) {
       teamId.set(t.name, row.id);
     }
 
-    // Players are club-wide: reuse one with the same name from another league
+    // Each league has its own players: reuse one with the same name only within this league
     const playerId = new Map<string, string>();
     const rosterId = new Map<string, string>();
     for (const p of data.players) {
-      let [row] = await tx.select().from(s.players).where(eq(s.players.fullName, p.name));
-      if (!row) [row] = await tx.insert(s.players).values({ fullName: p.name, ntrp: p.ntrp }).returning();
+      let [row] = await tx.select().from(s.players).where(and(eq(s.players.leagueId, league.id), eq(s.players.fullName, p.name)));
+      if (!row) [row] = await tx.insert(s.players).values({ leagueId: league.id, fullName: p.name, ntrp: p.ntrp }).returning();
       playerId.set(p.name, row.id);
       if (p.team) {
         const t = typeof p.team === "number" ? data.teams.find((x) => x.number === p.team)! : data.teams.find((x) => x.name === p.team)!;

@@ -26,7 +26,7 @@ export default async function AvailabilityPage() {
     return (
       <div className="space-y-3">
         {header}
-        <p className="card-panel">Your sign-in isn&apos;t linked to a player yet, so there&apos;s no team schedule to show yet (League Schedule above has every match). Ask your captain to invite you from their team page. A league admin can also link you under Admin, People and roles: enter your email, pick your name under &ldquo;Is this player&rdquo;, and add.</p>
+        <p className="card-panel">Your sign-in isn&apos;t linked to a player yet, so there&apos;s no team schedule to show yet (League Schedule above has every match). Ask your captain to invite you from their team page. A league admin can also link you under Admin, People &amp; roles: enter your email, pick your name under &ldquo;Is this player&rdquo;, and add.</p>
       </div>
     );
   }
@@ -43,7 +43,7 @@ export default async function AvailabilityPage() {
         return (
           <div key={team.id} className="space-y-8">
             <section className="card space-y-3">
-              <h2>My availability · {team.name}</h2>
+              <h2>My availability · {team.label}</h2>
               {upcoming.length
                 ? <MyAvailabilityGrid entryId={entryId} matches={gridMatches(upcoming, team.id)} initial={byWeek} />
                 : <p className="muted">No upcoming matches on the schedule.</p>}
@@ -63,7 +63,7 @@ export default async function AvailabilityPage() {
             </section>
             {teamGrid && (
               <section className="card space-y-3">
-                <h2>Team availability · {team.name}</h2>
+                <h2>Team availability · {team.label}</h2>
                 <TeamAvailabilityGrid teamId={team.id} matches={gridMatches(upcoming, team.id)} players={teamGrid.players} answer={teamGrid.answer} editable={captain} />
               </section>
             )}

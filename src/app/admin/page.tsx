@@ -5,6 +5,7 @@ import { getSchedule } from "@/lib/queries";
 import { fmtDate, fmtTime } from "@/lib/format";
 import { Score, StatusChip } from "@/components/bits";
 import { redirect } from "next/navigation";
+import { AdminNav } from "@/components/admin-nav";
 
 export const metadata = { title: "Admin" };
 
@@ -20,11 +21,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div><p className="muted">League admin · {ctx.league.name}, {ctx.season.name}</p><h1>Results desk</h1></div>
-        <div className="flex flex-wrap gap-2">
-          <Link className="btn-outline" href="/admin/season">Season setup</Link>
-          <Link className="btn-outline" href="/admin/people">People and roles</Link>
-          <a className="btn" href={`/api/export/lines?season=${ctx.season.id}&forfeits=1`}>Export season CSV</a>
-        </div>
+        <AdminNav current="/admin" seasonId={ctx.season.id} />
       </div>
       <div className="flex flex-wrap gap-2 text-sm">
         <Link href="/admin" className={!status ? "chip-green" : "chip"}>All ({all.length})</Link>

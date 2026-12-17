@@ -27,7 +27,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
         <h1>{d.player.fullName}</h1>
         <p className="muted">
           {d.player.ntrp ? `${d.player.ntrp.toFixed(1)} NTRP` : "No rating"}
-          {current && <> · <Link href={`/teams/${current.team.id}`}>{current.team.name}</Link> ({current.season.name})</>}
+          {current && <> · <Link href={`/teams/${current.team.id}`}>{current.team.label}</Link> ({current.season.name})</>}
         </p>
       </div>
       {played.length === 0 ? <p className="card-panel muted">No confirmed results yet.</p> : (
@@ -82,7 +82,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                   <td>{f.team_name}{f.is_sub && <span className="text-xs text-soft"> (sub)</span>}</td>
                   <td>{f.line_no}</td><td>{f.court}</td>
                   <td>{f.partner_name}</td>
-                  <td className="text-soft">{f.opp1_name} / {f.opp2_name} <span className="text-xs">({f.opponent_team_name})</span></td>
+                  <td className="text-soft">{f.opp1_name} / {f.opp2_name} <span className="text-xs">· {f.opponent_team_name}</span></td>
                   <td>{f.forfeit ? "Forfeit" : f.result === "W" ? "Won" : f.result === "L" ? "Lost" : "Split"}</td>
                   <td className="n">{fmtPts(Number(f.points_for))}</td>
                   <td className="n">{f.games_won}–{f.games_lost}</td>

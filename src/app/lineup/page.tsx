@@ -3,7 +3,7 @@ import { asc, eq } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { captainTeamIds, isCaptainOf, isLeagueAdmin, requireMember } from "@/lib/auth";
 import { getSeasonContext } from "@/lib/context";
-import { getSchedule } from "@/lib/queries";
+import { getSchedule, teamCols } from "@/lib/queries";
 import { getLineup, nextMatchFor } from "@/lib/lineup";
 import { fmtDate, fmtTime } from "@/lib/format";
 import { Empty } from "@/components/bits";
@@ -16,7 +16,7 @@ export default async function LineupPage({ searchParams }: { searchParams: Promi
   const ctx = await getSeasonContext();
   if (!ctx) return <Empty>No season yet.</Empty>;
   const admin = isLeagueAdmin(user, ctx.league.id);
-  const seasonTeams = await db.select().from(s.teams).where(eq(s.teams.seasonId, ctx.season.id)).orderBy(asc(s.teams.name));
+  const seasonTeams = await db.select(teamCols()).from(s.teams).where(eq(s.teams.seasonId, ctx.season.id)).orderBy(asc(s.teams.name));
   const playerTeamIds = user.playerId
     ? (await db.select({ teamId: s.rosterEntries.teamId }).from(s.rosterEntries).where(eq(s.rosterEntries.playerId, user.playerId))).map((r) => r.teamId)
     : [];
@@ -39,7 +39,7 @@ export default async function LineupPage({ searchParams }: { searchParams: Promi
         {admin && (
           <form className="flex gap-2">
             <select name="team" defaultValue={teamParam ?? shown[0]?.id ?? ""} className="input">
-              {seasonTeams.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+              {seasonTeams.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
             </select>
             <button className="btn-outline">Show</button>
           </form>
@@ -52,7 +52,7 @@ export default async function LineupPage({ searchParams }: { searchParams: Promi
         return (
           <section key={team.id} className="card space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2>{team.name}</h2>
+              <h2>{team.label}</h2>
               {match && (
                 <p className="text-sm text-soft">
                   Week {match.week} · {match.homeTeamId === team.id ? `v ${match.awayName}` : `@ ${match.homeName}`} · {fmtDate(match.matchDate)} · {fmtTime(match.startTime)}

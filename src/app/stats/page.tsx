@@ -3,9 +3,10 @@ import { asc, desc, eq } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { requireMember } from "@/lib/auth";
 import { getSeasonContext } from "@/lib/context";
-import { getFacts, groupBy, summarize, type FactFilters, type FactRow } from "@/lib/queries";
+import { getFacts, groupBy, summarize, type FactFilters, type FactRow, teamCols } from "@/lib/queries";
 import { fmtDate, fmtPts, signed } from "@/lib/format";
 import { Stat } from "@/components/bits";
+import { leagueIdOfSeason } from "@/lib/league-of";
 
 export const metadata = { title: "Stats explorer" };
 
@@ -36,8 +37,11 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
   const seasons = await db.select({ id: s.seasons.id, name: s.seasons.name, league: s.leagues.name }).from(s.seasons)
     .innerJoin(s.leagues, eq(s.leagues.id, s.seasons.leagueId)).orderBy(desc(s.seasons.startDate));
   const seasonId = sp.season === "all" ? undefined : sp.season ?? ctx?.season.id;
-  const teams = seasonId ? await db.select().from(s.teams).where(eq(s.teams.seasonId, seasonId)).orderBy(asc(s.teams.name)) : [];
-  const players = await db.select({ id: s.players.id, name: s.players.fullName }).from(s.players).orderBy(asc(s.players.fullName));
+  const teams = seasonId ? await db.select(teamCols()).from(s.teams).where(eq(s.teams.seasonId, seasonId)).orderBy(asc(s.teams.name)) : [];
+  // Player pickers list the chosen season's league (or the current league for "All seasons")
+  const leagueId = seasonId ? await leagueIdOfSeason(seasonId) : ctx?.league.id;
+  const players = await db.select({ id: s.players.id, name: s.players.fullName }).from(s.players)
+    .where(leagueId ? eq(s.players.leagueId, leagueId) : undefined).orderBy(asc(s.players.fullName));
 
   const f: FactFilters = {
     seasonId, teamId: sp.team || undefined, playerId: sp.player || undefined, partnerId: sp.partner || undefined,
@@ -95,7 +99,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
             {seasons.map((x) => <option key={x.id} value={x.id}>{x.league} · {x.name}</option>)}
           </select>
         </label>
-        {sel("team", "Team", teams.map((t) => ({ v: t.id, l: t.name })))}
+        {sel("team", "Team", teams.map((t) => ({ v: t.id, l: t.label })))}
         {sel("player", "Player", playerOpts)}
         {sel("partner", "Partner", playerOpts)}
         {sel("opponent", "Opponent", playerOpts)}

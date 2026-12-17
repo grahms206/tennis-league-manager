@@ -62,15 +62,17 @@ export const teams = pgTable("teams", {
 }, (t) => [uniqueIndex().on(t.seasonId, t.name)]);
 
 /* People */
+/** A player belongs to one league: Men's Night and Women's Night keep separate player lists */
 export const players = pgTable("players", {
   id: uuid().primaryKey().defaultRandom(),
+  leagueId: uuid().notNull().references(() => leagues.id),
   fullName: text().notNull(),
   email: text(),
   phone: text(),
   /** Current USTA NTRP rating */
   ntrp: numeric({ precision: 2, scale: 1, mode: "number" }),
   createdAt: now(),
-}, (t) => [index().on(t.fullName)]);
+}, (t) => [index().on(t.fullName), index().on(t.leagueId, t.fullName)]);
 
 /** Other spellings seen on cards and sheets ("J. Barnes", "Marquez") */
 export const playerAliases = pgTable("player_aliases", {

@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, ilike, inArray, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, getTableColumns, ilike, inArray, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { db, schema as s } from "@/db";
 import { computeStandings, type MatchResult } from "./standings";
@@ -21,8 +21,8 @@ export async function getSchedule(seasonId: string, opts: { teamId?: string; wee
     .select({
       id: s.teamMatches.id, week: s.teamMatches.week, round: s.teamMatches.round,
       matchDate: s.teamMatches.matchDate, startTime: s.teamMatches.startTime, status: s.teamMatches.status,
-      homeTeamId: s.teamMatches.homeTeamId, homeName: home.name,
-      awayTeamId: s.teamMatches.awayTeamId, awayName: away.name,
+      homeTeamId: s.teamMatches.homeTeamId, homeName: teamLabel(home.id),
+      awayTeamId: s.teamMatches.awayTeamId, awayName: teamLabel(away.id),
       homePoints: sql<string | null>`(select sum(home_points) from lines where team_match_id = ${s.teamMatches.id})`,
       awayPoints: sql<string | null>`(select sum(away_points) from lines where team_match_id = ${s.teamMatches.id})`,
     })
@@ -38,8 +38,22 @@ export async function getSchedule(seasonId: string, opts: { teamId?: string; wee
   }));
 }
 
+/** Team name plus captains' last names, e.g. "Overserved (Andrews/Hall)" (see the team_label SQL function). */
+export const teamLabel = (id: unknown) => sql<string>`team_label(${id})`;
+
+/** Team columns plus `label`, for selects that list teams. */
+export const teamCols = () => ({ ...getTableColumns(s.teams), label: teamLabel(s.teams.id) });
+
+/** Labels for many teams at once, keyed by team id. */
+export async function teamLabels(ids: string[]): Promise<Map<string, string>> {
+  const uniq = [...new Set(ids.filter(Boolean))];
+  if (!uniq.length) return new Map();
+  const rows = await db.select({ id: s.teams.id, label: teamLabel(s.teams.id) }).from(s.teams).where(inArray(s.teams.id, uniq));
+  return new Map(rows.map((r) => [r.id, r.label]));
+}
+
 export async function getTeams(seasonId: string) {
-  return db.select().from(s.teams).where(eq(s.teams.seasonId, seasonId)).orderBy(asc(s.teams.number), asc(s.teams.name));
+  return db.select({ ...getTableColumns(s.teams), label: teamLabel(s.teams.id) }).from(s.teams).where(eq(s.teams.seasonId, seasonId)).orderBy(asc(s.teams.number), asc(s.teams.name));
 }
 
 export async function getStandings(seasonId: string) {
@@ -66,13 +80,13 @@ export async function getStandings(seasonId: string) {
     });
   }
   const rows = computeStandings(teams.map((t) => t.id), [...byMatch.values()]);
-  const name = new Map(teams.map((t) => [t.id, t.name]));
+  const name = new Map(teams.map((t) => [t.id, t.label]));
   return rows.map((r) => ({ ...r, teamName: name.get(r.teamId)! }));
 }
 
 export async function getMatchDetail(matchId: string) {
   const [m] = await db
-    .select({ match: s.teamMatches, homeName: home.name, awayName: away.name, season: s.seasons, league: s.leagues })
+    .select({ match: s.teamMatches, homeName: teamLabel(home.id), awayName: teamLabel(away.id), season: s.seasons, league: s.leagues })
     .from(s.teamMatches)
     .innerJoin(home, eq(home.id, s.teamMatches.homeTeamId))
     .innerJoin(away, eq(away.id, s.teamMatches.awayTeamId))
@@ -107,7 +121,7 @@ export async function getMatchDetail(matchId: string) {
 }
 
 export async function getTeamDetail(teamId: string) {
-  const [team] = await db.select().from(s.teams).where(eq(s.teams.id, teamId));
+  const [team] = await db.select({ ...getTableColumns(s.teams), label: teamLabel(s.teams.id) }).from(s.teams).where(eq(s.teams.id, teamId));
   if (!team) return null;
   const roster = await db
     .select({ entry: s.rosterEntries, player: s.players })
@@ -129,13 +143,13 @@ export type PlayerSort = "name" | "team" | "ntrp" | "courts";
  */
 export async function searchPlayers(
   q: string,
-  opts: { seasonId?: string; teamId?: string; sort?: PlayerSort; dir?: "asc" | "desc"; limit?: number } = {},
+  opts: { leagueId?: string; seasonId?: string; teamId?: string; sort?: PlayerSort; dir?: "asc" | "desc"; limit?: number } = {},
 ) {
-  const { seasonId, teamId, sort = "name", dir = "asc", limit = 200 } = opts;
+  const { leagueId, seasonId, teamId, sort = "name", dir = "asc", limit = 200 } = opts;
   // Fully qualified: a one-table select leaves columns unqualified, which is ambiguous inside the subqueries
   const pid = sql`"players"."id"`;
   const seasonTeam = (col: "id" | "name") => seasonId
-    ? sql`(select t.${sql.raw(col)} from roster_entries re join teams t on t.id = re.team_id
+    ? sql`(select ${sql.raw(col === "name" ? "team_label(t.id)" : "t.id")} from roster_entries re join teams t on t.id = re.team_id
           where re.player_id = ${pid} and t.season_id = ${seasonId}
           order by (re.kind = 'regular') desc, t.name limit 1)`
     : sql`null`;
@@ -152,6 +166,7 @@ export async function searchPlayers(
   const teamName = sql<string | null>`${seasonTeam("name")}`;
 
   const conds = [];
+  if (leagueId) conds.push(eq(s.players.leagueId, leagueId));
   if (q) conds.push(ilike(s.players.fullName, `%${q}%`));
   if (teamId) conds.push(sql`exists (select 1 from roster_entries re where re.player_id = ${pid} and re.team_id = ${teamId})`);
 
@@ -177,7 +192,7 @@ export async function searchPlayers(
 export type FactRow = {
   line_id: string; team_match_id: string; season_name: string; league_name: string; week: number; round: string;
   match_date: string; line_no: number; court: number | null; player_id: string; player_name: string;
-  is_sub: boolean; team_name: string; partner_id: string | null; partner_name: string | null;
+  is_sub: boolean; team_id: string; opponent_team_id: string; team_name: string; partner_id: string | null; partner_name: string | null;
   opp1_name: string | null; opp2_name: string | null; opponent_team_name: string;
   points_for: string; points_against: string; sets_won: number; sets_lost: number;
   games_won: number; games_lost: number; result: "W" | "L" | "T"; forfeit: boolean; side: string;
@@ -202,7 +217,8 @@ export async function getFacts(f: FactFilters, limit = 5000): Promise<FactRow[]>
   const rows = await db.execute<FactRow>(sql`
     select * from line_facts where ${sql.join(conds, sql` and `)}
     order by match_date desc, line_no, player_name limit ${limit}`);
-  return [...rows];
+  const labels = await teamLabels(rows.flatMap((r) => [r.team_id, r.opponent_team_id]));
+  return rows.map((r) => ({ ...r, team_name: labels.get(r.team_id) ?? r.team_name, opponent_team_name: labels.get(r.opponent_team_id) ?? r.opponent_team_name }));
 }
 
 export function summarize(rows: FactRow[]) {
@@ -232,7 +248,7 @@ export async function getPlayer(id: string) {
   const [p] = await db.select().from(s.players).where(eq(s.players.id, id));
   if (!p) return null;
   const teams = await db
-    .select({ team: s.teams, season: s.seasons, entry: s.rosterEntries })
+    .select({ team: { ...getTableColumns(s.teams), label: teamLabel(s.teams.id) }, season: s.seasons, entry: s.rosterEntries })
     .from(s.rosterEntries)
     .innerJoin(s.teams, eq(s.teams.id, s.rosterEntries.teamId))
     .innerJoin(s.seasons, eq(s.seasons.id, s.teams.seasonId))

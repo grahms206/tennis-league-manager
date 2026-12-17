@@ -15,7 +15,7 @@ export default async function TeamPage({ params }: { params: Promise<{ id: strin
   return (
     <div className="space-y-6">
       <div>
-        <h1>{d.team.name}</h1>
+        <h1>{d.team.label}</h1>
         {captains.length > 0 && <p className="muted">Captains: {captains.join(", ")}</p>}
         <div className="mt-2 flex gap-2">
           <Link className="btn-outline" href={`/stats?team=${id}`}>Team stats</Link>
