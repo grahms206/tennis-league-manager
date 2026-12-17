@@ -2,6 +2,7 @@ import "server-only";
 import { and, eq, inArray, asc } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { computeLinePoints } from "./scoring";
+import { leagueIdOfSeason } from "./league-of";
 import { emptyDraft, type DraftResult, type DraftLine } from "./draft";
 export { readoutToDraft } from "./readout";
 import { isCaptainOf, isLeagueAdmin, type CurrentUser } from "./auth";
@@ -81,6 +82,7 @@ async function audit(userId: string | null, entityId: string, action: string, de
 
 /** Write the draft's lines and players, replacing what was there */
 export async function writeLines(match: MatchRow, d: DraftResult) {
+  const leagueId = await leagueIdOfSeason(match.seasonId); // new names join this league's players
   await db.transaction(async (tx) => {
     await tx.delete(s.lines).where(eq(s.lines.teamMatchId, match.id));
     for (const l of d.lines) {
@@ -104,7 +106,7 @@ export async function writeLines(match: MatchRow, d: DraftResult) {
           const p = ps[i];
           let playerId = p.playerId;
           if (!playerId && p.newName?.trim()) {
-            const [np] = await tx.insert(s.players).values({ fullName: p.newName.trim() }).returning();
+            const [np] = await tx.insert(s.players).values({ leagueId, fullName: p.newName.trim() }).returning();
             playerId = np.id;
           }
           if (!playerId) continue;

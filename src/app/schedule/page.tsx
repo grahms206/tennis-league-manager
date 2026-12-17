@@ -21,7 +21,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
         <form className="flex gap-2">
           <select name="team" defaultValue={team ?? ""} className="input">
             <option value="">All teams</option>
-            {teams.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+            {teams.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           </select>
           <button className="btn-outline">Filter</button>
         </form>
@@ -57,7 +57,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
                 </tbody>
               </table>
             </div>
-            {byes.length > 0 && <p className="muted mt-2">Bye: {byes.map((t) => t.name).join(", ")}</p>}
+            {byes.length > 0 && <p className="muted mt-2">Bye: {byes.map((t) => t.label).join(", ")}</p>}
           </section>
         );
       })}

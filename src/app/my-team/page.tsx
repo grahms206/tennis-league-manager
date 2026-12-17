@@ -4,7 +4,7 @@ import { and, asc, eq, gte, inArray } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { requireMember, captainTeamIds, isLeagueAdmin } from "@/lib/auth";
 import { getSeasonContext } from "@/lib/context";
-import { getSchedule } from "@/lib/queries";
+import { getSchedule, teamCols } from "@/lib/queries";
 import { featuredWeek } from "@/lib/weeks";
 import { fmtDate, fmtTime } from "@/lib/format";
 import { StatusChip } from "@/components/bits";
@@ -19,7 +19,7 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
   const user = await requireMember();
   const ctx = await getSeasonContext();
   if (!ctx) redirect("/");
-  const seasonTeams = await db.select().from(s.teams).where(eq(s.teams.seasonId, ctx.season.id)).orderBy(asc(s.teams.name));
+  const seasonTeams = await db.select(teamCols()).from(s.teams).where(eq(s.teams.seasonId, ctx.season.id)).orderBy(asc(s.teams.name));
   const mine = isLeagueAdmin(user, ctx.league.id) ? seasonTeams : seasonTeams.filter((t) => captainTeamIds(user).includes(t.id));
   if (!mine.length) return <p className="card-panel muted">You aren&apos;t a captain of a team in {ctx.season.name}.</p>;
   const { team: teamParam, lineup: lineupNote, filled, emailPreview } = await searchParams;
@@ -72,7 +72,7 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
         <div><p className="muted">My team · {ctx.season.name}</p><h1>{team.name}</h1></div>
         {mine.length > 1 && (
           <form className="flex gap-2">
-            <select name="team" defaultValue={team.id} className="input">{mine.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
+            <select name="team" defaultValue={team.id} className="input">{mine.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select>
             <button className="btn-outline">Switch</button>
           </form>
         )}
@@ -140,7 +140,7 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
             <p className="muted">Each list is grouped by what players said for this week: available first, then maybe, no reply, and not available. Published lineups show on each player&apos;s This week page.</p>
           </form>
         </section>
-      ) : <p className="card-panel muted">No upcoming match for {team.name}.</p>}
+      ) : <p className="card-panel muted">No upcoming match for {team.label}.</p>}
 
       {next && slots.length > 0 && (
         <section id="email" className="card space-y-3">

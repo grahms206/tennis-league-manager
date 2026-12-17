@@ -3,18 +3,23 @@ import { asc, eq } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { requireLeagueAdmin } from "@/lib/auth";
 import { getSeasonContext } from "@/lib/context";
+import { AdminNav } from "@/components/admin-nav";
 import { addMatch, addTeam, renameTeam, updateLeagueCourts } from "@/app/actions";
+import { teamCols } from "@/lib/queries";
 
-export const metadata = { title: "Season setup" };
+export const metadata = { title: "Season & teams" };
 
 export default async function SeasonSetupPage() {
   const ctx = await getSeasonContext();
   if (!ctx) redirect("/");
   await requireLeagueAdmin(ctx.league.id);
-  const teams = await db.select().from(s.teams).where(eq(s.teams.seasonId, ctx.season.id)).orderBy(asc(s.teams.number), asc(s.teams.name));
+  const teams = await db.select(teamCols()).from(s.teams).where(eq(s.teams.seasonId, ctx.season.id)).orderBy(asc(s.teams.number), asc(s.teams.name));
   return (
     <div className="space-y-5">
-      <div><p className="muted">League admin · {ctx.league.name}, {ctx.season.name}</p><h1>Season setup</h1></div>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div><p className="muted">League admin · {ctx.league.name}, {ctx.season.name}</p><h1>Season &amp; teams</h1></div>
+        <AdminNav current="/admin/season" seasonId={ctx.season.id} />
+      </div>
 
       <section className="card space-y-3">
         <h2>League settings</h2>
@@ -43,7 +48,7 @@ export default async function SeasonSetupPage() {
           <label className="flex flex-col gap-1"><span className="label">Schedule number</span><input name="number" type="number" className="input w-24" /></label>
           <button className="btn">Add team</button>
         </form>
-        <p className="muted">Captains are set under People and roles.</p>
+        <p className="muted">Captains are set under People &amp; roles.</p>
       </section>
 
       <section className="card space-y-3">
@@ -53,8 +58,8 @@ export default async function SeasonSetupPage() {
           <label className="flex flex-col gap-1"><span className="label">Date</span><input name="date" type="date" required className="input" /></label>
           <label className="flex flex-col gap-1"><span className="label">Time</span>
             <select name="time" className="input">{ctx.league.startTimes.map((t) => <option key={t} value={t}>{t.slice(0, 5)}</option>)}</select></label>
-          <label className="flex flex-col gap-1"><span className="label">Home</span><select name="home" className="input">{teams.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
-          <label className="flex flex-col gap-1"><span className="label">Away</span><select name="away" className="input">{teams.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+          <label className="flex flex-col gap-1"><span className="label">Home</span><select name="home" className="input">{teams.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
+          <label className="flex flex-col gap-1"><span className="label">Away</span><select name="away" className="input">{teams.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
           <label className="flex flex-col gap-1"><span className="label">Round</span>
             <select name="round" className="input"><option value="regular">Regular</option><option value="quarterfinal">Quarterfinal</option><option value="semifinal">Semifinal</option><option value="final">Final</option></select></label>
           <button className="btn">Add</button>

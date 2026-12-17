@@ -17,7 +17,7 @@ export default async function PlayersPage({ searchParams }: { searchParams: Prom
   const dir = sp.dir === "desc" ? "desc" : "asc";
   const ctx = await getSeasonContext();
   const [rows, teams] = await Promise.all([
-    searchPlayers(q, { seasonId: ctx?.season.id, teamId: team, sort, dir }),
+    searchPlayers(q, { leagueId: ctx?.league.id, seasonId: ctx?.season.id, teamId: team, sort, dir }),
     ctx ? getTeams(ctx.season.id) : Promise.resolve([]),
   ]);
 
@@ -42,7 +42,7 @@ export default async function PlayersPage({ searchParams }: { searchParams: Prom
         <input name="q" defaultValue={q} placeholder="Search by name" className="input w-60" />
         <select name="team" defaultValue={team ?? ""} className="input">
           <option value="">All teams</option>
-          {teams.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+          {teams.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
         </select>
         <input type="hidden" name="sort" value={sort} />
         <input type="hidden" name="dir" value={dir} />
