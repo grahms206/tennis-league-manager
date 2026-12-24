@@ -84,12 +84,20 @@ export const playerAliases = pgTable("player_aliases", {
 export const appUsers = pgTable("app_users", {
   id: uuid().primaryKey().defaultRandom(),
   email: text().notNull().unique(),
+  /** Unused: replaced by user_players. Left in place so a deploy or rollback can't break sign-in; drop later. */
   playerId: uuid().references(() => players.id),
   isSuperAdmin: boolean().notNull().default(false),
   createdAt: now(),
 });
 
-/** admin: whole league. captain: one team in a season. member: can view. */
+/** Which player a login is. Players are per league, so someone in both leagues has two rows. */
+export const userPlayers = pgTable("user_players", {
+  userId: uuid().notNull().references(() => appUsers.id, { onDelete: "cascade" }),
+  playerId: uuid().notNull().references(() => players.id, { onDelete: "cascade" }),
+  createdAt: now(),
+}, (t) => [primaryKey({ columns: [t.userId, t.playerId] }), index().on(t.playerId)]);
+
+/** admin: whole league. captain: one team in a season. member: a viewer who doesn't play (players get in through the roster). */
 export const roleAssignments = pgTable("role_assignments", {
   id: uuid().primaryKey().defaultRandom(),
   userId: uuid().notNull().references(() => appUsers.id, { onDelete: "cascade" }),

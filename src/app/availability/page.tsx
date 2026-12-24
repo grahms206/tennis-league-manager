@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { requireMember, isCaptainOf, isLeagueAdmin } from "@/lib/auth";
+import { requireMember, isCaptainOf, isLeagueAdmin, playerIdIn } from "@/lib/auth";
 import { getSeasonContext } from "@/lib/context";
 import { getMyAvailability, getTeamAvailability, gridMatches } from "@/lib/availability";
 import { fmtDate } from "@/lib/format";
@@ -22,15 +22,16 @@ export default async function AvailabilityPage() {
       <Link href="/schedule" className="btn-outline">League Schedule</Link>
     </div>
   );
-  if (!user.playerId) {
+  const playerId = playerIdIn(user, ctx.league.id);
+  if (!playerId) {
     return (
       <div className="space-y-3">
         {header}
-        <p className="card-panel">Your sign-in isn&apos;t linked to a player yet, so there&apos;s no team schedule to show yet (League Schedule above has every match). Ask your captain to invite you from their team page. A league admin can also link you under Admin, People &amp; roles: enter your email, pick your name under &ldquo;Is this player&rdquo;, and add.</p>
+        <p className="card-panel">Your sign-in isn&apos;t linked to a player in this league, so there&apos;s no team schedule to show yet (League Schedule above has every match). Ask your captain to add your email on their team page. A league admin can also link you under Admin, People &amp; roles: enter your email, pick your name under &ldquo;Is this player&rdquo;, and add.</p>
       </div>
     );
   }
-  const teams = await getMyAvailability(user.playerId, ctx.season.id);
+  const teams = await getMyAvailability(playerId, ctx.season.id);
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">

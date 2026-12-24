@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { asc, desc, eq } from "drizzle-orm";
+import { notFound } from "next/navigation";
+import { asc, desc, eq, inArray } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { requireMember } from "@/lib/auth";
 import { getSeasonContext } from "@/lib/context";
@@ -31,11 +32,13 @@ const SORTS: Record<string, (g: Group) => number> = {
 };
 
 export default async function StatsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
-  await requireMember();
+  const user = await requireMember();
   const sp = await searchParams;
   const ctx = await getSeasonContext();
   const seasons = await db.select({ id: s.seasons.id, name: s.seasons.name, league: s.leagues.name }).from(s.seasons)
-    .innerJoin(s.leagues, eq(s.leagues.id, s.seasons.leagueId)).orderBy(desc(s.seasons.startDate));
+    .innerJoin(s.leagues, eq(s.leagues.id, s.seasons.leagueId))
+    .where(inArray(s.leagues.id, user.leagueIds)).orderBy(desc(s.seasons.startDate));
+  if (sp.season && sp.season !== "all" && !seasons.some((x) => x.id === sp.season)) notFound();
   const seasonId = sp.season === "all" ? undefined : sp.season ?? ctx?.season.id;
   const teams = seasonId ? await db.select(teamCols()).from(s.teams).where(eq(s.teams.seasonId, seasonId)).orderBy(asc(s.teams.name)) : [];
   // Player pickers list the chosen season's league (or the current league for "All seasons")
@@ -44,6 +47,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
     .where(leagueId ? eq(s.players.leagueId, leagueId) : undefined).orderBy(asc(s.players.fullName));
 
   const f: FactFilters = {
+    leagueIds: user.leagueIds,
     seasonId, teamId: sp.team || undefined, playerId: sp.player || undefined, partnerId: sp.partner || undefined,
     opponentId: sp.opponent || undefined,
     line: sp.line ? Number(sp.line) : undefined, result: sp.result || undefined, includeForfeits: sp.forfeits === "1",

@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireMember } from "@/lib/auth";
+import { requireLeague, requireMember } from "@/lib/auth";
+import { leagueIdOfSeason } from "@/lib/league-of";
 import { getSchedule, getTeamDetail } from "@/lib/queries";
 import { fmtDate, fmtPts, fmtTime } from "@/lib/format";
 import { Score, StatusChip } from "@/components/bits";
 
 export default async function TeamPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireMember();
+  const user = await requireMember();
   const { id } = await params;
   const d = await getTeamDetail(id);
   if (!d) notFound();
+  requireLeague(user, await leagueIdOfSeason(d.team.seasonId));
   const matches = await getSchedule(d.team.seasonId, { teamId: id });
   const captains = d.roster.filter((r) => r.entry.isCaptain).map((r) => r.player.fullName);
   return (

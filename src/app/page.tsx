@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { and, eq, inArray } from "drizzle-orm";
 import { db, schema as s } from "@/db";
-import { requireMember, captainTeamIds } from "@/lib/auth";
+import { requireMember, captainTeamIds, playerIdIn } from "@/lib/auth";
 import { getSeasonContext } from "@/lib/context";
 import { getSchedule, getStandings, teamCols } from "@/lib/queries";
 import { featuredWeek } from "@/lib/weeks";
@@ -20,12 +20,13 @@ export default async function ThisWeek() {
   const lastWeek = rows.filter((r) => r.week === previous);
   const standings = (await getStandings(ctx.season.id)).slice(0, 3);
 
+  const playerId = playerIdIn(user, ctx.league.id);
   // The signed-in player's own line this week, from a published lineup
   let mine: { line: number; partner: string | null; match: (typeof thisWeek)[number] } | null = null;
-  if (user.playerId && thisWeek.length) {
+  if (playerId && thisWeek.length) {
     const slots = await db.select().from(s.lineupSlots)
       .where(inArray(s.lineupSlots.teamMatchId, thisWeek.map((m) => m.id)));
-    const me = slots.find((x) => x.playerId === user.playerId && x.publishedAt);
+    const me = slots.find((x) => x.playerId === playerId && x.publishedAt);
     if (me) {
       const partnerSlot = slots.find((x) => x.teamMatchId === me.teamMatchId && x.teamId === me.teamId && x.lineNo === me.lineNo && x.playerId !== me.playerId);
       const [partner] = partnerSlot ? await db.select().from(s.players).where(eq(s.players.id, partnerSlot.playerId)) : [];
@@ -33,8 +34,8 @@ export default async function ThisWeek() {
     }
   }
   // The player's next match still to answer (or already answered), for a quick Yes / Maybe / No
-  const nextAsk = user.playerId
-    ? (await getMyAvailability(user.playerId, ctx.season.id)).flatMap(({ entryId, team, upcoming, byWeek }) =>
+  const nextAsk = playerId
+    ? (await getMyAvailability(playerId, ctx.season.id)).flatMap(({ entryId, team, upcoming, byWeek }) =>
         upcoming.slice(0, 1).map((m) => ({ entryId, team, m, value: byWeek[m.week] ?? "", open: upcoming.filter((x) => !byWeek[x.week]).length })))
     : [];
   const captainOf = captainTeamIds(user);

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireMember } from "@/lib/auth";
+import { requireLeague, requireMember } from "@/lib/auth";
 import { getMatchDetail } from "@/lib/queries";
 import { permissions } from "@/lib/results";
 import { formatScore } from "@/lib/scoring";
@@ -13,6 +13,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
   const { id } = await params;
   const d = await getMatchDetail(id);
   if (!d) notFound();
+  requireLeague(user, d.league.id);
   const m = d.match;
   const perm = permissions(user, m, d.league.id);
   const homeTotal = d.lines.reduce((a, l) => a + l.homePoints, 0);

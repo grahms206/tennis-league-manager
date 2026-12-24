@@ -3,11 +3,13 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { and, eq, ilike, or } from "drizzle-orm";
+import { and, eq, ilike, or, inArray } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { DEV_USER_COOKIE, getCurrentUser, isCaptainOf, isLeagueAdmin, requireMember } from "@/lib/auth";
 import { SEASON_COOKIE } from "@/lib/context";
+import { maySendSignInCode, parseAdminEmails } from "@/lib/email-policy";
 import { leagueIdOfTeam } from "@/lib/league-of";
+import { linkLogin } from "@/lib/logins";
 import { devLoginEnabled, siteUrl, supabaseEnabled } from "@/lib/supabase/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { draftResultSchema, type DraftResult } from "@/lib/draft";
@@ -36,19 +38,35 @@ export async function devSignIn(form: FormData) {
   redirect("/");
 }
 
-export async function sendMagicLink(form: FormData) {
+/** Remembers the address between "send me a code" and typing the code, so it never goes in a web address */
+const SIGN_IN_EMAIL_COOKIE = "sign_in_email";
+
+export async function sendSignInCode(form: FormData) {
   const email = String(form.get("email") ?? "").trim().toLowerCase();
-  if (!email) redirect("/login?error=email");
-  const [u] = await db.select().from(s.appUsers).where(eq(s.appUsers.email, email));
-  const bootstrap = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(",").map((x) => x.trim()).includes(email);
+  if (!email || !supabaseEnabled) redirect("/login");
+  const [u] = await db.select({ id: s.appUsers.id }).from(s.appUsers).where(eq(s.appUsers.email, email));
   // Don't reveal who is a member: same message either way
-  if (u || bootstrap) {
+  if (maySendSignInCode(email, { admins: parseAdminEmails(process.env.ADMIN_EMAILS), known: !!u })) {
     const h = await headers();
     const origin = siteUrl(`${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`);
     const sb = await createSupabaseServerClient();
-    await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${origin}/auth/callback` } });
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${origin}/auth/callback` } });
+    if (error) console.error("Sign-in email not sent:", error.code ?? error.message);
   }
+  (await cookies()).set(SIGN_IN_EMAIL_COOKIE, email, { path: "/", maxAge: 60 * 60, httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
   redirect("/login?sent=1");
+}
+
+export async function verifySignInCode(form: FormData) {
+  const jar = await cookies();
+  const email = jar.get(SIGN_IN_EMAIL_COOKIE)?.value;
+  const token = String(form.get("code") ?? "").replace(/\D/g, "");
+  if (!email || !supabaseEnabled) redirect("/login");
+  const sb = await createSupabaseServerClient();
+  const { error } = await sb.auth.verifyOtp({ email, token, type: "email" });
+  if (error) redirect("/login?sent=1&error=code");
+  jar.delete(SIGN_IN_EMAIL_COOKIE);
+  redirect("/");
 }
 
 /* ---------- Results ---------- */
@@ -135,7 +153,7 @@ export async function setMyAvailability(rosterEntryId: string, week: number, sta
   const u = await requireMember();
   if (!["yes", "no", "maybe"].includes(status)) throw new Error("Bad answer");
   const [entry] = await db.select().from(s.rosterEntries).where(eq(s.rosterEntries.id, rosterEntryId));
-  if (!entry || !u.playerId || entry.playerId !== u.playerId) throw new Error("Not your roster spot");
+  if (!entry || !u.players.some((p) => p.playerId === entry.playerId)) throw new Error("Not your roster spot");
   const [plays] = await db.select({ id: s.teamMatches.id }).from(s.teamMatches)
     .where(and(eq(s.teamMatches.week, week), or(eq(s.teamMatches.homeTeamId, entry.teamId), eq(s.teamMatches.awayTeamId, entry.teamId))));
   if (!plays) throw new Error("Your team doesn't play that week");
@@ -146,21 +164,52 @@ export async function setMyAvailability(rosterEntryId: string, week: number, sta
   revalidatePath("/");
 }
 
-/** A captain invites one of their roster players by email, as a member linked to that player */
-export async function inviteRosterPlayer(teamId: string, rosterEntryId: string, form: FormData) {
-  await requireCaptain(teamId);
-  const email = String(form.get("email") ?? "").trim().toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
+/** Back to the roster with a note saying what happened */
+function backToRoster(teamId: string, note: string): never {
+  revalidatePath("/my-team");
+  redirect(`/my-team?team=${teamId}&roster=${note}#roster`);
+}
+
+async function rosterEntryOn(teamId: string, rosterEntryId: string) {
   const [entry] = await db.select().from(s.rosterEntries).where(and(eq(s.rosterEntries.id, rosterEntryId), eq(s.rosterEntries.teamId, teamId)));
   if (!entry) throw new Error("Not on this team");
-  const [t] = await db.select({ leagueId: s.seasons.leagueId }).from(s.teams)
-    .innerJoin(s.seasons, eq(s.seasons.id, s.teams.seasonId)).where(eq(s.teams.id, teamId));
-  let [u] = await db.select().from(s.appUsers).where(eq(s.appUsers.email, email));
-  if (!u) [u] = await db.insert(s.appUsers).values({ email, playerId: entry.playerId }).returning();
-  else if (!u.playerId) await db.update(s.appUsers).set({ playerId: entry.playerId }).where(eq(s.appUsers.id, u.id));
-  else if (u.playerId !== entry.playerId) throw new Error("That email already belongs to another player");
-  await db.insert(s.roleAssignments).values({ userId: u.id, role: "member", leagueId: t.leagueId, teamId: null }).onConflictDoNothing();
-  revalidatePath("/my-team");
+  return entry;
+}
+
+/** A captain gives one of their roster players a sign-in. The roster spot is what grants access; nothing is emailed. */
+export async function setPlayerEmail(teamId: string, rosterEntryId: string, form: FormData) {
+  await requireCaptain(teamId);
+  const entry = await rosterEntryOn(teamId, rosterEntryId);
+  backToRoster(teamId, await db.transaction((tx) => linkLogin(tx, String(form.get("email") ?? ""), entry.playerId)));
+}
+
+/** Wrong or changed email: disconnect it so a new one can be entered */
+export async function resetPlayerLogin(teamId: string, rosterEntryId: string) {
+  await requireCaptain(teamId);
+  const entry = await rosterEntryOn(teamId, rosterEntryId);
+  await db.delete(s.userPlayers).where(eq(s.userPlayers.playerId, entry.playerId));
+  backToRoster(teamId, "reset");
+}
+
+/** Taking someone off the roster ends their access (unless another team has them). Past results stay. */
+export async function removeRosterPlayer(teamId: string, rosterEntryId: string) {
+  const u = await requireCaptain(teamId);
+  const entry = await rosterEntryOn(teamId, rosterEntryId);
+  const captainRoles = await db.select({ id: s.roleAssignments.id }).from(s.roleAssignments)
+    .innerJoin(s.userPlayers, eq(s.userPlayers.userId, s.roleAssignments.userId))
+    .where(and(eq(s.userPlayers.playerId, entry.playerId), eq(s.roleAssignments.role, "captain"), eq(s.roleAssignments.teamId, teamId)));
+  if ((entry.isCaptain || captainRoles.length) && !isLeagueAdmin(u, await leagueIdOfTeam(teamId))) backToRoster(teamId, "captain");
+  await db.transaction(async (tx) => {
+    const upcoming = await tx.select({ id: s.teamMatches.id }).from(s.teamMatches)
+      .where(and(eq(s.teamMatches.status, "scheduled"), or(eq(s.teamMatches.homeTeamId, teamId), eq(s.teamMatches.awayTeamId, teamId))));
+    if (upcoming.length) {
+      await tx.delete(s.lineupSlots).where(and(eq(s.lineupSlots.teamId, teamId), eq(s.lineupSlots.playerId, entry.playerId),
+        inArray(s.lineupSlots.teamMatchId, upcoming.map((m) => m.id))));
+    }
+    if (captainRoles.length) await tx.delete(s.roleAssignments).where(inArray(s.roleAssignments.id, captainRoles.map((r) => r.id)));
+    await tx.delete(s.rosterEntries).where(eq(s.rosterEntries.id, entry.id));
+  });
+  backToRoster(teamId, "removed");
 }
 
 export async function saveLineup(teamId: string, matchId: string, form: FormData) {
@@ -189,27 +238,24 @@ export async function saveLineup(teamId: string, matchId: string, form: FormData
   back(`lineup=${publish ? "published" : "saved"}${picks.length < 12 ? `&filled=${picks.length}` : ""}`);
 }
 
+/** Add a regular or a sub, with their email if the captain has it, so a fill-in can sign in straight away */
 export async function addRosterPlayer(teamId: string, form: FormData) {
   await requireCaptain(teamId);
-  const existing = String(form.get("playerId") ?? "");
   const name = String(form.get("name") ?? "").trim();
+  const email = String(form.get("email") ?? "").trim();
   const rating = form.get("rating") ? Number(form.get("rating")) : null;
   const kind = form.get("kind") === "sub" ? "sub" : "regular";
-  let playerId = existing;
-  if (!playerId) {
-    if (!name) return;
+  if (!name) return;
+  const leagueId = await leagueIdOfTeam(teamId);
+  const linked = await db.transaction(async (tx) => {
     // Reuse a player in this league with the same name (case-insensitive) rather than creating a duplicate
-    const leagueId = await leagueIdOfTeam(teamId);
-    const [same] = await db.select().from(s.players)
+    let [player] = await tx.select().from(s.players)
       .where(and(eq(s.players.leagueId, leagueId), ilike(s.players.fullName, name.replace(/[%_]/g, ""))));
-    if (same) playerId = same.id;
-    else {
-      const [p] = await db.insert(s.players).values({ leagueId, fullName: name, ntrp: rating }).returning();
-      playerId = p.id;
-    }
-  }
-  await db.insert(s.rosterEntries).values({ teamId, playerId, rating, kind }).onConflictDoNothing();
-  revalidatePath("/my-team");
+    if (!player) [player] = await tx.insert(s.players).values({ leagueId, fullName: name, ntrp: rating }).returning();
+    await tx.insert(s.rosterEntries).values({ teamId, playerId: player.id, rating, kind }).onConflictDoNothing();
+    return email ? linkLogin(tx, email, player.id) : null;
+  });
+  backToRoster(teamId, linked ? `added-${linked}` : "added");
 }
 
 export async function updateRosterEntry(teamId: string, entryId: string, form: FormData) {
@@ -241,10 +287,31 @@ export async function invitePerson(leagueId: string, form: FormData) {
   const playerId = String(form.get("playerId") ?? "") || null;
   if (!email || !["admin", "captain", "member"].includes(role)) return;
   if (role === "captain" && !teamId) return;
-  let [u] = await db.select().from(s.appUsers).where(eq(s.appUsers.email, email));
-  if (!u) [u] = await db.insert(s.appUsers).values({ email, playerId }).returning();
-  else if (playerId && !u.playerId) await db.update(s.appUsers).set({ playerId }).where(eq(s.appUsers.id, u.id));
-  await db.insert(s.roleAssignments).values({ userId: u.id, role, leagueId, teamId: role === "captain" ? teamId : null }).onConflictDoNothing();
+  if (playerId) {
+    const [p] = await db.select({ leagueId: s.players.leagueId }).from(s.players).where(eq(s.players.id, playerId));
+    if (p?.leagueId !== leagueId) throw new Error("Player not in this league");
+  }
+  const note = await db.transaction(async (tx) => {
+    if (playerId) {
+      const linked = await linkLogin(tx, email, playerId);
+      if (linked !== "linked") return linked;
+      if (role === "member") return "linked"; // players get in through the roster, not a role
+    }
+    let [u] = await tx.select().from(s.appUsers).where(eq(s.appUsers.email, email));
+    if (!u) [u] = await tx.insert(s.appUsers).values({ email }).returning();
+    await tx.insert(s.roleAssignments).values({ userId: u.id, role, leagueId, teamId: role === "captain" ? teamId : null }).onConflictDoNothing();
+    return "added";
+  });
+  revalidatePath("/admin/people");
+  redirect(`/admin/people?note=${note}`);
+}
+
+/** Disconnect an email from a player in this league. They lose the access that came from the roster. */
+export async function unlinkLogin(leagueId: string, userId: string, playerId: string) {
+  await requireAdmin(leagueId);
+  const [p] = await db.select({ leagueId: s.players.leagueId }).from(s.players).where(eq(s.players.id, playerId));
+  if (p?.leagueId !== leagueId) throw new Error("Player not in this league");
+  await db.delete(s.userPlayers).where(and(eq(s.userPlayers.userId, userId), eq(s.userPlayers.playerId, playerId)));
   revalidatePath("/admin/people");
 }
 

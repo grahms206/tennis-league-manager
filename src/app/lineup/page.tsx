@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { asc, eq } from "drizzle-orm";
 import { db, schema as s } from "@/db";
-import { captainTeamIds, isCaptainOf, isLeagueAdmin, requireMember } from "@/lib/auth";
+import { captainTeamIds, isCaptainOf, isLeagueAdmin, playerIdIn, requireMember } from "@/lib/auth";
 import { getSeasonContext } from "@/lib/context";
 import { getSchedule, teamCols } from "@/lib/queries";
 import { getLineup, nextMatchFor } from "@/lib/lineup";
@@ -17,8 +17,9 @@ export default async function LineupPage({ searchParams }: { searchParams: Promi
   if (!ctx) return <Empty>No season yet.</Empty>;
   const admin = isLeagueAdmin(user, ctx.league.id);
   const seasonTeams = await db.select(teamCols()).from(s.teams).where(eq(s.teams.seasonId, ctx.season.id)).orderBy(asc(s.teams.name));
-  const playerTeamIds = user.playerId
-    ? (await db.select({ teamId: s.rosterEntries.teamId }).from(s.rosterEntries).where(eq(s.rosterEntries.playerId, user.playerId))).map((r) => r.teamId)
+  const playerId = playerIdIn(user, ctx.league.id);
+  const playerTeamIds = playerId
+    ? (await db.select({ teamId: s.rosterEntries.teamId }).from(s.rosterEntries).where(eq(s.rosterEntries.playerId, playerId))).map((r) => r.teamId)
     : [];
   const myTeams = seasonTeams.filter((t) => playerTeamIds.includes(t.id) || captainTeamIds(user).includes(t.id));
   const { team: teamParam } = await searchParams;
