@@ -145,10 +145,9 @@ async function loadSeason(file: string, dev: boolean) {
       // Local sign-in users. Production users come from Supabase Auth.
       const mk = async (email: string, player: string | null, superAdmin = false) => {
         const [had] = await tx.select().from(s.appUsers).where(eq(s.appUsers.email, email));
-        if (had) return had;
-        const [u] = await tx.insert(s.appUsers).values({
-          email, playerId: player ? playerId.get(player) ?? null : null, isSuperAdmin: superAdmin,
-        }).returning();
+        const [u] = had ? [had] : await tx.insert(s.appUsers).values({ email, isSuperAdmin: superAdmin }).returning();
+        const pid = player && playerId.get(player);
+        if (pid) await tx.insert(s.userPlayers).values({ userId: u.id, playerId: pid }).onConflictDoNothing();
         return u;
       };
       const admin = await mk("admin@example.test", "Grahm Satterwhite", true);

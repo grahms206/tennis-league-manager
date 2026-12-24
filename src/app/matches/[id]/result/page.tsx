@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { asc, eq, inArray } from "drizzle-orm";
 import { db, schema as s } from "@/db";
-import { requireMember } from "@/lib/auth";
+import { requireLeague, requireMember } from "@/lib/auth";
 import { getMatchDetail } from "@/lib/queries";
 import { loadDraft, permissions } from "@/lib/results";
 import { readerEnabled } from "@/lib/scorecard-reader";
@@ -15,6 +15,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
   const { id } = await params;
   const d = await getMatchDetail(id);
   if (!d) notFound();
+  requireLeague(user, d.league.id);
   const perm = permissions(user, d.match, d.league.id);
   if (!perm.canEdit) redirect(`/matches/${id}`);
   const draft = await loadDraft(d.match, d.league.lineCourts);

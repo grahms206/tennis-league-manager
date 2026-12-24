@@ -6,9 +6,9 @@ import { featuredWeek } from "./weeks";
 import type { ScheduleRow } from "./queries";
 
 /**
- * Lineup emails are built but sending is OFF on purpose (Grahm, 2026-12-09):
- * no email may go out until he asks for it in a future update. Nothing in the
- * app sends mail today; the captain only sees a preview of what would be sent.
+ * Lineup emails are a preview only. There is no code that sends one, and Grahm
+ * wants it kept that way (2026-12-24): the app must have no way to email a team.
+ * This flag only changes wording on My team. See email-policy.ts.
  */
 export const LINEUP_EMAIL_SENDING_ENABLED = false;
 
@@ -44,7 +44,8 @@ export async function lineupRecipients(teamId: string, lineupPlayerIds: string[]
     .where(eq(s.rosterEntries.teamId, teamId));
   const people = scope === "team" ? roster : roster.filter((p) => lineupPlayerIds.includes(p.id));
   const accounts = people.length
-    ? await db.select({ playerId: s.appUsers.playerId, email: s.appUsers.email }).from(s.appUsers).where(inArray(s.appUsers.playerId, people.map((p) => p.id)))
+    ? await db.select({ playerId: s.userPlayers.playerId, email: s.appUsers.email }).from(s.userPlayers)
+        .innerJoin(s.appUsers, eq(s.appUsers.id, s.userPlayers.userId)).where(inArray(s.userPlayers.playerId, people.map((p) => p.id)))
     : [];
   return people
     .map((p) => ({ name: p.name, email: accounts.find((a) => a.playerId === p.id)?.email ?? p.playerEmail ?? null }))

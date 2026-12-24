@@ -199,12 +199,15 @@ export type FactRow = {
 };
 
 export type FactFilters = {
+  /** Only results from these leagues: pass the signed-in person's leagueIds */
+  leagueIds: string[];
   playerId?: string; partnerId?: string; opponentId?: string; teamId?: string; seasonId?: string;
   court?: number; line?: number; result?: string; includeForfeits?: boolean;
 };
 
 export async function getFacts(f: FactFilters, limit = 5000): Promise<FactRow[]> {
-  const conds = [sql`true`];
+  if (!f.leagueIds.length) return [];
+  const conds = [sql`league_id in (${sql.join(f.leagueIds.map((id) => sql`${id}`), sql`, `)})`];
   if (f.playerId) conds.push(sql`player_id = ${f.playerId}`);
   if (f.partnerId) conds.push(sql`partner_id = ${f.partnerId}`);
   if (f.opponentId) conds.push(sql`(opp1_id = ${f.opponentId} or opp2_id = ${f.opponentId})`);

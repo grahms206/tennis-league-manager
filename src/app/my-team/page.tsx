@@ -9,20 +9,38 @@ import { featuredWeek } from "@/lib/weeks";
 import { fmtDate, fmtTime } from "@/lib/format";
 import { StatusChip } from "@/components/bits";
 import { TeamAvailabilityGrid } from "@/components/team-availability-grid";
-import { addRosterPlayer, inviteRosterPlayer, saveLineup, updateRosterEntry } from "@/app/actions";
+import { addRosterPlayer, removeRosterPlayer, resetPlayerLogin, saveLineup, setPlayerEmail, updateRosterEntry } from "@/app/actions";
 import { LINEUP_EMAIL_SENDING_ENABLED, getLineup, lineupEmail, lineupRecipients, type EmailScope } from "@/lib/lineup";
+import { SIGN_IN_EMAILS_FOR_EVERYONE } from "@/lib/email-policy";
 import { availabilityLabel, gridMatches, type AvailabilityStatus } from "@/lib/availability";
 
 export const metadata = { title: "My team" };
 
-export default async function MyTeamPage({ searchParams }: { searchParams: Promise<{ team?: string; lineup?: string; filled?: string; emailPreview?: string }> }) {
+/** What to tell the captain after a roster change; true = it worked */
+const ROSTER_NOTES: Record<string, [boolean, string]> = {
+  added: [true, "Added to the roster. Add their email below when you have it so they can sign in."],
+  "added-linked": [true, "Added to the roster, and their email is set up. Nothing was emailed, so let them know yourself."],
+  "added-has-login": [true, "Added to the roster. This player already has a sign-in with a different email, so that one still applies."],
+  "added-email-taken": [false, "Added to the roster, but that email already belongs to another player in this league. Check it and enter it again below."],
+  "added-bad-email": [false, "Added to the roster, but that email doesn't look right. Enter it again below."],
+  linked: [true, "Their email is set up. Nothing was emailed, so let them know yourself."],
+  "has-login": [false, "This player already has a sign-in. Reset it first to use a different email."],
+  "email-taken": [false, "That email already belongs to another player in this league."],
+  "bad-email": [false, "That email doesn't look right. Check it and try again."],
+  reset: [true, "Sign-in reset. Enter the player's new email."],
+  removed: [true, "Removed from the roster. Their past results stay in the stats."],
+  captain: [false, "Only a league admin can remove a captain."],
+};
+
+export default async function MyTeamPage({ searchParams }: { searchParams: Promise<{ team?: string; lineup?: string; filled?: string; emailPreview?: string; roster?: string }> }) {
   const user = await requireMember();
   const ctx = await getSeasonContext();
   if (!ctx) redirect("/");
   const seasonTeams = await db.select(teamCols()).from(s.teams).where(eq(s.teams.seasonId, ctx.season.id)).orderBy(asc(s.teams.name));
   const mine = isLeagueAdmin(user, ctx.league.id) ? seasonTeams : seasonTeams.filter((t) => captainTeamIds(user).includes(t.id));
   if (!mine.length) return <p className="card-panel muted">You aren&apos;t a captain of a team in {ctx.season.name}.</p>;
-  const { team: teamParam, lineup: lineupNote, filled, emailPreview } = await searchParams;
+  const { team: teamParam, lineup: lineupNote, filled, emailPreview, roster: rosterParam } = await searchParams;
+  const rosterNote = rosterParam ? ROSTER_NOTES[rosterParam] : undefined;
   const team = mine.find((t) => t.id === teamParam) ?? mine.find((t) => captainTeamIds(user).includes(t.id)) ?? mine[0];
 
   const roster = await db
@@ -41,12 +59,12 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
     : [];
   const availOf = (entryId: string, week: number): AvailabilityStatus | "" => avail.find((a) => a.rosterEntryId === entryId && a.week === week)?.status ?? "";
   const accounts = roster.length
-    ? await db.select({ playerId: s.appUsers.playerId, email: s.appUsers.email }).from(s.appUsers).where(inArray(s.appUsers.playerId, roster.map((r) => r.player.id)))
+    ? await db.select({ playerId: s.userPlayers.playerId }).from(s.userPlayers).where(inArray(s.userPlayers.playerId, roster.map((r) => r.player.id)))
     : [];
   const slots = next ? await db.select().from(s.lineupSlots).where(and(eq(s.lineupSlots.teamMatchId, next.id), eq(s.lineupSlots.teamId, team.id))) : [];
   const slot = (line: number, pos: number) => slots.find((x) => x.lineNo === line && x.position === pos)?.playerId ?? "";
   const published = slots.some((x) => x.publishedAt);
-  // Lineup email: preview only. Sending stays off until Grahm turns it on (see LINEUP_EMAIL_SENDING_ENABLED).
+  // Lineup email: preview only. There is no code that sends it (see src/lib/email-policy.ts).
   const scope: EmailScope | null = emailPreview === "players" || emailPreview === "team" ? emailPreview : null;
   const emailDraft = next && scope && slots.length
     ? await (async () => {
@@ -168,7 +186,7 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
 
       <section className="card space-y-3">
         <h2>Availability</h2>
-        <p className="muted">Players answer for themselves on their Availability page once they&apos;re invited (see Roster below).</p>
+        <p className="muted">Players answer for themselves on their Availability page once they can sign in (see Roster below).</p>
         {upcomingMatches.length
           ? <TeamAvailabilityGrid teamId={team.id} matches={gridMatches(upcomingMatches, team.id)}
               players={roster.map((r) => ({ entryId: r.entry.id, name: r.player.fullName, sub: r.entry.kind === "sub" }))}
@@ -176,11 +194,14 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
           : <p className="muted">No upcoming matches.</p>}
       </section>
 
-      <section className="card space-y-3">
+      <section id="roster" className="card space-y-3">
         <h2>Roster</h2>
+        {rosterNote && (
+          <p role="status" className={`rounded-lg p-3 text-sm ${rosterNote[0] ? "bg-court-light text-court" : "border border-alert bg-alert-light text-alert"}`}>{rosterNote[1]}</p>
+        )}
         <div className="overflow-x-auto">
           <table className="tbl">
-            <thead><tr><th>Player</th><th>NTRP this season</th><th>Type</th><th></th><th>Sign-in</th></tr></thead>
+            <thead><tr><th>Player</th><th>NTRP this season</th><th>Type</th><th></th><th>Sign-in</th><th></th></tr></thead>
             <tbody>
               {roster.map(({ entry, player }) => (
                 <tr key={entry.id}>
@@ -194,27 +215,49 @@ export default async function MyTeamPage({ searchParams }: { searchParams: Promi
                   </td>
                   <td>
                     {accounts.some((a) => a.playerId === player.id)
-                      ? <span className="chip-green">Invited</span>
+                      ? (
+                        <div className="flex items-center gap-2">
+                          <span className="chip-green">Email added</span>
+                          <Confirm label="Reset" ask="Disconnect their email so you can enter a new one?" button="Reset sign-in" action={resetPlayerLogin.bind(null, team.id, entry.id)} />
+                        </div>
+                      )
                       : (
-                        <form action={inviteRosterPlayer.bind(null, team.id, entry.id)} className="flex items-center gap-1">
+                        <form action={setPlayerEmail.bind(null, team.id, entry.id)} className="flex items-center gap-1">
                           <input name="email" type="email" required placeholder="their email" className="input w-44" aria-label={`Email for ${player.fullName}`} />
-                          <button className="text-sm text-court">Invite</button>
+                          <button className="text-sm text-court">Add</button>
                         </form>
                       )}
+                  </td>
+                  <td>
+                    <Confirm label="Remove" ask={`Take ${player.fullName} off the roster? They lose access unless another team has them.`} button="Remove" action={removeRosterPlayer.bind(null, team.id, entry.id)} />
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="muted">Invite a player with their email so they can sign in and mark their own availability. Nothing is emailed yet: tell them to go to this site and sign in with that address.</p>
+        <p className="muted">Everyone on the roster, subs included, can see this league once their email is added. Nothing is emailed when you add someone: tell them to go to this site and sign in with that address.{!SIGN_IN_EMAILS_FOR_EVERYONE && " Sign-in codes are off for everyone but the site's owner while the site is in demo mode."}</p>
         <form action={addRosterPlayer.bind(null, team.id)} className="card-panel flex flex-wrap items-end gap-2">
           <label className="flex flex-col gap-1"><span className="label">New player&apos;s name</span><input name="name" className="input" placeholder="First Last" required /></label>
           <label className="flex flex-col gap-1"><span className="label">NTRP</span><input name="rating" type="number" step="0.5" min="1" max="7" className="input w-20" /></label>
           <label className="flex flex-col gap-1"><span className="label">Type</span><select name="kind" className="input"><option value="regular">Regular</option><option value="sub">Sub</option></select></label>
+          <label className="flex flex-col gap-1"><span className="label">Email (optional)</span><input name="email" type="email" className="input w-52" /></label>
           <button className="btn">Add to roster</button>
         </form>
       </section>
     </div>
+  );
+}
+
+/** A link that opens a short question before doing something that's hard to undo */
+function Confirm({ label, ask, button, action }: { label: string; ask: string; button: string; action: () => Promise<void> }) {
+  return (
+    <details className="text-sm">
+      <summary className="cursor-pointer text-soft hover:text-ink">{label}</summary>
+      <form action={action} className="mt-1 max-w-56 space-y-1 whitespace-normal">
+        <p>{ask}</p>
+        <button className="btn-outline">{button}</button>
+      </form>
+    </details>
   );
 }

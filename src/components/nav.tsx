@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCurrentUser, isLeagueAdmin, captainTeamIds } from "@/lib/auth";
+import { canUseSite, getCurrentUser, isLeagueAdmin, captainTeamIds, playerIdIn } from "@/lib/auth";
 import { getSeasonContext } from "@/lib/context";
 import { pickSeason, signOut } from "@/app/actions";
 import { NavLinks } from "./nav-links";
@@ -14,7 +14,7 @@ export async function Nav() {
     ["/", "This week"], ["/availability", "Schedule & Availability"], ["/standings", "Standings"],
     ["/players", "Players"], ["/stats", "Stats"],
   ];
-  if (user?.playerId || captain || admin) links.splice(2, 0, ["/lineup", "Lineup"]);
+  if ((ctx && playerIdIn(user, ctx.league.id)) || captain || admin) links.splice(2, 0, ["/lineup", "Lineup"]);
   if (captain) links.push(["/my-team", "My team"]);
   if (admin) links.push(["/admin", "Admin"]);
   const picker = ctx && (
@@ -41,7 +41,7 @@ export async function Nav() {
         </div>
       </div>
       {picker && <div className="px-4 pb-3 sm:hidden">{picker}</div>}
-      {user && (
+      {canUseSite(user) && (
         <div className="border-t border-white/10">
           <div className="mx-auto max-w-6xl px-4">
             <NavLinks links={links} />

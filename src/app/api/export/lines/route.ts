@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { canUseSite, getCurrentUser } from "@/lib/auth";
 import { getFacts, type FactFilters } from "@/lib/queries";
 
 const COLUMNS = [
@@ -16,9 +16,10 @@ function csvCell(v: unknown): string {
 /** Every court result matching the stats-explorer filters, one row per player, as CSV */
 export async function GET(req: NextRequest) {
   const u = await getCurrentUser();
-  if (!u || (!u.isSuperAdmin && !u.roles.length)) return new NextResponse("Sign in first", { status: 401 });
+  if (!canUseSite(u)) return new NextResponse("Sign in first", { status: 401 });
   const q = req.nextUrl.searchParams;
   const f: FactFilters = {
+    leagueIds: u.leagueIds,
     playerId: q.get("player") || undefined, partnerId: q.get("partner") || undefined,
     opponentId: q.get("opponent") || undefined, teamId: q.get("team") || undefined,
     seasonId: q.get("season") && q.get("season") !== "all" ? q.get("season")! : undefined, court: q.get("court") ? Number(q.get("court")) : undefined,

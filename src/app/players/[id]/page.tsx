@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireMember } from "@/lib/auth";
+import { requireLeague, requireMember } from "@/lib/auth";
 import { getFacts, getPlayer, groupBy, summarize } from "@/lib/queries";
 import { getSeasonContext } from "@/lib/context";
 import { fmtDate, fmtPts, signed } from "@/lib/format";
@@ -8,12 +8,13 @@ import { Stat } from "@/components/bits";
 import { CourtBars } from "@/components/court-bars";
 
 export default async function PlayerPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireMember();
+  const user = await requireMember();
   const { id } = await params;
   const d = await getPlayer(id);
   if (!d) notFound();
+  requireLeague(user, d.player.leagueId);
   const ctx = await getSeasonContext();
-  const facts = await getFacts({ playerId: id, includeForfeits: true });
+  const facts = await getFacts({ leagueIds: user.leagueIds, playerId: id, includeForfeits: true });
   const played = facts.filter((f) => !f.forfeit);
   const sum = summarize(played);
   const partners = groupBy(played, (r) => r.partner_id, (r) => r.partner_name ?? "?").sort((a, b) => b.lines - a.lines || b.ptsPerLine - a.ptsPerLine);
